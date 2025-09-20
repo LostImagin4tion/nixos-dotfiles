@@ -5,7 +5,6 @@
   "exclusive": true,
   "passthrough": false,
   "gtk-layer-shell": true,
-  "height": 46,
   "modules-left": [
     "group/hardware-info"
   ],
@@ -60,11 +59,13 @@
     "max-length": 10,
     "on-click": ""
   },
+
   "memory": {
-        "interval": 30,
-        "format":"   {}%",
-        "max-length": 10
+    "interval": 30,
+    "format":"   {}%",
+    "max-length": 10
   },
+
   "hyprland/workspaces": {
     "disable-scroll": true,
     "all-outputs": true,
@@ -81,6 +82,7 @@
     "format": "   {:%H:%M      %e %b}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt>{calendar}</tt>"
   },
+
   "custom/weather": {
     "tooltip": true,
     "format": "{}",
@@ -95,20 +97,22 @@
   },
 
   "network": {
-    "format-wifi": "    {signalStrength}% {essid}",
+    "format-wifi": "    {signalStrength}%  {essid}",
     "format-ethernet": "{ipaddr}/{cidr}",
     "format-linked": "{ifname} (No IP)",
     "format-disconnected": "   Disconnected",
     "tooltip-format": "{essid} - {ifname} via {gwaddr}"
   },
+
   "bluetooth": {
     "format": " {status}",
-    "format-off": "󰂲",
-    "format-disabled": "",
+    "format-off": "󰂲 {status}",
+    "format-disabled": "󰂲 {status}",
     "format-connected": " {num_connections}",
     "tooltip-format": "{device_alias}",
     "tooltip-format-connected": " {device_enumerate}",
-    "tooltip-format-enumerate-connected": "{device_alias}"
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
   },
 
   "hyprland/language": {
@@ -116,6 +120,7 @@
     "format-en": "EN",
     "format-ru": "RU"
   },
+
   "pulseaudio": {
     "format": "{icon}    {volume}%",
     "tooltip": false,
@@ -138,6 +143,7 @@
       ]
     }
   },
+
   "pulseaudio#microphone": {
     "format": "{format_source}",
     "format-source": "  {volume}%",
@@ -147,11 +153,11 @@
     "on-scroll-down": "pamixer --default-source -d 5",
     "scroll-step": 5
   },
+
   "backlight": {
     "device": "HDMI-A-2",
-    "format": "{icon} {percent}%",
+    "format": "{icon}   {percent}%",
     "format-icons": ["󰃞", "󰃟", "󰃠"],
-    "on-click": "",
     "on-scroll-up": "brightnessctl -q set 1%+",
     "on-scroll-down": "brightnessctl -q set 1%-"
   },

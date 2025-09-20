@@ -10,48 +10,56 @@
 tooltip {
     background: rgba(0, 0, 8, 0.7);
     border-radius: 10px;
+    margin-top: 4px;
 }
 
 window#waybar {
     background: rgba(26, 27, 38, 0);
-    color: #c0caf5;
+    color: rgba(192, 202, 245, 1);
     transition-property: background-color;
-    transition-duration: 0.5s;
+    transition-duration: 3s;
     font-family: "Jetbrains Mono";
 }
 
-/* Основные контейнеры - убираем фон */
 .modules-left,
 .modules-center,
 .modules-right {
     background: transparent;
-    margin-top: 5px;
+    margin-top: 4px;
     margin-bottom: 0px;
 }
 
-/* Стили для групп (островов) */
+.modules-left {
+    margin-left: 4px;
+}
+.modules-right {
+    margin-right: 4px;
+}
+
 .modules-left > widget:first-child > box,
 .modules-center > widget:first-child > box,
 .modules-right > widget > box {
     background: rgba(0, 0, 8, 0.7);
     border-radius: 10px;
-    margin: 0 5px;
-    padding: 5px 10px;
+    padding: 4px 10px;
+    margin: 0px 4px;
 }
 
-/* Отдельные острова для tray и power-menu */
-#tray,
+#tray {
+    background: rgba(0, 0, 8, 0.7);
+    border-radius: 10px;
+}
+
 #custom-power-menu {
     background: rgba(0, 0, 8, 0.7);
     border-radius: 10px;
-    margin: 0 5px;
-    padding: 5px 10px;
+    margin-right: 4px;
+    padding-left: 10px;
+    padding-right: 15px;
 }
 
-/* Workspaces */
 #workspaces {
     background: transparent;
-    padding: 0;
 }
 
 #workspaces button {
@@ -59,35 +67,54 @@ window#waybar {
     font-family: "Jetbrains Mono";
     font-weight: 900;
     font-size: 13pt;
-    color: #c0caf5;
-    border: none;
-    border-radius: 8px;
-    padding: 2px 8px;
+    color: rgba(192, 202, 245, 1);
+    border: solid;
+    border-width: 2px;
+    border-color: rgba(205, 214, 244, 1);
+    border-style: dashed;
+    border-radius: 10px;
+    padding: 2px 6px;
     margin: 0 2px;
 }
 
+#workspaces button.empty {
+    background: rgba(205, 214, 244, 1);
+}
+
+#workspaces button.visible {
+    background: rgba(205, 214, 244, 1);
+}
+
 #workspaces button.active {
-    background: #cdd6f4;
-    color: #11111b; 
+    background: rgba(205, 214, 244, 1);
+    color: rgba(17, 17, 27, 1);
+}
+
+#workspaces button.urgent {
 }
 
 #workspaces button:hover {
-    background: #11111b;
-    color: #cdd6f4;
+    background: rgba(17, 17, 27, 1);
+    color: rgba(205, 214, 244, 1);
     box-shadow: none;
 }
 
-/* Модули внутри групп */
 #cpu,
-#memory,
 #clock,
 #custom-weather,
-#network,
-#bluetooth,
 #pulseaudio,
-#pulseaudio.microphone,
+#pulseaudio-microphone {
+    padding-right: 10px;
+}
+
 #backlight,
+#network,
+#memory {
+    padding-right: 15px;
+}
+
+#bluetooth {
+}
+
 #language {
-    background: transparent;
-    padding: 0 5px;
 }
