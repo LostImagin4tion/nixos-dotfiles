@@ -1,0 +1,93 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Jetbrains Mono";
+    font-weight: bold;
+    font-size: 16px;
+    min-height: 0;
+}
+
+tooltip {
+    background: rgba(0, 0, 8, 0.7);
+    border-radius: 10px;
+}
+
+window#waybar {
+    background: rgba(26, 27, 38, 0);
+    color: #c0caf5;
+    transition-property: background-color;
+    transition-duration: 0.5s;
+    font-family: "Jetbrains Mono";
+}
+
+/* Основные контейнеры - убираем фон */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    margin-top: 5px;
+    margin-bottom: 0px;
+}
+
+/* Стили для групп (островов) */
+.modules-left > widget:first-child > box,
+.modules-center > widget:first-child > box,
+.modules-right > widget > box {
+    background: rgba(0, 0, 8, 0.7);
+    border-radius: 10px;
+    margin: 0 5px;
+    padding: 5px 10px;
+}
+
+/* Отдельные острова для tray и power-menu */
+#tray,
+#custom-power-menu {
+    background: rgba(0, 0, 8, 0.7);
+    border-radius: 10px;
+    margin: 0 5px;
+    padding: 5px 10px;
+}
+
+/* Workspaces */
+#workspaces {
+    background: transparent;
+    padding: 0;
+}
+
+#workspaces button {
+    background: transparent;
+    font-family: "Jetbrains Mono";
+    font-weight: 900;
+    font-size: 13pt;
+    color: #c0caf5;
+    border: none;
+    border-radius: 8px;
+    padding: 2px 8px;
+    margin: 0 2px;
+}
+
+#workspaces button.active {
+    background: #cdd6f4;
+    color: #11111b; 
+}
+
+#workspaces button:hover {
+    background: #11111b;
+    color: #cdd6f4;
+    box-shadow: none;
+}
+
+/* Модули внутри групп */
+#cpu,
+#memory,
+#clock,
+#custom-weather,
+#network,
+#bluetooth,
+#pulseaudio,
+#pulseaudio.microphone,
+#backlight,
+#language {
+    background: transparent;
+    padding: 0 5px;
+}
