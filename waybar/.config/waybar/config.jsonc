@@ -164,6 +164,6 @@
 
   "custom/power-menu": {
     "format": "",
-    "on-click": "wlogout"
+    "on-click": "wlogout -b 6"
   }
 }
