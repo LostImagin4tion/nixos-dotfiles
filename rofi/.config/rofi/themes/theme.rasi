@@ -1,10 +1,16 @@
 * {
     main-bg:            rgba(17, 17, 27, 0.9);
     main-fg:            rgba(166, 173, 200, 1);
+
     main-br:            rgba(166, 173, 200, 1);
     main-ex:            rgba(245, 224, 220, 1);
     select-bg:          rgba(166, 173, 200, 1);
     select-fg:          rgba(17, 17, 27, 1);
     separatorcolor:     transparent;
     border-color:       transparent;
+
+    search-bar-bg:      rgba(166, 173, 200, 1);
+
+    text-color:         rgba(166, 173, 200, 1);
+    text-color-selected:rgba(17, 17, 27, 1);
 }

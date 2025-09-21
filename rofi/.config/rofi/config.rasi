@@ -1,4 +1,4 @@
-// Config //
+// === Config ===
 configuration {
     modi:                        "drun,filebrowser,window,run";
     show-icons:                  true;
@@ -15,7 +15,7 @@ configuration {
 @theme "~/.config/rofi/themes/theme.rasi"
 
 
-// Main //
+// === Main === 
 window {
     height:                      600px;
     width:                       900px;
@@ -41,26 +41,26 @@ mainbox {
 }
 
 
-// Inputs //
+// === Search bar ===
 inputbar {
     enabled:                     true;
     spacing:                     0px;
     padding:                     80px;
     children:                    [ "entry" ];
     background-color:            @main-bg;
-    background-image:            url("~/.config/swww/wall.rofi", width);
 }
 entry {
     border-radius:               30px;
     enabled:                     true;
     spacing:                     0px;
     padding:                     20px;
-    text-color:                  @main-fg;
-    background-color:            @main-bg;
+    text-color:                  @text-color-selected;
+    font:                        "JetBrainsMono Nerd Font 16";
+    background-color:            @search-bar-bg;
 }
 
 
-// Lists //
+// === Lists ===
 listbox {
     padding:                     30px;
     spacing:                     0px;
@@ -82,8 +82,9 @@ listview {
     fixed-columns:               true;
     cursor:                      "default";
     background-color:            transparent;
-    text-color:                  @main-fg;
+    text-color:                  @text-color-selected;
 }
+
 mode-switcher {
     orientation:                 vertical;
     width:                       95px;
@@ -92,19 +93,20 @@ mode-switcher {
     spacing:                     10px;
     background-color:            transparent;
 }
+
 button {
     cursor:                      pointer;
     border-radius:               50px;
     background-color:            @main-bg;
-    text-color:                  @main-fg;
+    text-color:                  @text-color;
 }
 button selected {
     background-color:            @main-fg;
-    text-color:                  @main-bg;
+    text-color:                  @text-color-selected;
 }
 
 
-// Elements //
+// === Elements ===
 element {
     enabled:                     true;
     spacing:                     20px;
@@ -112,23 +114,27 @@ element {
     border-radius:               25px;
     cursor:                      pointer;
     background-color:            transparent;
-    text-color:                  @main-fg;
+    text-color:                  @text-color;
 }
+
 @media(max-aspect-ratio: 1.8) {
     element {
         orientation:             vertical;
     }
 }
+
 element selected.normal {
     background-color:            @select-bg;
-    text-color:                  @select-fg;
+    text-color:                  @text-color-selected;
 }
+
 element-icon {
     size:                        47px;
     cursor:                      inherit;
     background-color:            transparent;
     text-color:                  inherit;
 }
+
 element-text {
     vertical-align:              0.5;
     horizontal-align:            0.0;
