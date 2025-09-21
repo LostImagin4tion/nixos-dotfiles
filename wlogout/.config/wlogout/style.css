@@ -40,7 +40,7 @@ button:hover#suspend,
 button:hover#shutdown,
 button:hover#hibernate,
 button:hover#reboot {
-    background-color: rgba(245, 194, 231, 1);
+    background-color: rgb(152, 127, 178);
     background-size: 40%;
     border-radius: 5px;
     animation: gradient_f 20s ease-in infinite;
@@ -50,37 +50,37 @@ button:hover#reboot {
 }
 
 #lock {
-    background-image: image(url("$HOME/.config/wlogout/icons/lock_${BtnCol}.png"), url("/usr/share/wlogout/icons/lock.png"), url("/usr/local/share/wlogout/icons/lock.png"));
+    background-image: image(url("/home/lostimagin4tion/.config/wlogout/icons/lock_white.png"));
     border-radius: 32px 0px 0px 32px;
     margin : 192px 0px 192px 0px;
 }
 
 #logout {
-    background-image: image(url("$HOME/.config/wlogout/icons/logout_${BtnCol}.png"), url("/usr/share/wlogout/icons/logout.png"), url("/usr/local/share/wlogout/icons/logout.png"));
+    background-image: image(url("/home/lostimagin4tion/.config/wlogout/icons/logout_white.png"));
     border-radius: 0px 0px 0px 0px;
     margin : 192px 0px 192px 0px;
 }
 
 #suspend {
-    background-image: image(url("$HOME/.config/wlogout/icons/suspend_${BtnCol}.png"), url("/usr/share/wlogout/icons/suspend.png"), url("/usr/local/share/wlogout/icons/suspend.png"));
+    background-image: image(url("/home/lostimagin4tion/.config/wlogout/icons/suspend_white.png"));
     border-radius: 0px 0px 0px 0px;
     margin : 192px 0px 192px 0px;
 }
 
 #shutdown {
-    background-image: image(url("$HOME/.config/wlogout/icons/shutdown_${BtnCol}.png"), url("/usr/share/wlogout/icons/shutdown.png"), url("/usr/local/share/wlogout/icons/shutdown.png"));
+    background-image: image(url("/home/lostimagin4tion/.config/wlogout/icons/shutdown_white.png"));
     border-radius: 0px 0px 0px 0px;
     margin : 192px 0px 192px 0px;
 }
 
 #hibernate {
-    background-image: image(url("$HOME/.config/wlogout/icons/hibernate_${BtnCol}.png"), url("/usr/share/wlogout/icons/hibernate.png"), url("/usr/local/share/wlogout/icons/hibernate.png"));
+    background-image: image(url("/home/lostimagin4tion/.config/wlogout/icons/hibernate_white.png"));
     border-radius: 0px 0px 0px 0px;
     margin : 192px 0px 192px 0px;
 }
 
 #reboot {
-    background-image: image(url("$HOME/.config/wlogout/icons/reboot_${BtnCol}.png"), url("/usr/share/wlogout/icons/reboot.png"), url("/usr/local/share/wlogout/icons/reboot.png"));
+    background-image: image(url("/home/lostimagin4tion/.config/wlogout/icons/reboot_white.png"));
     border-radius: 0px 32px 32px 0px;
     margin : 192px 0px 192px 0px;
 }
