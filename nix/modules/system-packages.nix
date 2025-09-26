@@ -6,6 +6,7 @@
     librsvg
 
     # utils
+    neofetch
     killall
     zip
     unzip
