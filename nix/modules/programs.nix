@@ -19,6 +19,24 @@
 
     gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
 
+    zsh = {
+      enable = true;
+      enableCompletion = true;
+      autosuggestions.enable = true;
+      syntaxHighlighting.enable = true;
+
+      ohMyZsh = {
+        enable = true;
+        plugins = [
+          "git"
+        ];
+        theme = "robbyrussell";
+      };
+
+      histSize = 10000;
+      histFile = "$HOME/.zsh_history";
+    };
+
     git = {
       enable = true;
       config = {

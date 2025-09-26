@@ -5,6 +5,8 @@
     isNormalUser = true;
     description = "lostimagin4tion";
     extraGroups = [ "networkmanager" "wheel" "video" "input" ];
+
+    shell = pkgs.zsh;
   };
 
   home-manager = {
