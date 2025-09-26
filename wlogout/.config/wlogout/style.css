@@ -28,7 +28,7 @@ button:focus#suspend,
 button:focus#shutdown,
 button:focus#hibernate,
 button:focus#reboot {
-    background-color: rgba(166, 173, 200, 1);
+    background-color: rgb(171, 135, 207);
     background-size: 30%;
     border-radius: 32px;
     margin: 160px 0px 160px 0px;
@@ -40,7 +40,7 @@ button:hover#suspend,
 button:hover#shutdown,
 button:hover#hibernate,
 button:hover#reboot {
-    background-color: rgb(152, 127, 178);
+    background-color: rgba(166, 173, 200, 1);
     background-size: 40%;
     border-radius: 5px;
     animation: gradient_f 20s ease-in infinite;
