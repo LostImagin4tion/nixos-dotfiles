@@ -26,7 +26,6 @@
     # utils
     nwg-look
     swaynotificationcenter
-    xdg-desktop-portal-gtk
     hyprshot
     pamixer
     pavucontrol
