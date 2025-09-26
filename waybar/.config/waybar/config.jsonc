@@ -15,7 +15,7 @@
     "tray",
     "group/connectivity",
     "group/system",
-    "custom/power-menu"
+    "group/power"
   ],
 
   "group/hardware-info": {
@@ -50,6 +50,14 @@
       "pulseaudio#microphone",
       "backlight",
       "hyprland/language"
+    ]
+  },
+
+  "group/power": {
+    "orientation": "horizontal",
+    "modules": [
+      "power-profiles-daemon",
+      "custom/power-menu"
     ]
   },
 
@@ -160,6 +168,18 @@
     "format-icons": ["󰃞", "󰃟", "󰃠"],
     "on-scroll-up": "brightnessctl -q set 1%+",
     "on-scroll-down": "brightnessctl -q set 1%-"
+  },
+
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "",
+      "performance": "",
+      "balanced": "",
+      "power-saver": ""
+    }
   },
 
   "custom/power-menu": {
