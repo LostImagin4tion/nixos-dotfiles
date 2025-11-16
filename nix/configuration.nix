@@ -9,6 +9,7 @@
     modules/fonts.nix
     modules/hardware-configuration.nix
     modules/locale.nix
+    modules/nvidia.nix
     modules/programs.nix
     modules/services.nix
     modules/system-packages.nix
@@ -29,9 +30,6 @@
 
   hardware = {
     bluetooth.enable = true;
-
-    graphics.enable = true;
-    nvidia.modesetting.enable = true;
   };
 
   security = {
