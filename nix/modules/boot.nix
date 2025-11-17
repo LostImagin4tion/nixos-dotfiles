@@ -5,7 +5,7 @@
     loader = {
       systemd-boot = {
         enable = true;
-        configurationLimit = 50;
+        configurationLimit = 20;
       };
       efi.canTouchEfiVariables = true;
       
@@ -17,7 +17,7 @@
       #};
     };
 
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackages;
     kernelParams = [ "acpi_backlight=video" ];
   };
 }

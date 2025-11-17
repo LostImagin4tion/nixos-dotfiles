@@ -14,6 +14,8 @@
     wget
     curl
     wl-clipboard
+    nvtopPackages.full
+    lshw
 
     # apps
     neovim
