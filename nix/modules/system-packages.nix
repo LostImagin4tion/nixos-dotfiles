@@ -18,6 +18,7 @@
     lshw
 
     # apps
+    codex
     neovim
     stow
 
