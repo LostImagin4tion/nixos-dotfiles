@@ -30,8 +30,6 @@
 предыдущее поколение в systemd-boot или выполни `sudo nixos-rebuild switch --rollback`.
 Откат поколения не откатывает файлы в домашнем каталоге.
 
-- Для проверки SSH и JupyterHub в двух виртуальных машинах выполни
-  `nix flake check ./nix -L`. Нужен KVM.
 - Для осознанного обновления пакетов в пределах 26.11 выполни
   `nix flake update --flake ./nix nixpkgs`, проверь изменения в [nix/flake.lock](nix/flake.lock)
   и повтори сборку.

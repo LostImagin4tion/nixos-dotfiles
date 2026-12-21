@@ -8,8 +8,7 @@ NixOS собирает систему из конфигурации, котор�
 [flake.nix](flake.nix) задаёт сборку `nixos-lostimagination`, а
 [flake.lock](flake.lock) фиксирует версию nixpkgs. В [configuration.nix](configuration.nix)
 подключаются [модули](modules/) для загрузчика, NVIDIA, Fish, JupyterHub и других
-компонентов. [Тесты](tests/) проверяют вход в JupyterHub через SSH на двух
-виртуальных машинах.
+компонентов.
 
 Из этого каталога запусти `./nix-switch.sh build --no-link` для сборки
 или `./nix-switch.sh switch` для применения. Подробности есть в
