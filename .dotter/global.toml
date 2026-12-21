@@ -16,3 +16,6 @@
 "vscode/settings.json" = { target = "~/Library/Application Support/Code/User/settings.json", type = "symbolic" }
 "vscode/keybindings.json" = { target = "~/Library/Application Support/Code/User/keybindings.json", type = "symbolic" }
 "vscode/snippets" = { target = "~/Library/Application Support/Code/User/snippets", type = "symbolic", recurse = false }
+
+[hyprland.files]
+"hypr/.config/hypr" = { target = "~/.config/hypr", type = "symbolic" }

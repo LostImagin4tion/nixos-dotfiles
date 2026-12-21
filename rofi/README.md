@@ -2,7 +2,7 @@
 
 Rofi позволяет запустить программу по нескольким буквам её названия.
 Команда `rofi -show drun` открывает поиск по установленным приложениям.
-В прежнем [модуле Hyprland](../hypr/.config/hypr/modules/keybindings.conf)
+В [модуле Hyprland](../hypr/.config/hypr/modules/bindings.lua)
 она назначена на Super + Space.
 
 [config.rasi](.config/rofi/config.rasi) задаёт расположение строки поиска

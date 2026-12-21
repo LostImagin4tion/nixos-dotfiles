@@ -6,7 +6,7 @@
 
 | Профиль | Программы |
 | --- | --- |
-| [nixos.toml](nixos.toml) | Ghostty, Starship и VS Code. Fish на этой машине настраивает NixOS. |
+| [nixos.toml](nixos.toml) | Ghostty, Starship, VS Code и Hyprland. Fish на этой машине настраивает NixOS. |
 | [macos.toml](macos.toml) | Ghostty, Fish, Starship и VS Code. Личный `~/.config/fish/config.fish` остаётся на месте. |
 
 Перед первым применением прочитай [инструкцию для VS Code](../vscode/README.md).
