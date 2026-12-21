@@ -20,7 +20,11 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Additional local accounts, each with one or more SSH public keys.
-  workstation.jupyterGuests = { };
+  workstation.jupyterGuests = {
+    esparshina = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPzq9uQX8Y+GsO0jLk6Zp39itzQuUJoDe9UBE4woKqQJ esparshina@esparshina-Mac"
+    ];
+  };
 
   xdg.portal = {
     enable = true;
