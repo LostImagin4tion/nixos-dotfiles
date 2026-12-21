@@ -6,6 +6,7 @@
     modules/environment.nix
     modules/fonts.nix
     modules/hardware-configuration.nix
+    modules/jupyterhub.nix
     modules/locale.nix
     modules/nvidia.nix
     modules/programs.nix
@@ -16,6 +17,9 @@
 
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Additional local accounts, each with one or more SSH public keys.
+  workstation.jupyterGuests = { };
 
   xdg.portal = {
     enable = true;
