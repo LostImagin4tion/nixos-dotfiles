@@ -5,7 +5,10 @@ hl.config({
         gaps_out = 4,
         border_size = 2,
         col = {
-            active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
+            active_border = {
+                colors = { "rgba(33ccffee)", "rgba(00ff99ee)" },
+                angle = 45,
+            },
             inactive_border = "rgba(595959aa)",
         },
         resize_on_border = false,
@@ -14,19 +17,47 @@ hl.config({
     decoration = {
         rounding = 10,
         rounding_power = 2,
-        shadow = { enabled = true, range = 4, render_power = 3, color = "rgba(1a1a1aee)" },
-        blur = { enabled = true, size = 3, passes = 1, vibrancy = 0.1696 },
+        shadow = {
+            enabled = true,
+            range = 4,
+            render_power = 3,
+            color = "rgba(1a1a1aee)",
+        },
+        blur = {
+            enabled = true,
+            size = 3,
+            passes = 1,
+            vibrancy = 0.1696,
+        },
     },
     animations = { enabled = true },
 })
 
-hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
-hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
-hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
-hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
+hl.curve("easeOutQuint", {
+    type = "bezier",
+    points = { { 0.23, 1 }, { 0.32, 1 } },
+})
+hl.curve("linear", {
+    type = "bezier",
+    points = { { 0, 0 }, { 1, 1 } },
+})
+hl.curve("almostLinear", {
+    type = "bezier",
+    points = { { 0.5, 0.5 }, { 0.75, 1 } },
+})
+hl.curve("quick", {
+    type = "bezier",
+    points = { { 0.15, 0 }, { 0.1, 1 } },
+})
 
 local function animate(leaf, speed, bezier, style)
-    hl.animation({ leaf = leaf, enabled = true, speed = speed, bezier = bezier, style = style })
+    hl.animation({
+        leaf = leaf,
+        enabled = true,
+        speed = speed,
+        bezier = bezier,
+        style = style,
+    })
 end
 
 animate("global", 10, "default")

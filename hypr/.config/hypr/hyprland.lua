@@ -5,7 +5,12 @@ hl.monitor({
     position = "auto",
     scale = 5 / 3,
 })
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+hl.monitor({
+    output = "",
+    mode = "preferred",
+    position = "auto",
+    scale = "auto",
+})
 
 hl.env("XCURSOR_SIZE", "22")
 hl.env("HYPRCURSOR_SIZE", "22")
@@ -41,8 +46,12 @@ hl.window_rule({
 hl.window_rule({
     name = "fix-xwayland-drags",
     match = {
-        class = "^$", title = "^$", xwayland = true,
-        float = true, fullscreen = false, pin = false,
+        class = "^$",
+        title = "^$",
+        xwayland = true,
+        float = true,
+        fullscreen = false,
+        pin = false,
     },
     no_focus = true,
 })

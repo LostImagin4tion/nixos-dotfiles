@@ -4,7 +4,12 @@
   users.users.lostimagination = {
     isNormalUser = true;
     description = "lostimagination";
-    extraGroups = [ "networkmanager" "wheel" "video" "input" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "video"
+      "input"
+    ];
 
     shell = pkgs.fish;
 

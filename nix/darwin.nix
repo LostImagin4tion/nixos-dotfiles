@@ -2,7 +2,8 @@
 
 {
   nixpkgs.hostPlatform = "aarch64-darwin";
-  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "vscode";
+  nixpkgs.config.allowUnfreePredicate =
+    pkg: lib.getName pkg == "vscode";
 
   # Set to false if Determinate manages the Nix daemon.
   nix.enable = true;

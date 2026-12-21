@@ -16,7 +16,12 @@ bind("SUPER + J", dsp.layout("togglesplit"))
 bind("SUPER + mouse:272", dsp.window.drag(), { mouse = true })
 bind("SUPER + mouse:273", dsp.window.resize(), { mouse = true })
 
-for _, direction in ipairs({ "left", "right", "up", "down" }) do
+for _, direction in ipairs({
+    "left",
+    "right",
+    "up",
+    "down",
+}) do
     bind("SUPER + " .. direction, dsp.focus({ direction = direction }))
 end
 
@@ -33,12 +38,36 @@ bind("SUPER + mouse_up", dsp.focus({ workspace = "e-1" }))
 
 local locked = { locked = true }
 local repeating = { locked = true, repeating = true }
-bind("XF86AudioRaiseVolume", dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), repeating)
-bind("XF86AudioLowerVolume", dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), repeating)
-bind("XF86AudioMute", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), locked)
-bind("XF86AudioMicMute", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), locked)
-bind("XF86MonBrightnessUp", dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), repeating)
-bind("XF86MonBrightnessDown", dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), repeating)
+bind(
+    "XF86AudioRaiseVolume",
+    dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+    repeating
+)
+bind(
+    "XF86AudioLowerVolume",
+    dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+    repeating
+)
+bind(
+    "XF86AudioMute",
+    dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+    locked
+)
+bind(
+    "XF86AudioMicMute",
+    dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+    locked
+)
+bind(
+    "XF86MonBrightnessUp",
+    dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),
+    repeating
+)
+bind(
+    "XF86MonBrightnessDown",
+    dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),
+    repeating
+)
 bind("XF86AudioNext", dsp.exec_cmd("playerctl next"), locked)
 bind("XF86AudioPause", dsp.exec_cmd("playerctl play-pause"), locked)
 bind("XF86AudioPlay", dsp.exec_cmd("playerctl play-pause"), locked)

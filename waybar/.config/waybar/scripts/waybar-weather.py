@@ -116,7 +116,10 @@ def render(weather):
                 f"{time:02d} {icon(hour)} {format_temp(hour['FeelsLikeC'])} "
                 f"{description(hour)}" + (f", {chances}" if chances else "")
             )
-    return {"text": f"{icon(current)} {feels_like}°C", "tooltip": "\n".join(lines)}
+    return {
+        "text": f"{icon(current)} {feels_like}°C",
+        "tooltip": "\n".join(lines),
+    }
 
 
 def main():
@@ -124,8 +127,20 @@ def main():
         response = requests.get("https://wttr.in/?format=j1", timeout=(3, 5))
         response.raise_for_status()
         data = render(response.json())
-    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, AttributeError, OverflowError):
-        data = {"text": "🌡 —", "tooltip": "Weather unavailable", "class": "offline"}
+    except (
+        requests.RequestException,
+        ValueError,
+        KeyError,
+        IndexError,
+        TypeError,
+        AttributeError,
+        OverflowError,
+    ):
+        data = {
+            "text": "🌡 —",
+            "tooltip": "Weather unavailable",
+            "class": "offline",
+        }
     print(json.dumps(data, ensure_ascii=False))
 
 

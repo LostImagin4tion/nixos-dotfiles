@@ -1,30 +1,53 @@
-[ghostty.files]
-"ghostty/.config/ghostty/config.ghostty" = { target = "~/.config/ghostty/config.ghostty", type = "symbolic" }
+[ghostty.files."ghostty/.config/ghostty/config.ghostty"]
+target = "~/.config/ghostty/config.ghostty"
+type = "symbolic"
 
-[fish.files]
-"fish/.config/fish/conf.d/dotfiles-macos.fish" = { target = "~/.config/fish/conf.d/dotfiles-macos.fish", type = "symbolic" }
+[fish.files."fish/.config/fish/conf.d/dotfiles-macos.fish"]
+target = "~/.config/fish/conf.d/dotfiles-macos.fish"
+type = "symbolic"
 
-[starship.files]
-"starship/.config/starship.toml" = { target = "~/.config/starship.toml", type = "symbolic" }
+[starship.files."starship/.config/starship.toml"]
+target = "~/.config/starship.toml"
+type = "symbolic"
 
-[vscode-linux.files]
-"vscode/settings.json" = { target = "~/.config/Code/User/settings.json", type = "symbolic" }
-"vscode/keybindings.json" = { target = "~/.config/Code/User/keybindings.json", type = "symbolic" }
-"vscode/snippets" = { target = "~/.config/Code/User/snippets", type = "symbolic", recurse = false }
+[vscode-linux.files."vscode/settings.json"]
+target = "~/.config/Code/User/settings.json"
+type = "symbolic"
 
-[vscode-macos.files]
-"vscode/settings.json" = { target = "~/Library/Application Support/Code/User/settings.json", type = "symbolic" }
-"vscode/keybindings.json" = { target = "~/Library/Application Support/Code/User/keybindings.json", type = "symbolic" }
-"vscode/snippets" = { target = "~/Library/Application Support/Code/User/snippets", type = "symbolic", recurse = false }
+[vscode-linux.files."vscode/keybindings.json"]
+target = "~/.config/Code/User/keybindings.json"
+type = "symbolic"
 
-[hyprland.files]
-"hypr/.config/hypr" = { target = "~/.config/hypr", type = "symbolic" }
+[vscode-linux.files."vscode/snippets"]
+target = "~/.config/Code/User/snippets"
+type = "symbolic"
+recurse = false
 
-[waybar.files]
-"waybar/.config/waybar" = { target = "~/.config/waybar", type = "symbolic" }
+[vscode-macos.files."vscode/settings.json"]
+target = "~/Library/Application Support/Code/User/settings.json"
+type = "symbolic"
 
-[rofi.files]
-"rofi/.config/rofi" = { target = "~/.config/rofi", type = "symbolic" }
+[vscode-macos.files."vscode/keybindings.json"]
+target = "~/Library/Application Support/Code/User/keybindings.json"
+type = "symbolic"
 
-[wlogout.files]
-"wlogout/.config/wlogout" = { target = "~/.config/wlogout", type = "symbolic" }
+[vscode-macos.files."vscode/snippets"]
+target = "~/Library/Application Support/Code/User/snippets"
+type = "symbolic"
+recurse = false
+
+[hyprland.files."hypr/.config/hypr"]
+target = "~/.config/hypr"
+type = "symbolic"
+
+[waybar.files."waybar/.config/waybar"]
+target = "~/.config/waybar"
+type = "symbolic"
+
+[rofi.files."rofi/.config/rofi"]
+target = "~/.config/rofi"
+type = "symbolic"
+
+[wlogout.files."wlogout/.config/wlogout"]
+target = "~/.config/wlogout"
+type = "symbolic"

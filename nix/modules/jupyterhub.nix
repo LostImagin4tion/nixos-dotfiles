@@ -25,7 +25,9 @@ in
     assertions = [
       {
         assertion = lib.all (name:
-          name != owner && name != "root" && builtins.match "[a-z][a-z0-9_-]*" name != null
+          name != owner
+          && name != "root"
+          && builtins.match "[a-z][a-z0-9_-]*" name != null
         ) (builtins.attrNames guests);
         message = "Use separate, lowercase Linux user names for JupyterHub guests.";
       }
@@ -36,7 +38,9 @@ in
       isNormalUser = true;
       homeMode = "700";
       extraGroups = [ guestGroup ];
-      openssh.authorizedKeys.keys = map (key: ''from="192.168.1.0/24" ${key}'') keys;
+      openssh.authorizedKeys.keys = map (key:
+        ''from="192.168.1.0/24" ${key}''
+      ) keys;
     }) guests;
 
     # Only trust the administrator-managed keys. Guests can write to their homes.

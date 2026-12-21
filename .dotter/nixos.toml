@@ -1,1 +1,9 @@
-packages = ["ghostty", "starship", "vscode-linux", "hyprland", "waybar", "rofi", "wlogout"]
+packages = [
+    "ghostty",
+    "starship",
+    "vscode-linux",
+    "hyprland",
+    "waybar",
+    "rofi",
+    "wlogout",
+]
