@@ -1,7 +1,7 @@
 # Конфиги для NixOS и macOS
 
 На NixOS 26.11 здесь описана рабочая станция `nixos-lostimagination`.
-На Mac используй [профиль Dotter для Ghostty, Fish и Starship](.dotter/README.md).
+На Mac используй [профиль Dotter для Ghostty, Fish, Starship и VS Code](.dotter/README.md).
 Команды ниже выполняются из корня репозитория.
 
 ## Что где лежит
@@ -9,7 +9,8 @@
 | Каталог | Назначение |
 | --- | --- |
 | [nix](nix/README.md) | Сборка NixOS, загрузчик, драйверы, Fish и JupyterHub |
-| [.dotter](.dotter/README.md) | Выбор программ и установка ссылок на конфиги в macOS |
+| [.dotter](.dotter/README.md) | Профили Dotter для NixOS и macOS |
+| [vscode](vscode/README.md) | Настройки, горячие клавиши, сниппеты и расширения VS Code |
 | [fish](fish/README.md) | Подключение Starship к интерактивной оболочке Fish на Mac |
 | [ghostty](ghostty/README.md) | Терминал Ghostty с темой Catppuccin Mocha для обеих ОС |
 | [hypr](hypr/README.md) | Управление окнами, рабочими столами и горячими клавишами в Hyprland |
@@ -53,6 +54,17 @@ stow --no-folding --target="$HOME" ghostty starship
 ```
 
 В [Hyprland](hypr/README.md) сочетание Super + T открывает Ghostty.
+
+## VS Code
+
+NixOS устанавливает редактор и Dotter. Перед первым применением сохрани свои
+[настройки VS Code](vscode/README.md). В профиле NixOS Dotter управляет только
+редактором. Ghostty и Starship остаются под управлением Stow.
+
+```sh
+dotter -l .dotter/nixos.toml --dry-run
+dotter -l .dotter/nixos.toml
+```
 
 ## JupyterHub
 

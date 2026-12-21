@@ -13,3 +13,6 @@ NixOS собирает систему из конфигурации, котор�
 Из этого каталога запусти `./nix-switch.sh build --no-link` для сборки
 или `./nix-switch.sh switch` для применения. Подробнее о
 [сборке и откате](../README.md#сборка-и-обновления).
+
+На Mac с Apple Silicon этот же flake предоставляет [VS Code](../vscode/README.md)
+как отдельный пакет `packages.aarch64-darwin.vscode`.

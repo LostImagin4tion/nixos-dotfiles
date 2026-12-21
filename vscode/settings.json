@@ -1,0 +1,239 @@
+{
+  "security.workspace.trust.untrustedFiles": "open",
+  "lldb.launch.expressions": "native",
+  "[idl]": {
+    "editor.defaultFormatter": "idl.idl-for-vscode"
+  },
+  "editor.minimap.enabled": false,
+  "files.autoSave": "afterDelay",
+  "chat.instructionsFilesLocations": {
+    ".github/instructions": true
+  },
+  "database-client.autoSync": true,
+  "editor.fontSize": 13,
+  "workbench.commandPalette.history": 100,
+  "workbench.tree.indent": 20,
+  "cmake.allowUnsupportedPresetsVersions": true,
+  "cmake.automaticReconfigure": false,
+  "cmake.configureArgs": [
+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+  ],
+  "explorer.autoReveal": false,
+  "extensions.ignoreRecommendations": true,
+  "workbench.editorAssociations": {
+    "**/.arc/sequencer/todo": "arcanum.interactiveRebaseEditor",
+    "**/.arc/sequencer/arc-rebase-todo": "arcanum.interactiveRebaseEditor"
+  },
+  "git.useEditorAsCommitInput": false,
+  "editor.fontFamily": "JetBrains Mono",
+  "editor.fontLigatures": false,
+  "terminal.integrated.defaultProfile.osx": "fish",
+  "[dockercompose]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "advanced",
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": true
+    },
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "terminal.integrated.fontLigatures.enabled": false,
+  "terminal.integrated.fontFamily": "'RobotoMono Nerd Font', monospace",
+  "terminal.integrated.defaultProfile.linux": "fish",
+  "cmake.options.statusBarVisibility": "visible",
+  "cmake.useCMakePresets": "always",
+  "code-runner.runInTerminal": true,
+  "java.jdt.ls.androidSupport.enabled": "on",
+  "java.project.importOnFirstTimeStartup": "interactive",
+  "java.import.gradle.enabled": false,
+  "vscode-yandex-arc.arcStatusUpdateMode": "delayed",
+  "idl.dontAsk": {
+    "forIDLDir": false,
+    "forIconChange": false,
+    "forFormatterChange": false,
+    "forMCPConfig": true,
+    "toOpenDocs": true
+  },
+  "makefile.configureOnOpen": false,
+  "redhat.telemetry.enabled": false,
+  "extensions.supportNodeGlobalNavigator": true,
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "lualatexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-lualatex",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "xelatexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-xelatex",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "latexmk_rconly",
+      "command": "latexmk",
+      "args": [
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-output-directory=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "bibtex",
+      "command": "bibtex",
+      "args": [
+        "%DOCFILE%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "rnw2tex",
+      "command": "Rscript",
+      "args": [
+        "-e",
+        "knitr::opts_knit$set(concordance = TRUE); knitr::knit('%DOCFILE_EXT%')"
+      ],
+      "env": {}
+    },
+    {
+      "name": "jnw2tex",
+      "command": "julia",
+      "args": [
+        "-e",
+        "using Weave; weave(\"%DOC_EXT%\", doctype=\"tex\")"
+      ],
+      "env": {}
+    },
+    {
+      "name": "jnw2texminted",
+      "command": "julia",
+      "args": [
+        "-e",
+        "using Weave; weave(\"%DOC_EXT%\", doctype=\"texminted\")"
+      ],
+      "env": {}
+    },
+    {
+      "name": "pnw2tex",
+      "command": "pweave",
+      "args": [
+        "-f",
+        "tex",
+        "%DOC_EXT%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "pnw2texminted",
+      "command": "pweave",
+      "args": [
+        "-f",
+        "texminted",
+        "%DOC_EXT%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "tectonic",
+      "command": "tectonic",
+      "args": [
+        "--synctex",
+        "--keep-logs",
+        "--print",
+        "%DOC%.tex"
+      ],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "xelatex",
+      "tools": [
+        "xelatexmk"
+      ]
+    },
+    {
+      "name": "pdflatex",
+      "tools": [
+        "pdflatex"
+      ]
+    }
+  ],
+  "latex-workshop.latex.outDir": "%DIR%/latex-build/",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "python.analysis.typeCheckingMode": "strict",
+  "git.blame.editorDecoration.enabled": false,
+  "git.blame.statusBarItem.enabled": true,
+  "workbench.editor.enablePreview": false,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "cmake.showConfigureWithDebuggerNotification": false,
+  "workbench.colorTheme": "Dark Modern",
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.environmentVariables": [],
+  "claudeCode.useCtrlEnterToSend": true,
+  "yaml.disableSchemaDetection": [
+    "**/.github/workflows/*.yml",
+    "**/.github/workflows/*.yaml",
+    "**/.gitea/workflows/*.yml",
+    "**/.gitea/workflows/*.yaml",
+    "**/.forgejo/workflows/*.yml",
+    "**/.forgejo/workflows/*.yaml"
+  ],
+  "vscode-yandex-arc.setArcEditorCustomCommand": "nvim",
+  "rust-analyzer.check.command": "clippy",
+  "security.workspace.trust.enabled": false,
+  "dev.containers.dockerPath": "podman",
+  "rust-analyzer.inlayHints.chainingHints.enable": false,
+  "rust-analyzer.inlayHints.typeHints.enable": false,
+  "chatgpt.localeOverride": "en-US",
+  "chatgpt.reviewDelivery": "inline",
+  "markdown-preview-enhanced.codeBlockTheme": "vscode.css",
+  "markdown-preview-enhanced.revealjsTheme": "vscode.css",
+  "markdown-preview-enhanced.previewTheme": "vscode.css",
+  "markdown-preview-enhanced.mermaidTheme": "dark",
+  "claudeCode.newLook": true
+}

@@ -6,3 +6,13 @@
 
 [starship.files]
 "starship/.config/starship.toml" = { target = "~/.config/starship.toml", type = "symbolic" }
+
+[vscode-linux.files]
+"vscode/settings.json" = { target = "~/.config/Code/User/settings.json", type = "symbolic" }
+"vscode/keybindings.json" = { target = "~/.config/Code/User/keybindings.json", type = "symbolic" }
+"vscode/snippets" = { target = "~/.config/Code/User/snippets", type = "symbolic", recurse = false }
+
+[vscode-macos.files]
+"vscode/settings.json" = { target = "~/Library/Application Support/Code/User/settings.json", type = "symbolic" }
+"vscode/keybindings.json" = { target = "~/Library/Application Support/Code/User/keybindings.json", type = "symbolic" }
+"vscode/snippets" = { target = "~/Library/Application Support/Code/User/snippets", type = "symbolic", recurse = false }

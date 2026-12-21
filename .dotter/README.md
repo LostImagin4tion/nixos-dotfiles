@@ -1,13 +1,26 @@
-# Ghostty, Fish и Starship на macOS
+# Профили Dotter
 
 [Dotter](https://github.com/SuperCuber/dotter/wiki/1.-Getting-Started) связывает файлы
 в домашнем каталоге с их исходниками в этом репозитории. В [global.toml](global.toml)
-заданы пути, а в [macos.toml](macos.toml) выбраны Ghostty, Fish и Starship.
-Профиль создаёт три ссылки. Личный `~/.config/fish/config.fish` остаётся на месте.
+заданы пути. Выбери один профиль для машины.
 
-## Первый запуск
+| Профиль | Программы |
+| --- | --- |
+| [nixos.toml](nixos.toml) | Только VS Code. Ghostty и Starship подключает Stow. |
+| [macos.toml](macos.toml) | Ghostty, Fish, Starship и VS Code. Личный `~/.config/fish/config.fish` остаётся на месте. |
 
-На Mac из корня репозитория установи недостающие программы через
+Перед первым применением прочитай [инструкцию для VS Code](../vscode/README.md).
+После создания ссылок [post_deploy.sh](post_deploy.sh) запускает установку
+недостающих расширений редактора. В режиме `--dry-run` скрипт не запускается.
+
+## Первый запуск на NixOS
+
+После активации системы выполни [команды для NixOS](../README.md#vs-code).
+
+## Первый запуск на Mac
+
+На Apple Silicon установи [VS Code через Nix](../vscode/README.md).
+Остальные недостающие программы можно установить через
 [Homebrew](https://brew.sh/). Оставь в командах только нужные пакеты.
 
 ```sh
@@ -56,9 +69,8 @@ dotter --local-config .dotter/macos.toml undeploy
 Исходники в Git сохраняются. Перед перемещением репозитория сними ссылки
 и создай их заново из нового каталога.
 
-## Переход на Nix в будущем
+## Пакеты на Mac
 
-Менеджер пакетов можно менять отдельно от Dotter. Для Apple Silicon в закреплённом
-nixpkgs доступны `fish`, `starship`, `dotter` и `ghostty-bin`.
-На Intel Mac этот выпуск nixpkgs 26.11 не поддерживает `x86_64-darwin`.
-Текущий [flake](../nix/flake.nix) описывает только рабочую станцию NixOS.
+Для Apple Silicon [flake](../nix/flake.nix) предоставляет VS Code.
+Позже можно отдельно перенести в Nix пакеты `fish`, `starship`, `dotter` и
+`ghostty-bin`, сохранив профиль Dotter.

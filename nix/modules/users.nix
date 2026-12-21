@@ -13,6 +13,7 @@
       telegram-desktop
       obsidian
       discord
+      dotter
       vscode
     ];
   };
