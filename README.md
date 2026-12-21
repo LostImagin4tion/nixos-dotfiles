@@ -1,14 +1,17 @@
-# NixOS • nixos-lostimagination
+# Конфиги для NixOS и macOS
 
-Рабочая станция на NixOS 26.11. Все команды ниже запускаются из корня репозитория.
-Скрипт `nix-switch.sh` находит [flake](nix/flake.nix) рядом с собой.
-Новые модули нужно добавить в Git перед сборкой, иначе Nix их не увидит.
+На NixOS 26.11 здесь описана рабочая станция `nixos-lostimagination`.
+На Mac используй [профиль Dotter для терминалов, Fish и Starship](.dotter/README.md).
+Команды ниже выполняются из корня репозитория.
 
 ## Что где лежит
 
 | Каталог | Назначение |
 | --- | --- |
 | [nix](nix/README.md) | Сборка NixOS, загрузчик, драйверы, Fish и JupyterHub |
+| [.dotter](.dotter/README.md) | Выбор программ и установка ссылок на конфиги в macOS |
+| [fish](fish/README.md) | Подключение Starship к интерактивной оболочке Fish на Mac |
+| [ghostty](ghostty/README.md) | Терминал Ghostty с темой Catppuccin Mocha для обеих ОС |
 | [hypr](hypr/README.md) | Управление окнами, рабочими столами и горячими клавишами в Hyprland |
 | [kitty](kitty/README.md) | Шрифт и цвета терминала Kitty |
 | [starship](starship/README.md) | Приглашение командной строки с текущим каталогом и веткой Git |
@@ -18,6 +21,9 @@
 | [wofi](wofi/README.md) | Оформление альтернативного меню запуска Wofi |
 
 ## Сборка и обновления
+
+На NixOS скрипт `nix-switch.sh` находит [flake](nix/flake.nix) рядом с собой.
+Новые модули нужно добавить в Git перед сборкой, иначе Nix их не увидит.
 
 ```sh
 ./nix/nix-switch.sh build --no-link
@@ -36,7 +42,7 @@
 - [Аудит конфигов](nix/AUDIT.md) содержит рекомендации по рабочему столу,
   замене GNU Stow и настройке загрузки.
 
-## Fish и терминал
+## Fish и терминал на NixOS
 
 После первой активации войди в новую сессию. Kitty использует оболочку
 из учётной записи. NixOS подключает Starship и Git-сокращения Fish.
@@ -46,6 +52,8 @@
 stow --simulate --verbose --no-folding --target="$HOME" kitty starship
 stow --no-folding --target="$HOME" kitty starship
 ```
+
+[Ghostty можно попробовать отдельно](ghostty/README.md) без смены терминала по умолчанию.
 
 ## JupyterHub
 

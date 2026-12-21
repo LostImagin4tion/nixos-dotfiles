@@ -1,0 +1,11 @@
+[kitty.files]
+"kitty/.config/kitty" = { target = "~/.config/kitty", type = "symbolic" }
+
+[ghostty.files]
+"ghostty/.config/ghostty/config.ghostty" = { target = "~/.config/ghostty/config.ghostty", type = "symbolic" }
+
+[fish.files]
+"fish/.config/fish/conf.d/dotfiles-macos.fish" = { target = "~/.config/fish/conf.d/dotfiles-macos.fish", type = "symbolic" }
+
+[starship.files]
+"starship/.config/starship.toml" = { target = "~/.config/starship.toml", type = "symbolic" }
