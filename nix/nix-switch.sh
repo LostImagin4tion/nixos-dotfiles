@@ -1,4 +1,5 @@
-#!usr/bin/env bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-sudo nixos-rebuild switch \
-    -I nixos-config=./configuration.nix
+script_dir=$(dirname -- "$(realpath -- "$0")")
+exec sudo nixos-rebuild "${1:-switch}" -I "nixos-config=$script_dir/configuration.nix"

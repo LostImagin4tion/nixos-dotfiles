@@ -6,7 +6,7 @@
     librsvg
 
     # utils
-    neofetch
+    fastfetch
     killall
     zip
     unzip
@@ -31,15 +31,16 @@
     swaynotificationcenter
     hyprshot
     pamixer
+    pipewire.jack # Run JACK clients with pw-jack.
+    playerctl
     pavucontrol
     brightnessctl
 
     # apps
     kitty
     waybar
-    rofi-wayland
+    rofi
     hyprpaper
-    starship
     wlogout
 
     (python311.withPackages (ps: with ps; [

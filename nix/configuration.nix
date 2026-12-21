@@ -1,8 +1,15 @@
-{ config, pkgs, ... }:
+{ ... }:
 
+let
+  # Pin Home Manager from release-26.11 alongside the NixOS 26.11 channel.
+  homeManager = builtins.fetchTarball {
+    url = "https://github.com/nix-community/home-manager/archive/9119e111003c5f7bacaf5c51e554f93d8c32f1f1.tar.gz";
+    sha256 = "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8=";
+  };
+in
 {
   imports = [
-    <home-manager/nixos>
+    (homeManager + "/nixos")
 
     modules/boot.nix
     modules/environment.nix
@@ -21,11 +28,6 @@
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-gtk
-      pkgs.xdg-desktop-portal-wlr
-      pkgs.xdg-desktop-portal-hyprland
-    ];
   };
 
   hardware = {
