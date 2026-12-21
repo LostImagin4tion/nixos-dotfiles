@@ -44,8 +44,6 @@
     hyprpaper
     wlogout
 
-    (python311.withPackages (ps: with ps; [
-      requests
-    ]))
+    (python3.withPackages (ps: [ ps.requests ]))
   ];
 }
