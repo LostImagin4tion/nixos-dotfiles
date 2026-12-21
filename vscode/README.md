@@ -17,9 +17,10 @@ VS Code — редактор кода. Оба профиля [Dotter](../.dotter
 ## Установка
 
 На NixOS [пакеты пользователя](../nix/modules/users.nix) уже включают `vscode`
-и `dotter`. На Mac с Apple Silicon из корня репозитория выполни
-`nix profile add ./nix#vscode`. На Intel Mac закреплённый nixpkgs 26.11
-не поддерживает `x86_64-darwin`. Для установленного отдельно редактора нужен
+и `dotter`. На Mac с Apple Silicon их устанавливает
+[профиль nix-darwin](../nix/README.md#macos-на-apple-silicon).
+Если нужен только редактор, доступен отдельный пакет `nix profile add ./nix#vscode`.
+Для установленного отдельно редактора нужен
 [CLI](https://code.visualstudio.com/docs/configure/command-line) в `PATH`.
 Проверь его командой `code --version`.
 

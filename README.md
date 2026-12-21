@@ -1,14 +1,15 @@
 # Конфиги для NixOS и macOS
 
 На NixOS 26.11 здесь описана рабочая станция `nixos-lostimagination`.
-На Mac используй [профиль Dotter для Ghostty, Fish, Starship и VS Code](.dotter/README.md).
+На Mac с Apple Silicon [nix-darwin](nix/README.md#macos-на-apple-silicon)
+устанавливает программы, а [Dotter](.dotter/README.md) подключает их настройки.
 Команды ниже выполняются из корня репозитория.
 
 ## Что где лежит
 
 | Каталог | Назначение |
 | --- | --- |
-| [nix](nix/README.md) | Сборка NixOS, загрузчик, драйверы, Fish и JupyterHub |
+| [nix](nix/README.md) | Сборка NixOS и macOS, загрузчик, драйверы, Fish и JupyterHub |
 | [.dotter](.dotter/README.md) | Профили Dotter для NixOS и macOS |
 | [vscode](vscode/README.md) | Настройки, горячие клавиши, сниппеты и расширения VS Code |
 | [fish](fish/README.md) | Подключение Starship к интерактивной оболочке Fish на Mac |
@@ -56,6 +57,17 @@
 ```sh
 dotter -l .dotter/nixos.toml --dry-run
 dotter -l .dotter/nixos.toml
+```
+
+## Профиль macOS
+
+Выполни [первую установку nix-darwin](nix/README.md#macos-на-apple-silicon).
+Затем сохрани [локальные файлы VS Code](vscode/README.md) и подключи
+[профиль Mac](.dotter/README.md#первый-запуск-на-mac) от имени пользователя.
+
+```sh
+dotter -l .dotter/macos.toml --dry-run
+dotter -l .dotter/macos.toml
 ```
 
 ## JupyterHub

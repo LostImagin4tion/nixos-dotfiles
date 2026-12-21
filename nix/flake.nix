@@ -1,16 +1,29 @@
 {
-  description = "NixOS workstation";
+  description = "NixOS workstation and Apple Silicon Mac";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-
-  outputs = { nixpkgs, ... }: {
-    nixosConfigurations.nixos-lostimagination = nixpkgs.lib.nixosSystem {
-      modules = [ ./configuration.nix ];
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nix-darwin = {
+      url = "git+https://github.com/nix-darwin/nix-darwin.git?ref=nix-darwin-26.11&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    packages.aarch64-darwin.vscode = (import nixpkgs {
-      system = "aarch64-darwin";
-      config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "vscode";
-    }).vscode;
   };
+
+  outputs = { nixpkgs, nix-darwin, ... }:
+    let
+      mac = nix-darwin.lib.darwinSystem {
+        modules = [ ./darwin.nix ];
+      };
+    in
+    {
+      nixosConfigurations.nixos-lostimagination = nixpkgs.lib.nixosSystem {
+        modules = [ ./configuration.nix ];
+      };
+
+      darwinConfigurations.mac = mac;
+      packages.aarch64-darwin = {
+        inherit (mac.pkgs) vscode;
+        inherit (nix-darwin.packages.aarch64-darwin) darwin-rebuild;
+      };
+    };
 }

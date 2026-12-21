@@ -19,16 +19,11 @@
 
 ## Первый запуск на Mac
 
-На Apple Silicon установи [VS Code через Nix](../vscode/README.md).
-Остальные недостающие программы можно установить через
-[Homebrew](https://brew.sh/). Оставь в командах только нужные пакеты.
+Сначала установи [пакеты через nix-darwin](../nix/README.md#macos-на-apple-silicon).
+В новом окне терминала выполни `command -v dotter` и `code --version`.
+Команды Dotter выполняй из корня репозитория под своим пользователем.
 
-```sh
-brew install dotter fish starship
-brew install --cask ghostty
-```
-
-Сначала проверь, какие ссылки будут созданы.
+Проверь, какие ссылки будут созданы.
 
 ```sh
 dotter --local-config .dotter/macos.toml --dry-run
@@ -47,7 +42,8 @@ fish
 
 В новом сеансе проверь приглашение Starship. Команда `exit` вернёт тебя
 в прежнюю оболочку. Ghostty использует оболочку учётной записи.
-Чтобы сделать Fish основной, следуй [инструкции Fish](https://fishshell.com/docs/current/index.html#default-shell).
+Чтобы сделать Fish основной после активации nix-darwin, выполни
+`chsh -s /run/current-system/sw/bin/fish` и войди в учётную запись заново.
 
 Если Ghostty на Mac показывает другую тему, проверь
 `~/Library/Application Support/com.mitchellh.ghostty/`. Ghostty загружает
@@ -67,9 +63,3 @@ dotter --local-config .dotter/macos.toml undeploy
 Команда `undeploy` работает со всеми записями в текущем кэше Dotter.
 Исходники в Git сохраняются. Перед перемещением репозитория сними ссылки
 и создай их заново из нового каталога.
-
-## Пакеты на Mac
-
-Для Apple Silicon [flake](../nix/flake.nix) предоставляет VS Code.
-Позже можно отдельно перенести в Nix пакеты `fish`, `starship`, `dotter` и
-`ghostty-bin`, сохранив профиль Dotter.

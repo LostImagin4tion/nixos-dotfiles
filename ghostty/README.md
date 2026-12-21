@@ -8,6 +8,7 @@ Ghostty — терминал для Linux и macOS с вкладками и ра
 Конфиг подключается через [Dotter](../.dotter/README.md).
 В [Hyprland](../hypr/README.md) терминал открывается по Super + T.
 
-На Mac [профиль Dotter](../.dotter/README.md) подключает тот же файл
+На Mac [nix-darwin](../nix/darwin.nix) устанавливает `ghostty-bin`.
+[Профиль Dotter](../.dotter/README.md) подключает тот же файл
 в `~/.config/ghostty/config.ghostty`. Терминал автоматически распознаёт
 [Fish](https://ghostty.org/docs/features/shell-integration), когда он выбран оболочкой.
