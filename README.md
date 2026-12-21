@@ -47,7 +47,8 @@
 учётной записи. NixOS подключает Starship и Git-сокращения Fish.
 В [Hyprland](hypr/README.md) сочетание Super + T открывает Ghostty.
 
-[Dotter](.dotter/README.md) подключает Ghostty, Starship и VS Code.
+[Dotter](.dotter/README.md) подключает Ghostty, Starship, VS Code
+и рабочий стол Hyprland с Waybar, Rofi и Wlogout.
 Перед первым применением сохрани свои [настройки VS Code](vscode/README.md).
 Если проверка обнаружит конфликт, сравни файлы и сохрани локальные изменения
 до создания ссылок.

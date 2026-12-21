@@ -1,8 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import json
-import requests
 from datetime import datetime
+from html import escape
+
+import requests
 
 WEATHER_CODES = {
     '113': '☀️',
@@ -55,18 +57,12 @@ WEATHER_CODES = {
     '395': '❄️'
 }
 
-data = {}
-
-
-weather = requests.get("https://wttr.in/?format=j1").json()
-
-
-def format_time(time):
-    return time.replace("00", "").zfill(2)
+def icon(entry):
+    return WEATHER_CODES.get(str(entry["weatherCode"]), "🌡")
 
 
 def format_temp(temp):
-    return (hour['FeelsLikeC']+"°").ljust(3)
+    return f"{int(temp)}°".ljust(3)
 
 
 def format_chances(hour):
@@ -78,38 +74,60 @@ def format_chances(hour):
         "chanceofsnow": "Snow",
         "chanceofsunshine": "Sunshine",
         "chanceofthunder": "Thunder",
-        "chanceofwindy": "Wind"
+        "chanceofwindy": "Wind",
     }
-
     conditions = []
-    for event in chances.keys():
-        if int(hour[event]) > 0:
-            conditions.append(chances[event]+" "+hour[event]+"%")
+    for key, label in chances.items():
+        value = int(hour.get(key, 0))
+        if value > 0:
+            conditions.append(f"{label} {value}%")
     return ", ".join(conditions)
 
 
-data['text'] = WEATHER_CODES[weather['current_condition'][0]['weatherCode']] + \
-    " "+weather['current_condition'][0]['FeelsLikeC']+"°C"
+def description(entry):
+    return escape(entry["weatherDesc"][0]["value"])
 
-data['tooltip'] = f"<b>{weather['current_condition'][0]['weatherDesc'][0]['value']} {weather['current_condition'][0]['temp_C']}°C</b>\n"
-data['tooltip'] += f"Feels like: {weather['current_condition'][0]['FeelsLikeC']}°C\n"
-data['tooltip'] += f"Wind: {weather['current_condition'][0]['windspeedKmph']}Km/h\n"
-data['tooltip'] += f"Humidity: {weather['current_condition'][0]['humidity']}%\n"
-for i, day in enumerate(weather['weather']):
-    data['tooltip'] += f"\n<b>"
-    if i == 0:
-        data['tooltip'] += "Today, "
-    if i == 1:
-        data['tooltip'] += "Tomorrow, "
-    data['tooltip'] += f"{day['date']}</b>\n"
-    data['tooltip'] += f"⬆️ {day['maxtempC']}° ⬇️ {day['mintempC']}° "
-    data['tooltip'] += f"🌅 {day['astronomy'][0]['sunrise']} 🌇 {day['astronomy'][0]['sunset']}\n"
-    for hour in day['hourly']:
-        if i == 0:
-            if int(format_time(hour['time'])) < datetime.now().hour-2:
+
+def render(weather):
+    current = weather["current_condition"][0]
+    feels_like = int(current["FeelsLikeC"])
+    lines = [
+        f"<b>{description(current)} {int(current['temp_C'])}°C</b>",
+        f"Feels like: {feels_like}°C",
+        f"Wind: {int(current['windspeedKmph'])} km/h",
+        f"Humidity: {int(current['humidity'])}%",
+    ]
+    now = datetime.now().hour
+    for index, day in enumerate(weather["weather"]):
+        label = {0: "Today, ", 1: "Tomorrow, "}.get(index, "")
+        sun = day["astronomy"][0]
+        lines.extend([
+            "",
+            f"<b>{label}{escape(day['date'])}</b>",
+            f"⬆️ {int(day['maxtempC'])}° ⬇️ {int(day['mintempC'])}° "
+            f"🌅 {escape(sun['sunrise'])} 🌇 {escape(sun['sunset'])}",
+        ])
+        for hour in day["hourly"]:
+            time = int(hour["time"]) // 100
+            if index == 0 and time < now - 2:
                 continue
-        data['tooltip'] += f"{format_time(hour['time'])} {WEATHER_CODES[hour['weatherCode']]} {format_temp(hour['FeelsLikeC'])} {hour['weatherDesc'][0]['value']}, {format_chances(hour)}\n"
+            chances = format_chances(hour)
+            lines.append(
+                f"{time:02d} {icon(hour)} {format_temp(hour['FeelsLikeC'])} "
+                f"{description(hour)}" + (f", {chances}" if chances else "")
+            )
+    return {"text": f"{icon(current)} {feels_like}°C", "tooltip": "\n".join(lines)}
 
 
-print(json.dumps(data))
+def main():
+    try:
+        response = requests.get("https://wttr.in/?format=j1", timeout=(3, 5))
+        response.raise_for_status()
+        data = render(response.json())
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, AttributeError, OverflowError):
+        data = {"text": "🌡 —", "tooltip": "Weather unavailable", "class": "offline"}
+    print(json.dumps(data, ensure_ascii=False))
 
+
+if __name__ == "__main__":
+    main()

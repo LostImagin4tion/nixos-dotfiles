@@ -24,3 +24,15 @@ Hyprland раскладывает окна по экрану и позволяе
 Для проверки синтаксиса выполни `Hyprland --verify-config -c "$HOME/.config/hypr/hyprland.lua"`.
 Внутри сеанса проверь активный режим через `hyprctl monitors all`,
 а ошибки конфигурации через `hyprctl configerrors`.
+
+## Службы сеанса
+
+[systemd](../nix/modules/services.nix) запускает Waybar, SwayNC, Hyprpaper и
+Hypridle при входе через UWSM. Для проверки выполни
+`systemctl --user status waybar swaync hyprpaper hypridle`.
+
+[Hypridle](.config/hypr/hypridle.conf) блокирует сеанс через 10 минут,
+выключает монитор через 13 минут 20 секунд и переводит компьютер в сон
+через 30 минут простоя. [Hyprlock](.config/hypr/hyprlock.conf) показывает
+текущую раскладку. Он использует те же [обои](.config/hypr/backgrounds/main.png),
+что и [Hyprpaper](.config/hypr/hyprpaper.conf).

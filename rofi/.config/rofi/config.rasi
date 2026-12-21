@@ -1,6 +1,6 @@
 // === Config ===
 configuration {
-    modi:                        "drun,filebrowser,window,run";
+    modes:                        "drun,filebrowser,window,run";
     show-icons:                  true;
     display-drun:                "  ";
     display-filebrowser:         "  ";
@@ -14,7 +14,7 @@ configuration {
 @theme "~/.config/rofi/themes/Catppuccin-Mocha.rasi"
 
 
-// === Main === 
+// === Main ===
 window {
     height:                      600px;
     width:                       900px;
@@ -43,7 +43,7 @@ mainbox {
 inputbar {
     enabled:                     true;
     spacing:                     0px;
-    padding:                     80px;
+    padding:                     40px;
     children:                    [ "entry" ];
     background-color:            @main-bg;
 }
@@ -106,18 +106,12 @@ button selected {
 // === Elements ===
 element {
     enabled:                     true;
-    spacing:                     20px;
+    spacing:                     12px;
     padding:                     20px;
     border-radius:               25px;
     cursor:                      pointer;
     background-color:            transparent;
     text-color:                  @text-color;
-}
-
-@media(max-aspect-ratio: 1.8) {
-    element {
-        orientation:             vertical;
-    }
 }
 
 element selected.normal {
@@ -126,7 +120,7 @@ element selected.normal {
 }
 
 element-icon {
-    size:                        48px;
+    size:                        32px;
     cursor:                      inherit;
     background-color:            transparent;
     text-color:                  inherit;

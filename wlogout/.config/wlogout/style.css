@@ -1,5 +1,6 @@
 * {
     background-image: none;
+    font-family: "JetBrainsMono Nerd Font";
     font-size: 24px;
 }
 
@@ -19,7 +20,6 @@ button {
     border-radius: 0px;
     box-shadow: none;
     text-shadow: none;
-    animation: gradient_f 20s ease-in infinite;
 }
 
 button:focus#lock,
@@ -28,7 +28,7 @@ button:focus#suspend,
 button:focus#shutdown,
 button:focus#hibernate,
 button:focus#reboot {
-    background-color: rgb(171, 135, 207);
+    background-color: #cba6f7;
     background-size: 30%;
     border-radius: 32px;
     margin: 160px 0px 160px 0px;
@@ -40,47 +40,45 @@ button:hover#suspend,
 button:hover#shutdown,
 button:hover#hibernate,
 button:hover#reboot {
-    background-color: rgba(166, 173, 200, 1);
+    background-color: #b4befe;
     background-size: 40%;
-    border-radius: 5px;
-    animation: gradient_f 20s ease-in infinite;
     transition: all 0.3s cubic-bezier(.55, 0.0, 0.28, 1.682);
     border-radius: 32px;
     margin: 160px 0px 160px 0px;
 }
 
 #lock {
-    background-image: image(url("/home/lostimagination/.config/wlogout/icons/lock_white.png"));
+    background-image: image(url("icons/lock_white.png"));
     border-radius: 32px 0px 0px 32px;
     margin : 192px 0px 192px 0px;
 }
 
 #logout {
-    background-image: image(url("/home/lostimagination/.config/wlogout/icons/logout_white.png"));
+    background-image: image(url("icons/logout_white.png"));
     border-radius: 0px 0px 0px 0px;
     margin : 192px 0px 192px 0px;
 }
 
 #suspend {
-    background-image: image(url("/home/lostimagination/.config/wlogout/icons/suspend_white.png"));
+    background-image: image(url("icons/suspend_white.png"));
     border-radius: 0px 0px 0px 0px;
     margin : 192px 0px 192px 0px;
 }
 
 #shutdown {
-    background-image: image(url("/home/lostimagination/.config/wlogout/icons/shutdown_white.png"));
+    background-image: image(url("icons/shutdown_white.png"));
     border-radius: 0px 0px 0px 0px;
     margin : 192px 0px 192px 0px;
 }
 
 #hibernate {
-    background-image: image(url("/home/lostimagination/.config/wlogout/icons/hibernate_white.png"));
+    background-image: image(url("icons/hibernate_white.png"));
     border-radius: 0px 0px 0px 0px;
     margin : 192px 0px 192px 0px;
 }
 
 #reboot {
-    background-image: image(url("/home/lostimagination/.config/wlogout/icons/reboot_white.png"));
+    background-image: image(url("icons/reboot_white.png"));
     border-radius: 0px 32px 32px 0px;
     margin : 192px 0px 192px 0px;
 }

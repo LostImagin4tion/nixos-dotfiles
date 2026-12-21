@@ -19,3 +19,12 @@
 
 [hyprland.files]
 "hypr/.config/hypr" = { target = "~/.config/hypr", type = "symbolic" }
+
+[waybar.files]
+"waybar/.config/waybar" = { target = "~/.config/waybar", type = "symbolic" }
+
+[rofi.files]
+"rofi/.config/rofi" = { target = "~/.config/rofi", type = "symbolic" }
+
+[wlogout.files]
+"wlogout/.config/wlogout" = { target = "~/.config/wlogout", type = "symbolic" }

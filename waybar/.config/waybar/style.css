@@ -1,24 +1,23 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: "JetbrainsMono Nerd Font";
+    font-family: "JetBrainsMono Nerd Font";
     font-weight: bold;
     font-size: 16px;
     min-height: 10px;
 }
 
 tooltip {
-    background: rgba(0, 0, 8, 0.8);
+    background: rgba(17, 17, 27, 0.88);
     border-radius: 10px;
     margin-top: 4px;
 }
 
 window#waybar {
     background: rgba(26, 27, 38, 0);
-    color: rgba(192, 202, 245, 1);
+    color: #cdd6f4;
     transition-property: background-color;
     transition-duration: 3s;
-    font-family: "Jetbrains Mono";
 }
 
 .modules-left,
@@ -39,14 +38,14 @@ window#waybar {
 .modules-left > widget:first-child > box,
 .modules-center > widget:first-child > box,
 .modules-right > widget > box {
-    background: rgba(0, 0, 8, 0.8);
+    background: rgba(17, 17, 27, 0.88);
     border-radius: 10px;
     padding: 4px 10px;
     margin: 0px 4px;
 }
 
 #tray {
-    background: rgba(0, 0, 8, 0.8);
+    background: rgba(17, 17, 27, 0.88);
     border-radius: 10px;
 }
 
@@ -56,59 +55,42 @@ window#waybar {
 
 #workspaces button {
     background: transparent;
-    font-family: "Jetbrains Mono";
-    font-weight: 900;
-    font-size: 13pt;
-    color: rgba(192, 202, 245, 1);
-    border: solid;
-    border-width: 2px;
-    border-color: rgba(192, 202, 245, 1);
-    border-style: dashed;
-    border-radius: 10px;
-    padding: 2px 6px;
+    color: #cdd6f4;
+    border-radius: 7px;
+    padding: 2px 8px;
     margin: 0 2px;
 }
 
-#workspaces button.empty {
-    background: rgba(192, 202, 245, 1);
-}
-
 #workspaces button.visible {
-    background: rgba(192, 202, 245, 1);
+    background: #45475a;
 }
 
 #workspaces button.active {
-    background: rgba(192, 202, 245, 1);
-    color: rgba(17, 17, 27, 1);
+    background: #b4befe;
+    color: #11111b;
 }
 
 #workspaces button.urgent {
+    background: #f38ba8;
+    color: #11111b;
 }
 
 #workspaces button:hover {
-    background: rgba(17, 17, 27, 1);
-    color: rgba(192, 202, 245, 1);
+    background: #cba6f7;
+    color: #11111b;
     box-shadow: none;
 }
 
 #cpu,
 #clock,
 #custom-weather,
-#pulseaudio,
-#pulseaudio-microphone {
+#pulseaudio {
     padding-right: 10px;
 }
 
-#backlight,
 #network,
 #memory {
     padding-right: 15px;
-}
-
-#bluetooth {
-}
-
-#language {
 }
 
 #power-profiles-daemon {
