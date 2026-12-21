@@ -20,7 +20,8 @@
         c = "C-insert";
         v = "S-insert";
         tab = "swapm(alt, A-tab)";
-        space = "A-space";
+        # Tap Shift once while Alt is held so Hyprland sees Shift released first.
+        space = "macro2(0, 0, macro(A-leftshift))";
         left = "home";
         right = "end";
         up = "C-home";

@@ -81,12 +81,14 @@ dotter -l .dotter/nixos.toml
 - Alt + C/V копирует и вставляет через Ctrl + Insert и Shift + Insert.
   Для терминалов [Ghostty](ghostty/README.md) и [VS Code](vscode/README.md)
   настроена вставка из системного буфера.
+- Alt + Space и Win + Shift переключают US/RU. Для этого в KDE действие
+  «Переключиться на следующую раскладку» должно быть назначено на Alt + Shift.
+- Win + Space открывает KRunner в KDE или Rofi в Hyprland.
 - Alt + Tab переключает окна, с Shift — в обратном порядке.
-  Alt + Space открывает KRunner в KDE или Rofi в Hyprland.
 - Alt + ←/→ переходит в начало или конец строки. Alt + ↑/↓ отправляет
   Ctrl + Home/End для перехода к началу или концу документа.
 - Win + ←/→ перемещает курсор по словам. Win + Backspace/Delete удаляет
-  слово. Win + Shift переключает US/RU.
+  слово.
 
 Некоторые приложения трактуют эти сочетания по-своему. Для временного
 отключения переназначений выполни `sudo systemctl stop keyd`, для возврата
