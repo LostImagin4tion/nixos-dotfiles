@@ -36,7 +36,7 @@
   };
 
   networking = {
-    hostName = "nixos-lostimagin4tion";
+    hostName = "nixos-lostimagination";
     networkmanager.enable = true;
   };
 
