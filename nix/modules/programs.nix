@@ -30,12 +30,7 @@
 
     git = {
       enable = true;
-      config = {
-        user.name = "Egor Danilov";
-        user.email = "danilov6083@outlook.com";
-        
-        init.defaultBranch = "main";
-      };
+      config.init.defaultBranch = "main";
     };
 
     amnezia-vpn = {

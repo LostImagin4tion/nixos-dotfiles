@@ -1,6 +1,6 @@
 // === Config ===
 configuration {
-    modes:                        "drun,filebrowser,window,run";
+    modes:                       "drun,filebrowser,window,run";
     show-icons:                  true;
     display-drun:                "  ";
     display-filebrowser:         "  ";
@@ -48,6 +48,8 @@ inputbar {
     background-color:            @main-bg;
 }
 entry {
+    placeholder:                 "Search…";
+    placeholder-color:           @button-bg;
     border-radius:               30px;
     enabled:                     true;
     spacing:                     0px;

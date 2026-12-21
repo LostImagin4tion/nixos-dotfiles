@@ -14,5 +14,13 @@ NixOS собирает систему из конфигурации, котор�
 или `./nix-switch.sh switch` для применения. Подробнее о
 [сборке и откате](../README.md#сборка-и-обновления).
 
+На новой машине задай автора коммитов в своей учётной записи.
+Подставь свои имя и адрес в команды ниже.
+
+```sh
+git config --global user.name "Имя Фамилия"
+git config --global user.email "name@example.org"
+```
+
 На Mac с Apple Silicon этот же flake предоставляет [VS Code](../vscode/README.md)
 как отдельный пакет `packages.aarch64-darwin.vscode`.
