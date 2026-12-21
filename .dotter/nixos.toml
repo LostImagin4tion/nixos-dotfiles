@@ -1,5 +1,6 @@
 packages = [
     "ghostty",
+    "ghostty-linux",
     "starship",
     "vscode-linux",
     "hyprland",

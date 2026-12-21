@@ -52,7 +52,7 @@
 
 После первой активации войди в новую сессию. Ghostty использует оболочку
 учётной записи. NixOS подключает Starship и Git-сокращения Fish.
-В [Hyprland](hypr/README.md) сочетание Super + T открывает Ghostty.
+В [Hyprland](hypr/README.md) удерживай Caps Lock и нажми T, чтобы открыть Ghostty.
 
 [Dotter](.dotter/README.md) подключает Ghostty, Starship, VS Code
 и рабочий стол Hyprland с Waybar, Rofi и Wlogout.
@@ -64,6 +64,33 @@
 dotter -l .dotter/nixos.toml --dry-run
 dotter -l .dotter/nixos.toml
 ```
+
+### Клавиатура в Linux
+
+[Модуль keyd](nix/modules/keyboard.nix) переназначает обе пары Alt и Win
+на всех клавиатурах Linux. Раскладки US/RU и расположение знаков сохранены.
+В таблице указаны физические клавиши.
+
+| Клавиша | Назначение |
+| --- | --- |
+| Alt у пробела | ⌘ Command. Для обычных сочетаний отправляет Ctrl |
+| Win | ⌥ Option. Для обычных сочетаний отправляет Alt |
+| Ctrl | Control. В терминале Ctrl + C прерывает команду |
+| Caps Lock | Короткое нажатие до 250 мс переключает регистр. Удержание работает как Super |
+
+- Alt + C/V копирует и вставляет через Ctrl + Insert и Shift + Insert.
+  Для терминалов [Ghostty](ghostty/README.md) и [VS Code](vscode/README.md)
+  настроена вставка из системного буфера.
+- Alt + Tab переключает окна, с Shift — в обратном порядке.
+  Alt + Space открывает KRunner в KDE или Rofi в Hyprland.
+- Alt + ←/→ переходит в начало или конец строки. Alt + ↑/↓ отправляет
+  Ctrl + Home/End для перехода к началу или концу документа.
+- Win + ←/→ перемещает курсор по словам. Win + Backspace/Delete удаляет
+  слово. Win + Shift переключает US/RU.
+
+Некоторые приложения трактуют эти сочетания по-своему. Для временного
+отключения переназначений выполни `sudo systemctl stop keyd`, для возврата
+— `sudo systemctl start keyd`.
 
 ## Профиль macOS
 

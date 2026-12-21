@@ -3,11 +3,25 @@ local bind, dsp = hl.bind, hl.dsp
 bind("SUPER + T", dsp.exec_cmd("ghostty"))
 bind("SUPER + E", dsp.exec_cmd("dolphin"))
 bind("SUPER + space", dsp.exec_cmd("rofi -show drun"))
+bind("ALT + space", dsp.exec_cmd("rofi -show drun"))
+bind("ALT + Tab", dsp.window.cycle_next())
+bind("ALT + SHIFT + Tab", dsp.window.cycle_next({ next = false }))
 bind("SUPER + M", dsp.exec_cmd("uwsm stop"))
 bind("CTRL + SHIFT + Q", dsp.exec_cmd("hyprlock"))
 bind("CTRL + F9", dsp.exec_cmd("hyprshot -m output"))
 bind("CTRL + F10", dsp.exec_cmd("hyprshot -m window"))
 bind("CTRL + F11", dsp.exec_cmd("hyprshot -m region"))
+
+-- Switch only on release so Alt+Shift+Tab can cycle windows backwards.
+local layout = { locked = true, release = true, non_consuming = true }
+for _, key in ipairs({
+    "ALT + Shift_L",
+    "ALT + Shift_R",
+    "SHIFT + Alt_L",
+    "SHIFT + Alt_R",
+}) do
+    bind(key, dsp.exec_cmd("hyprctl switchxkblayout all next"), layout)
+end
 
 bind("SUPER + C", dsp.window.close())
 bind("SUPER + V", dsp.window.float({ action = "toggle" }))

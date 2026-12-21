@@ -2,6 +2,10 @@
 target = "~/.config/ghostty/config.ghostty"
 type = "symbolic"
 
+[ghostty-linux.files."ghostty/linux.ghostty"]
+target = "~/.config/ghostty/linux.ghostty"
+type = "symbolic"
+
 [fish.files."fish/.config/fish/conf.d/dotfiles-macos.fish"]
 target = "~/.config/fish/conf.d/dotfiles-macos.fish"
 type = "symbolic"

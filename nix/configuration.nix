@@ -7,6 +7,7 @@
     modules/fonts.nix
     modules/hardware-configuration.nix
     modules/jupyterhub.nix
+    modules/keyboard.nix
     modules/locale.nix
     modules/nvidia.nix
     modules/programs.nix

@@ -8,4 +8,4 @@ Wlogout открывает меню управления сеансом и пи�
 В [layout](.config/wlogout/layout) каждой кнопке назначены команда и клавиша.
 Внешний вид задают [style.css](.config/wlogout/style.css) и [иконки](.config/wlogout/icons/).
 
-Выход из сеанса вызывает `uwsm stop` так же, как Super + M в Hyprland.
+Выход из сеанса вызывает `uwsm stop` так же, как Caps Lock + M в Hyprland с keyd.

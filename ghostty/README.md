@@ -6,7 +6,10 @@ Ghostty — терминал для Linux и macOS с вкладками и ра
 
 На NixOS Ghostty установлен как [системный пакет](../nix/modules/system-packages.nix).
 Конфиг подключается через [Dotter](../.dotter/README.md).
-В [Hyprland](../hypr/README.md) терминал открывается по Super + T.
+В [Hyprland](../hypr/README.md) терминал открывается по Caps Lock + T.
+Файл [linux.ghostty](linux.ghostty) подключается только профилем NixOS.
+Он направляет Shift + Insert от [Alt + V](../README.md#клавиатура-в-linux)
+в системный буфер обмена. Для копирования выдели текст и нажми Alt + C.
 
 На Mac [nix-darwin](../nix/darwin.nix) устанавливает `ghostty-bin`.
 [Профиль Dotter](../.dotter/README.md) подключает тот же файл

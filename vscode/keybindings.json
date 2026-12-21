@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "key": "ctrl+insert",
+    "command": "editor.action.clipboardCopyAction",
+    "when": "isLinux && editorTextFocus"
+  },
+  {
+    "key": "ctrl+insert",
+    "command": "workbench.action.terminal.copySelection",
+    "when": "isLinux && terminalFocus && terminalTextSelected"
+  },
+  {
+    "key": "shift+insert",
+    "command": "workbench.action.terminal.paste",
+    "when": "isLinux && terminalFocus"
+  }
+]
