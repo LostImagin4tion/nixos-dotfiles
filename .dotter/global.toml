@@ -1,6 +1,3 @@
-[kitty.files]
-"kitty/.config/kitty" = { target = "~/.config/kitty", type = "symbolic" }
-
 [ghostty.files]
 "ghostty/.config/ghostty/config.ghostty" = { target = "~/.config/ghostty/config.ghostty", type = "symbolic" }
 

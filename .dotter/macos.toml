@@ -1,1 +1,1 @@
-packages = ["kitty", "ghostty", "fish", "starship"]
+packages = ["ghostty", "fish", "starship"]

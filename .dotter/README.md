@@ -1,10 +1,9 @@
-# Терминалы на macOS
+# Ghostty, Fish и Starship на macOS
 
 [Dotter](https://github.com/SuperCuber/dotter/wiki/1.-Getting-Started) связывает файлы
 в домашнем каталоге с их исходниками в этом репозитории. В [global.toml](global.toml)
-заданы пути, а в [macos.toml](macos.toml) выбраны Kitty, Ghostty, Fish и Starship.
-Профиль создаёт пять ссылок. Две из них нужны Kitty для конфига и темы.
-Личный `~/.config/fish/config.fish` остаётся на месте.
+заданы пути, а в [macos.toml](macos.toml) выбраны Ghostty, Fish и Starship.
+Профиль создаёт три ссылки. Личный `~/.config/fish/config.fish` остаётся на месте.
 
 ## Первый запуск
 
@@ -13,14 +12,8 @@
 
 ```sh
 brew install dotter fish starship
-brew install --cask ghostty kitty font-jetbrains-mono-nerd-font
+brew install --cask ghostty
 ```
-
-Если нужен только один терминал, установи его и убери второй из **локальной копии**
-профиля. Для этого скопируй `.dotter/macos.toml` в `.dotter/local.toml` и в командах
-ниже замени `.dotter/macos.toml` на `.dotter/local.toml`. Git игнорирует локальный
-файл. Для Ghostty достаточно `packages = ["ghostty", "fish", "starship"]`.
-Шрифт для Kitty в этом случае можно пропустить.
 
 Сначала проверь, какие ссылки будут созданы.
 
@@ -41,7 +34,7 @@ fish
 ```
 
 В новом сеансе проверь приглашение Starship. Команда `exit` вернёт тебя
-в прежнюю оболочку. Оба терминала используют оболочку учётной записи.
+в прежнюю оболочку. Ghostty использует оболочку учётной записи.
 Чтобы сделать Fish основной, следуй [инструкции Fish](https://fishshell.com/docs/current/index.html#default-shell).
 
 Если Ghostty на Mac показывает другую тему, проверь
@@ -66,6 +59,6 @@ dotter --local-config .dotter/macos.toml undeploy
 ## Переход на Nix в будущем
 
 Менеджер пакетов можно менять отдельно от Dotter. Для Apple Silicon в закреплённом
-nixpkgs доступны `fish`, `starship`, `dotter`, `kitty` и `ghostty-bin`.
+nixpkgs доступны `fish`, `starship`, `dotter` и `ghostty-bin`.
 На Intel Mac этот выпуск nixpkgs 26.11 не поддерживает `x86_64-darwin`.
 Текущий [flake](../nix/flake.nix) описывает только рабочую станцию NixOS.

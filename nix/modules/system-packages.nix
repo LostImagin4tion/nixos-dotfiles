@@ -38,7 +38,7 @@
     brightnessctl
 
     # apps
-    kitty
+    ghostty
     waybar
     rofi
     hyprpaper

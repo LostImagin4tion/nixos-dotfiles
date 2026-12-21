@@ -1,7 +1,7 @@
 # Конфиги для NixOS и macOS
 
 На NixOS 26.11 здесь описана рабочая станция `nixos-lostimagination`.
-На Mac используй [профиль Dotter для терминалов, Fish и Starship](.dotter/README.md).
+На Mac используй [профиль Dotter для Ghostty, Fish и Starship](.dotter/README.md).
 Команды ниже выполняются из корня репозитория.
 
 ## Что где лежит
@@ -13,9 +13,8 @@
 | [fish](fish/README.md) | Подключение Starship к интерактивной оболочке Fish на Mac |
 | [ghostty](ghostty/README.md) | Терминал Ghostty с темой Catppuccin Mocha для обеих ОС |
 | [hypr](hypr/README.md) | Управление окнами, рабочими столами и горячими клавишами в Hyprland |
-| [kitty](kitty/README.md) | Шрифт и цвета терминала Kitty |
 | [starship](starship/README.md) | Приглашение командной строки с текущим каталогом и веткой Git |
-| [rofi](rofi/README.md) | Поиск и запуск приложений по Super + Space |
+| [rofi](rofi/README.md) | Поиск и запуск приложений с клавиатуры |
 | [waybar](waybar/README.md) | Верхняя панель с рабочими столами, часами и состоянием системы |
 | [wlogout](wlogout/README.md) | Меню блокировки, выхода и выключения компьютера |
 | [wofi](wofi/README.md) | Оформление альтернативного меню запуска Wofi |
@@ -44,16 +43,16 @@
 
 ## Fish и терминал на NixOS
 
-После первой активации войди в новую сессию. Kitty использует оболочку
+После первой активации войди в новую сессию. Ghostty использует оболочку
 из учётной записи. NixOS подключает Starship и Git-сокращения Fish.
 На новой машине для установки темы и конфига терминала сначала проверь ссылки.
 
 ```sh
-stow --simulate --verbose --no-folding --target="$HOME" kitty starship
-stow --no-folding --target="$HOME" kitty starship
+stow --simulate --verbose --no-folding --target="$HOME" ghostty starship
+stow --no-folding --target="$HOME" ghostty starship
 ```
 
-[Ghostty можно попробовать отдельно](ghostty/README.md) без смены терминала по умолчанию.
+В [Hyprland](hypr/README.md) сочетание Super + T открывает Ghostty.
 
 ## JupyterHub
 
