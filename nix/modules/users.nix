@@ -6,7 +6,7 @@
     description = "lostimagination";
     extraGroups = [ "networkmanager" "wheel" "video" "input" ];
 
-    shell = pkgs.zsh;
+    shell = pkgs.fish;
 
     packages = with pkgs; [
       google-chrome

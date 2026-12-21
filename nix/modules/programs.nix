@@ -20,22 +20,12 @@
 
     gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
 
-    zsh = {
+    fish = {
       enable = true;
-      enableCompletion = true;
-      autosuggestions.enable = true;
-      syntaxHighlighting.enable = true;
-
-      ohMyZsh = {
-        enable = true;
-        plugins = [
-          "git"
-        ];
-        theme = "robbyrussell";
-      };
-
-      histSize = 10000;
-      histFile = "$HOME/.zsh_history";
+      # plugin-git's startup hook only looks for Fisher's user-local files.
+      interactiveShellInit = ''
+        __git.init
+      '';
     };
 
     git = {
@@ -62,4 +52,5 @@
 
     zoom-us.enable = true;
   };
+  environment.systemPackages = [ pkgs.fishPlugins.plugin-git ];
 }
