@@ -66,7 +66,7 @@ in
     services.jupyterhub = {
       enable = true;
       host = "127.0.0.1";
-      port = 8000;
+      port = 28473;
       extraConfig = ''
         c.PAMAuthenticator.service = "jupyterhub"
         c.Authenticator.allow_all = False
