@@ -20,7 +20,6 @@
     # apps
     codex
     neovim
-    stow
 
     # === hyprland ===
     # libs

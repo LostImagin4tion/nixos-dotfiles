@@ -39,27 +39,18 @@
 - Для осознанного обновления пакетов в пределах 26.11 выполни
   `nix flake update --flake ./nix nixpkgs`, проверь изменения в [nix/flake.lock](nix/flake.lock)
   и повтори сборку.
-- [Аудит конфигов](nix/AUDIT.md) содержит рекомендации по рабочему столу,
-  замене GNU Stow и настройке загрузки.
+- [Аудит конфигов](nix/AUDIT.md) описывает состояние рабочего стола и системных настроек.
 
-## Fish и терминал на NixOS
+## Профиль NixOS
 
 После первой активации войди в новую сессию. Ghostty использует оболочку
-из учётной записи. NixOS подключает Starship и Git-сокращения Fish.
-На новой машине для установки темы и конфига терминала сначала проверь ссылки.
-
-```sh
-stow --simulate --verbose --no-folding --target="$HOME" ghostty starship
-stow --no-folding --target="$HOME" ghostty starship
-```
-
+учётной записи. NixOS подключает Starship и Git-сокращения Fish.
 В [Hyprland](hypr/README.md) сочетание Super + T открывает Ghostty.
 
-## VS Code
-
-NixOS устанавливает редактор и Dotter. Перед первым применением сохрани свои
-[настройки VS Code](vscode/README.md). В профиле NixOS Dotter управляет только
-редактором. Ghostty и Starship остаются под управлением Stow.
+[Dotter](.dotter/README.md) подключает Ghostty, Starship и VS Code.
+Перед первым применением сохрани свои [настройки VS Code](vscode/README.md).
+Если проверка обнаружит конфликт, сравни файлы и сохрани локальные изменения
+до создания ссылок.
 
 ```sh
 dotter -l .dotter/nixos.toml --dry-run

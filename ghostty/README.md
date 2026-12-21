@@ -5,7 +5,7 @@ Ghostty — терминал для Linux и macOS с вкладками и ра
 размер шрифта 14 и отступы. Используется встроенный шрифт Ghostty.
 
 На NixOS Ghostty установлен как [системный пакет](../nix/modules/system-packages.nix).
-Конфиг подключается через [Stow](../README.md#fish-и-терминал-на-nixos).
+Конфиг подключается через [Dotter](../.dotter/README.md).
 В [Hyprland](../hypr/README.md) терминал открывается по Super + T.
 
 На Mac [профиль Dotter](../.dotter/README.md) подключает тот же файл
