@@ -39,8 +39,15 @@
       pulse.enable = true;
     };
 
-    openssh.enable = true;
-    
+    openssh = {
+      enable = true;
+      settings = {
+        AuthenticationMethods = "publickey";
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+      };
+    };
+
     flatpak.enable = true;
   };
 }
