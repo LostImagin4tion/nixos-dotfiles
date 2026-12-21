@@ -1,9 +1,9 @@
 { pkgs, ... }:
 
 {
-  users.users.lostimagin4tion = {
+  users.users.lostimagination = {
     isNormalUser = true;
-    description = "lostimagin4tion";
+    description = "lostimagination";
     extraGroups = [ "networkmanager" "wheel" "video" "input" ];
 
     shell = pkgs.zsh;
