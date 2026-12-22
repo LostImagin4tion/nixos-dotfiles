@@ -1,57 +1,28 @@
-# Visual Studio Code
+# VS Code
 
-VS Code — редактор кода. Оба профиля [Dotter](../.dotter/README.md) подключают
-к стандартному профилю редактора одни и те же файлы.
+**В [settings.json](settings.json) отключён Workspace Trust.** Открывай только
+доверенные проекты. Чтобы вернуть проверку, убери обе настройки `security.workspace.trust.*`.
 
-| В репозитории | Назначение |
-| --- | --- |
-| [settings.json](settings.json) | Настройки редактора и расширений, Fish во встроенном терминале |
-| [keybindings.json](keybindings.json) | Копирование и вставка с [Alt + C/V](../README.md#клавиатура-в-linux) в редакторе и терминале. Правила действуют только в Linux. |
-| [snippets/](snippets/) | Весь каталог сниппетов. Новые сниппеты сразу появляются в рабочем дереве Git. |
-| [extensions.txt](extensions.txt) | Идентификаторы расширений по одному на строку, без фиксации версий |
+Перед первым [применением Dotter](../.dotter/README.md) закрой редактор
+и перенеси существующие `settings.json`, `keybindings.json` и каталог `snippets`
+в резервную папку. Даже пустой каталог мешает создать ссылку.
 
-**В этом профиле отключена проверка доверия к рабочим папкам.** Открывай только
-проекты из доверенных источников. Для возврата к стандартному поведению убери
-обе настройки `security.workspace.trust.*` из общего файла.
-
-## Установка
-
-На NixOS [пакеты пользователя](../nix/modules/users.nix) уже включают `vscode`
-и `dotter`. На Mac с Apple Silicon их устанавливает
-[профиль nix-darwin](../nix/README.md#macos-на-apple-silicon).
-Если нужен только редактор, доступен отдельный пакет `nix profile add ./nix#vscode`.
-Для установленного отдельно редактора нужен
-[CLI](https://code.visualstudio.com/docs/configure/command-line) в `PATH`.
-Проверь его командой `code --version`.
-
-Перед первым подключением закрой редактор и сохрани имеющиеся файлы
-`settings.json`, `keybindings.json` и каталог `snippets` вне репозитория.
-Проверь, нет ли в них нужных локальных правок. Даже пустой каталог `snippets`
-может занять место будущей ссылки.
-
-| ОС | Каталог пользовательских настроек | Профиль |
+| ОС | Каталог | Сочетания клавиш |
 | --- | --- | --- |
-| NixOS | `~/.config/Code/User/` | [nixos.toml](../.dotter/nixos.toml) |
-| macOS | `~/Library/Application Support/Code/User/` | [macos.toml](../.dotter/macos.toml) |
+| macOS | `~/Library/Application Support/Code/User/` | [keybindings.macos.json](keybindings.macos.json) |
+| NixOS | `~/.config/Code/User/` | [keybindings.json](keybindings.json) |
 
-Выполни проверку и применение [профиля своей ОС](../.dotter/README.md).
-Если редактор уже открыт, после подключения ссылок перезагрузи окно командой
-`Developer: Reload Window`. Авторизация, история, кэш, данные расширений и
-настройки рабочих папок остаются локальными.
-
-При редактировании настроек через интерфейс VS Code проверяй `git diff`.
-Храни секреты и пути к локальным SDK вне общих файлов. Если используешь
-[Settings Sync](https://code.visualstudio.com/docs/configure/settings-sync),
-учти, что он может изменить те же файлы на других машинах.
+Настройки и [сниппеты](snippets/) общие. Правки через интерфейс редактора
+видны в `git diff`. Не сохраняй в них секреты и локальные пути к SDK.
+Settings Sync тоже может перезаписать эти файлы.
 
 ## Расширения
 
-После применения профиля Dotter [скрипт](install-extensions.sh) сравнивает
-список с `code --list-extensions` и устанавливает только недостающие расширения.
-Уже установленные версии и дополнительные расширения остаются на месте.
-Для повторной попытки из корня репозитория запусти `./vscode/install-extensions.sh`.
+Dotter устанавливает недостающие расширения из [extensions.txt](extensions.txt).
+Удаление строки из списка оставляет установленное расширение на месте.
+Повторить установку и сверить список можно из корня репозитория.
 
-Добавить расширение можно вручную в `extensions.txt`. Чтобы сверить список
-с текущей машиной, выполни `code --list-extensions | LC_ALL=C sort -fu | diff -u vscode/extensions.txt -`.
-Удаление строки исключает расширение из следующих установок. Для удаления
-из редактора используй его интерфейс.
+```sh
+./vscode/install-extensions.sh
+code --list-extensions | LC_ALL=C sort -fu | diff -u vscode/extensions.txt -
+```

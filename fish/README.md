@@ -1,15 +1,14 @@
 # Fish
 
-Fish — командная оболочка с интерактивными подсказками и автодополнением.
-На Mac [профиль Dotter](../.dotter/README.md) добавляет в `conf.d`
-[файл запуска](.config/fish/conf.d/dotfiles-macos.fish). Он находит Homebrew
-на Apple Silicon и Intel, если его ещё нет в `PATH`, и подключает
-[Starship](../starship/README.md) в интерактивных сеансах.
+На Mac [Dotter](../.dotter/macos.toml) подключает [dotfiles-macos.fish](.config/fish/conf.d/dotfiles-macos.fish)
+через `conf.d`. Личный `~/.config/fish/config.fish` остаётся на месте.
+Проверь, что `starship init fish` и `plugin-git` не подключены дважды.
 
-[nix-darwin](../nix/darwin.nix) устанавливает Fish и `plugin-git`, подключает
-Git-сокращения и добавляет Fish в список разрешённых оболочек. На NixOS
-Starship и Git-сокращения подключает [системный модуль](../nix/modules/programs.nix).
+После активации nix-darwin проверь Fish и смени оболочку входа.
 
-Если в личном `config.fish` уже есть `starship init fish`, оставь инициализацию
-только в одном месте. При переходе с Fisher проверь, не подключён ли
-`plugin-git` дважды.
+```sh
+grep -Fx /run/current-system/sw/bin/fish /etc/shells && chsh -s /run/current-system/sw/bin/fish
+```
+
+Открой новый сеанс. Перед удалением Fish верни системную оболочку командой
+`chsh -s /bin/zsh`. На NixOS Fish настраивается в [programs.nix](../nix/modules/programs.nix).

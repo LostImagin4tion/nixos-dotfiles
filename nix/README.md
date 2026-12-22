@@ -1,78 +1,138 @@
 # NixOS и nix-darwin
 
-[Flake](flake.nix) описывает рабочую станцию NixOS и Mac с Apple Silicon.
-Оба профиля используют одну ревизию nixpkgs из [flake.lock](flake.lock).
-
-## NixOS
-
-NixOS собирает систему из конфигурации, которую можно хранить в Git.
-Здесь описано, как загрузить рабочую станцию, какие драйверы и программы
-установить и какие службы запустить. Если обновление не подошло, в меню
-загрузки можно выбрать предыдущее поколение системы.
-
-Для `nixos-lostimagination` в [configuration.nix](configuration.nix)
-подключаются [модули](modules/) для загрузчика, NVIDIA, Fish, JupyterHub и других
-компонентов.
-
-Из этого каталога запусти `./nix-switch.sh build --no-link` для сборки
-или `./nix-switch.sh switch` для применения. Подробнее о
-[сборке и откате](../README.md#сборка-и-обновления).
-
-На новой машине задай автора коммитов в своей учётной записи.
-Подставь свои имя и адрес в команды ниже.
-
-```sh
-git config --global user.name "Имя Фамилия"
-git config --global user.email "name@example.org"
-```
+Оба профиля используют [flake.nix](flake.nix) и [flake.lock](flake.lock).
+Команды выполняй из корня репозитория. Для повседневной работы см. [сборку и применение](../README.md#сборка-и-применение).
 
 ## macOS на Apple Silicon
 
-[nix-darwin](https://github.com/nix-darwin/nix-darwin) управляет
-системными пакетами Mac. [darwin.nix](darwin.nix) устанавливает Git, Dotter,
-Fish с Git-сокращениями, Starship, Ghostty и VS Code. Имя профиля `mac`
-выбирается явно и не меняет имя компьютера или пользователя.
-
 ### Первый запуск
 
-1. Установи [Nix](https://nixos.org/download/#nix-install-macos) и открой новое
-   окно терминала. Для стандартного Nix оставь `nix.enable = true`. Если уже
-   установлен Determinate Nix со своим демоном, поставь `nix.enable = false`
-   в [darwin.nix](darwin.nix) до проверки.
-2. Сохрани локальные настройки. Если приложения уже установлены через Homebrew
-   или `nix profile`, проверь `type -a code fish starship dotter`. Старые копии
-   можно убрать после проверки новых. Каталог `/Applications/Nix Apps` управляется
-   nix-darwin, свои файлы храни вне него.
-3. Из **корня репозитория** проверь сборку и совместимость системных файлов.
+1. Установи [Nix](https://nixos.org/download/#nix-install-macos) и открой новый терминал.
+   Если демоном управляет Determinate Nix, выставь `nix.enable = false` в [darwin.nix](darwin.nix).
+2. В `programs.mas.user` укажи пользователя macOS, вошедшего в App Store.
+   Профиль устанавливает PDFgear через `mas` без Homebrew.
+3. Распакуй [Xcode 27.2](https://developer.apple.com/download/all/?q=Xcode%2027.2)
+   в `/Applications` или используй уже установленную копию этой версии.
+   При смене `darwin.xcode_27_2` повтори импорт с соответствующим Xcode.
 
 ```sh
+nix-store --add-fixed --recursive sha256 /Applications/Xcode.app
 nix --extra-experimental-features 'nix-command flakes' build --no-link ./nix#darwinConfigurations.mac.system
-sudo nix --extra-experimental-features 'nix-command flakes' run ./nix#darwin-rebuild -- check --flake ./nix#mac
 ```
 
-Если проверка сообщила о конфликте в `/etc`, сравни указанные файлы и сохрани
-свои изменения перед активацией. После успешной проверки примени сборку.
+Перед активацией сохрани ручные настройки `/etc/pam.d/sudo_local`.
+Профиль включает Touch ID для `sudo`. При конфликте файлов в `/etc`
+сначала сравни их с предлагаемыми версиями.
 
 ```sh
 sudo nix --extra-experimental-features 'nix-command flakes' run ./nix#darwin-rebuild -- switch --flake ./nix#mac
+sudo xcode-select --switch "/Applications/Nix Apps/Xcode.app/Contents/Developer"
+xcrun --sdk macosx --show-sdk-path
 ```
 
-Открой новый терминал и подключи [профиль Dotter](../.dotter/README.md#первый-запуск-на-mac).
-Там же описано, как сделать Fish основной оболочкой. Сама активация
-сохраняет текущую оболочку учётной записи.
+Если macOS запрещает обновлять приложения, разреши Ghostty доступ в
+«Конфиденциальность и безопасность» → «Управление приложениями».
+В новом терминале подключи [Dotter](../.dotter/README.md#macos) и выбери [Fish](../fish/README.md).
 
-### Управление пакетами
+### Приложения
 
 Добавляй пакеты в `environment.systemPackages` в [darwin.nix](darwin.nix).
-Для приложения с несвободной лицензией проверь список разрешений
-`allowUnfreePredicate`. Сейчас разрешён VS Code.
+Каталог `/Applications/Nix Apps` управляется nix-darwin. Храни личные файлы вне него.
 
-```sh
-nix build --no-link ./nix#darwinConfigurations.mac.system
-sudo darwin-rebuild switch --flake ./nix#mac
+- Telegram для macOS, Zen, Steam и Office берутся из [brew-nix](https://github.com/BatteredBunny/brew-nix).
+  На новом Mac активируй Office отдельно. Профиль устанавливает только Word, Excel и PowerPoint.
+- В Podman Desktop укажи `/run/current-system/sw/bin/podman` в **Path to Podman Binary**.
+  Проверь `podman machine list`. Для `/var/run/docker.sock` нужен отдельный `podman-mac-helper`.
+- Bruno и Podman Desktop собраны из исходников без подписи издателя.
+  У Spotify и Zoom отключён `fixup` для сохранения подписи.
+
+### AmneziaVPN
+
+Служба запускается из `/Applications/AmneziaVPN.app`. Используй подписанный
+установщик из flake. При распаковке приложения в Nix Store теряется часть подписи.
+В Fish проверь подпись пакета перед запуском.
+
+```fish
+set pkg (nix build --no-link --print-out-paths ./nix#amneziavpn-installer)
+pkgutil --check-signature "$pkg"
 ```
 
-Предыдущую системную сборку можно вернуть через `sudo darwin-rebuild --rollback`.
-Ссылки Dotter управляются [отдельно](../.dotter/README.md#обновление-и-откат).
-Перед удалением Fish из системы верни другую оболочку входа, например
-`chsh -s /bin/zsh`.
+Для установки или обновления выполни `open "$pkg"`. Установщик прерывает
+VPN-соединение. Обычный `darwin-switch.sh` его не запускает.
+
+### Разработка
+
+- После смены компилятора пересоздай кэш CMake. Для OpenMP используй
+  `OpenMP::OpenMP_CXX`, для Vulkan — `Vulkan::Vulkan`. При прямом вызове
+  `clang++ -fopenmp` укажи пути к заголовкам и библиотеке OpenMP.
+- Для X11 добавь `target_include_directories(app PRIVATE ${X11_INCLUDE_DIR})`,
+  если цель `X11::X11` не передала оба каталога заголовков.
+- Проверь Vulkan командами `vulkaninfo --summary` и `pkg-config --modversion vulkan`.
+  Для компиляции шейдеров используй `pkg-config --cflags --libs shaderc`.
+  В текущем nixpkgs статическая `shaderc_combined` на этом Mac не линкуется.
+  `vkconfig`, `vkcube`, `vkcubepp`, `vkvia`, `spirv-reflect`, `spirv-reflect-pp`
+  и `spirv-remap` устанавливаются отдельно с LunarG SDK.
+- Пакеты TeX добавляй в `texliveSmall.withPackages`. Путь к личным стилям
+  покажет `kpsewhich -var-value=TEXMFHOME`.
+
+## NixOS
+
+[configuration.nix](configuration.nix) подключает [модули](modules/) рабочей станции.
+Команда `./nix/nix-switch.sh test` применяет изменения до перезагрузки,
+`./nix/nix-switch.sh boot` готовит их к следующей загрузке.
+После входа подключи [Dotter](../.dotter/README.md#nixos) и проверь [Hyprland](../hypr/README.md).
+
+### JupyterHub
+
+[Hub](http://127.0.0.1:28473) слушает только локальный адрес.
+Для доступа с Mac оставь SSH-туннель открытым и войди в Hub с логином и паролем NixOS.
+
+```sh
+ssh -N -i ~/.ssh/nixos-home-pc -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
+  -L 127.0.0.1:28473:127.0.0.1:28473 lostimagination@192.168.1.34
+```
+
+Ключи владельца заданы в [users.nix](modules/users.nix). Для гостя подставь его
+логин и путь к ключу. [Гостевой доступ](modules/jupyterhub.nix) по SSH ограничен
+туннелем из `192.168.1.0/24` к Hub. В JupyterLab гость может выполнять код на рабочей станции.
+
+- Для выдачи доступа добавь имя пользователя и список публичных ключей в
+  [`workstation.jupyterGuests`](configuration.nix), примени профиль и задай пароль через `sudo passwd имя`.
+- Для отзыва останови сервер и сеансы гостя, заблокируй пароль, удали запись
+  и примени профиль. Проверь оставшиеся учётные записи и ключи SSH.
+
+### Ядро Python с CUDA
+
+В терминале JupyterLab создай окружение и зарегистрируй ядро.
+
+```sh
+uv init --bare --vcs none --python 3.12 ~/notebooks/example
+cd ~/notebooks/example
+uv add --dev ipykernel
+uv add numpy torch
+uv run python -m ipykernel install --user --name example --display-name "Python 3.12 (example)"
+```
+
+В выбранном ядре проверь `torch.cuda.is_available()` после `import torch`.
+Для восстановления окружения используй `uv sync --locked`.
+После переноса проекта повтори регистрацию ядра.
+
+## Обновление и откат
+
+Обновляй нужный вход отдельно, затем проверь изменения и пересобери профиль.
+
+```sh
+nix flake update --flake ./nix nixpkgs
+git diff -- nix/flake.lock
+nix flake check ./nix --all-systems --no-build
+```
+
+Для каталога приложений замени `nixpkgs` на `brew-api`, для установщика Spotify —
+на `spotify-dmg`. Метка `latest` у Spotify не обновляет файл в `flake.lock`.
+
+| Система | Вернуться к предыдущему поколению |
+| --- | --- |
+| macOS | `sudo darwin-rebuild --rollback` |
+| NixOS | `sudo nixos-rebuild switch --rollback` или выбор поколения в systemd-boot |
+
+Откат системы не меняет домашний каталог. [Ссылки Dotter](../.dotter/README.md#откат) снимаются отдельно.

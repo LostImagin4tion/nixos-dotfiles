@@ -19,8 +19,6 @@
     packages = with pkgs; [
       google-chrome
       telegram-desktop
-      obsidian
-      discord
       dotter
       vscode
     ];

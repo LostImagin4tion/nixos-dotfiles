@@ -11,6 +11,7 @@
   },
   "database-client.autoSync": true,
   "editor.fontSize": 13,
+  "window.zoomLevel": 0.15,
   "workbench.commandPalette.history": 100,
   "workbench.tree.indent": 20,
   "cmake.allowUnsupportedPresetsVersions": true,
@@ -25,7 +26,7 @@
     "**/.arc/sequencer/arc-rebase-todo": "arcanum.interactiveRebaseEditor"
   },
   "git.useEditorAsCommitInput": false,
-  "editor.fontFamily": "JetBrains Mono",
+  "editor.fontFamily": "'RobotoMono Nerd Font', monospace",
   "editor.fontLigatures": false,
   "terminal.integrated.defaultProfile.osx": "fish",
   "[dockercompose]": {

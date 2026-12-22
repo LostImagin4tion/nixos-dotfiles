@@ -1,5 +1,47 @@
 {
   "nodes": {
+    "brew-api": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797916741,
+        "narHash": "sha256-8CwA0XJqPgnEtOJPQRLJXFpmIAqjdsdQ6itX5wx9hms=",
+        "owner": "BatteredBunny",
+        "repo": "brew-api",
+        "rev": "c00663e3002307dc88cfbfeaafd8cd68f5be7584",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BatteredBunny",
+        "repo": "brew-api",
+        "type": "github"
+      }
+    },
+    "brew-nix": {
+      "inputs": {
+        "brew-api": [
+          "brew-api"
+        ],
+        "nix-darwin": [
+          "nix-darwin"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792145718,
+        "narHash": "sha256-h5Go3/IBRHALRrzPivujltNar/XlQ8zddcI4tHdn5Bw=",
+        "owner": "BatteredBunny",
+        "repo": "brew-nix",
+        "rev": "c9d44a9d6014dd47c7ac542dccf89b607e3faa12",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BatteredBunny",
+        "repo": "brew-nix",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -40,8 +82,23 @@
     },
     "root": {
       "inputs": {
+        "brew-api": "brew-api",
+        "brew-nix": "brew-nix",
         "nix-darwin": "nix-darwin",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "spotify-dmg": "spotify-dmg"
+      }
+    },
+    "spotify-dmg": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-y0O0iOoVL0iveE8pBON2RQzXbby9VWGVq3yFJReqKow=",
+        "type": "file",
+        "url": "https://download.scdn.co/SpotifyARM64.dmg"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://download.scdn.co/SpotifyARM64.dmg"
       }
     }
   },

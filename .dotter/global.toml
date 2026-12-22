@@ -31,7 +31,7 @@ recurse = false
 target = "~/Library/Application Support/Code/User/settings.json"
 type = "symbolic"
 
-[vscode-macos.files."vscode/keybindings.json"]
+[vscode-macos.files."vscode/keybindings.macos.json"]
 target = "~/Library/Application Support/Code/User/keybindings.json"
 type = "symbolic"
 
