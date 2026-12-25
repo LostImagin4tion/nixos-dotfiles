@@ -86,6 +86,11 @@
   [Установщик](vscode/install-extensions.sh) через CLI `code` добавляет
   недостающие расширения из [списка](vscode/extensions.txt). Удаление строки
   из списка оставляет установленное расширение на месте.
+- Для пробного развёртывания каждого профиля Dotter задай отдельные временные
+  `HOME`, `XDG_CONFIG_HOME`, `--cache-file` и `--cache-directory`. Подставь в
+  `PATH` тестовую команду `code`, которая на `--list-extensions` выводит
+  `vscode/extensions.txt`. Так можно проверить ссылки и `undeploy` без установки
+  расширений в работающий редактор.
 
 ## Рабочая станция
 
@@ -160,15 +165,51 @@
 
 ## macOS
 
-- [Первый запуск и особенности приложений](nix/README.md#macos-на-apple-silicon).
-  Профиль предполагает Apple Silicon. При смене Xcode нужен импорт подходящей
-  версии. Для `sudo` настроен Touch ID. Каталог `/Applications/Nix Apps`
-  управляется nix-darwin. Сверяй владельца демона Nix и пользователя App Store.
-- Пакеты и пути инструментов задаются в `nix/darwin.nix`. Для части приложений
-  используются `brew-nix` и `brew-api`, для PDFgear — `mas`. Spotify закреплён
-  отдельным входом `spotify-dmg`. У Spotify и Zoom отключён fixup для сохранения
-  подписи. AmneziaVPN устанавливается отдельно из подписанного пакета
-  `./nix#amneziavpn-installer`. Установка прерывает VPN.
-- При изменении среды разработки сверяй LLVM, `CMAKE_PREFIX_PATH`,
-  `PKG_CONFIG_PATH`, Vulkan/MoltenVK и выбранный Xcode. Известные особенности
-  сборки, TeX и Podman описаны в [инструкции Nix](nix/README.md).
+- При [первом запуске](nix/README.md#macos-на-apple-silicon) проверь, кто управляет
+  демоном Nix и какой пользователь вошёл в App Store. При смене версии Xcode
+  повтори импорт и проверь `xcode-select -p` и `xcrun --sdk macosx --show-sdk-path`.
+- Для интерактивного `sudo` используй Ghostty с Touch ID. Разрешение macOS
+  «Управление приложениями» выдаётся отдельно каждому терминалу.
+- Чтобы проверить, применена ли конфигурация, сравни вывод
+  `./nix/darwin-switch.sh build --print-out-paths` с `readlink /run/current-system`.
+  После `switch` проверяй команды в новом сеансе Fish через `type -a`.
+  Уже открытый терминал или VS Code может сохранить старые пути.
+
+### Выбор и замена приложений
+
+- Предпочитай готовые пакеты из закреплённого `nixpkgs`. Перед выводом,
+  что пакета нет на Mac, проверь его в `darwinConfigurations.mac.pkgs`
+  и попробуй собрать для `aarch64-darwin`. В профиль добавляй нужные программы
+  и инструменты. Транзитивные зависимости подтянет Nix.
+- Для исключений есть `brew-nix` и `brew-api`. Homebrew для них не нужен.
+  `linkFarm` в [darwin.nix](nix/darwin.nix) размещает Xcode и выбирает только
+  нужные `.app` без обёрток CLI и Microsoft AutoUpdate. У Steam внутри ZIP
+  лежит tar-архив. PDFgear устанавливает `mas` через App Store.
+- Spotify берётся с сайта издателя. Несмотря на метку `latest`, версию
+  определяет [вход `spotify-dmg` в lock-файле](nix/README.md#обновление-и-откат).
+  У Spotify и Zoom отключён `fixup` для сохранения подписи издателя.
+- Переноси приложения по одному. Сверь идентификатор приложения, подпись и
+  папку профиля. Например, Telegram для macOS (`ru.keepcoder.Telegram`) и
+  Telegram Desktop используют разные профили. Сохрани данные, запусти копию
+  из `/Applications/Nix Apps` по полному пути и проверь старый профиль до
+  удаления дубликата. Личные данные храни вне управляемого каталога приложений.
+- [AmneziaVPN](nix/README.md#amneziavpn) устанавливается отдельно из подписанного
+  пакета `./nix#amneziavpn-installer`. Служба привязана к `/Applications/AmneziaVPN.app`
+  и нужна в том числе для VLESS. Сохраняй автозапуск. Перед переустановкой
+  или перезапуском службы согласуй разрыв VPN с владельцем.
+
+### Инструменты разработки
+
+- Владелец пока предпочитает общую среду без `devShell`. Для проверки
+  [LLVM, OpenMP, X11 и Vulkan](nix/README.md#разработка) собирай небольшой
+  пример в новом временном каталоге. Сверяй пути в `CMakeCache.txt` с Nix Store.
+  Не меняй соседние проекты и их пресеты ради проверки профиля.
+- При сокращении `PKG_CONFIG_PATH` проверяй `pkg-config --cflags --libs libpq`.
+  Даже для `--cflags` утилита `pkgconf` ищет зависимости из `Requires.private`.
+- Для Java владелец выбрал `JAVA_HOME` без системной ссылки на JDK.
+  Проверяй `"$JAVA_HOME/bin/java" -version`. Утилита `/usr/libexec/java_home`
+  может не видеть эту установку.
+- В `/usr/local` остались рабочие компоненты. `vkvia` загружает
+  `lib/libvulkan.1.dylib`, а манифесты в `share/vulkan` указывают на MoltenVK
+  и слои Vulkan. Поддержку `/var/run/docker.sock` обеспечивает отдельный
+  `podman-mac-helper` в `/usr/local/podman`. Перед очисткой проверяй зависимости.
