@@ -242,6 +242,15 @@ in
     shells = [ pkgs.fish ];
   };
 
+  # nix-darwin uses both spellings in its permission check and app sync.
+  system.systemBuilderArgs.activationScript =
+    let
+      script = config.system.activationScripts.script.text;
+      paths = [ "/Applications/Nix Apps" "/Applications/Nix\\ Apps" ];
+    in
+    assert lib.all (path: lib.hasInfix path script) paths;
+    builtins.replaceStrings paths (map (_: "/Applications/NixApps") paths) script;
+
   security.pam.services.sudo_local.touchIdAuth = true;
 
   # Keep the initial compatibility level when updating nix-darwin.

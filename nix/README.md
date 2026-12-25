@@ -26,7 +26,8 @@ nix --extra-experimental-features 'nix-command flakes' build --no-link ./nix#dar
 
 ```sh
 sudo nix --extra-experimental-features 'nix-command flakes' run ./nix#darwin-rebuild -- switch --flake ./nix#mac
-sudo xcode-select --switch "/Applications/Nix Apps/Xcode.app/Contents/Developer"
+sudo xcode-select --switch /Applications/NixApps/Xcode.app/Contents/Developer
+xcode-select -p
 xcrun --sdk macosx --show-sdk-path
 ```
 
@@ -37,7 +38,12 @@ xcrun --sdk macosx --show-sdk-path
 ### Приложения
 
 Добавляй пакеты в `environment.systemPackages` в [darwin.nix](darwin.nix).
-Каталог `/Applications/Nix Apps` управляется nix-darwin. Храни личные файлы вне него.
+Каталог `/Applications/NixApps` управляется nix-darwin. Храни личные файлы вне него.
+Имя без пробела нужно сборкам, которые разбивают путь к SDK Xcode по пробелам.
+
+При переходе со старого имени закрой приложения из этой папки и перед первым
+`switch` переименуй её в `NixApps`. Если новый каталог уже существует, сначала
+сравни содержимое. После переключения повтори выбор Xcode из раздела выше.
 
 - Telegram для macOS, Zen, Steam и Office берутся из [brew-nix](https://github.com/BatteredBunny/brew-nix).
   На новом Mac активируй Office отдельно. Профиль устанавливает только Word, Excel и PowerPoint.
@@ -62,7 +68,7 @@ VPN-соединение. Обычный `darwin-switch.sh` его не запу
 
 ### Разработка
 
-- После смены компилятора пересоздай кэш CMake. Для OpenMP используй
+- После смены компилятора или пути к SDK пересоздай кэш CMake. Для OpenMP используй
   `OpenMP::OpenMP_CXX`, для Vulkan — `Vulkan::Vulkan`. При прямом вызове
   `clang++ -fopenmp` укажи пути к заголовкам и библиотеке OpenMP.
 - Для X11 добавь `target_include_directories(app PRIVATE ${X11_INCLUDE_DIR})`,
