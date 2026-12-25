@@ -127,7 +127,7 @@ in
       gopls
       jdk25
       nodejs_26
-      python315
+      (python315.withPackages (ps: [ ps.pyyaml ]))
       rustup
       uv
 
