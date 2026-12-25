@@ -1,0 +1,174 @@
+# Работа с nixos-dotfiles
+
+Это рабочие конфиги двух реальных машин. Отвечай по-русски, коротко и по делу.
+Начни с `git status -sb`, [README](README.md) и README нужного каталога.
+Перед правкой проверь актуальные файлы и целевую ОС. На диске, в Git и в
+активном поколении Nix могут быть разные версии.
+
+## Договорённости с владельцем
+
+- В корне из файлов оставляй только `README.md` и этот `AGENTS.md`.
+  Flake, lock-файл и скрипты сборки живут в `nix/`. У каждого каталога
+  первого уровня, включая `.dotter/`, есть README с назначением и применением.
+- Nix управляет системой и пакетами, Dotter связывает пользовательские файлы.
+  Владелец отказался от Home Manager. Миграции с GNU Stow, Zsh и Kitty
+  завершены. Текущий набор — Dotter, Fish, Starship и Ghostty.
+- Во **всех** конфигах списки и массивы из четырёх и более элементов пиши
+  по одному элементу на строку. Длинные лямбды и объекты разбивай на строки,
+  поля располагай отдельно. В TOML предпочитай отдельные таблицы.
+- Сохраняй чужие изменения, включая правки из интерфейса VS Code. Проверяй
+  `git diff` и `git diff --cached`, добавляй только свои файлы или фрагменты.
+  Локальные коммиты оформляй как `[nix] add guest access` — область в скобках,
+  английское описание со строчной буквы. По умолчанию оставляй коммиты
+  локально и сохраняй существующую историю.
+- Для аудита сначала дай рекомендации. Исправления выполняй по запросу.
+  В [nix/AUDIT.md](nix/AUDIT.md) оставляй только открытые вопросы.
+  Владелец убрал тесты из репозитория. Проверяй изменения точечно,
+  временные сценарии и результаты держи вне дерева проекта.
+- Различай правку, сборку, активацию и проверку на устройстве. В отчёте
+  укажи, что применено, что проверено и что требует реального Mac или ПК.
+
+## Куда вносить изменения
+
+| Задача | Где править |
+| --- | --- |
+| Входы и выходы Nix | [nix/flake.nix](nix/flake.nix) и [nix/flake.lock](nix/flake.lock) общие для обеих ОС. Обновляй только нужный вход. Сохраняй `system.stateVersion` при обычном обновлении пакетов. |
+| NixOS 26.11, x86_64-linux | [nix/configuration.nix](nix/configuration.nix) подключает модули и задаёт параметры машины `nixos-lostimagination`. Новые модули регистрируй в `imports`. |
+| Пакеты Linux | [system-packages.nix](nix/modules/system-packages.nix) для всех, [users.nix](nix/modules/users.nix) для владельца `lostimagination`. В [programs.nix](nix/modules/programs.nix) включены программы и интеграции, в [services.nix](nix/modules/services.nix) — службы. |
+| macOS, Apple Silicon | [nix/darwin.nix](nix/darwin.nix), профиль `mac`, платформа `aarch64-darwin`. Учитывай различие логинов macOS `lostimagin4tion` и Linux `lostimagination`. |
+| Домашние конфиги | [Пути Dotter](.dotter/global.toml) и списки пакетов для [NixOS](.dotter/nixos.toml) и [macOS](.dotter/macos.toml). При добавлении конфига проверь и путь, и включение пакета в нужный профиль. |
+
+## Проверка и применение
+
+Команды выполняй из корня. Выбирай проверки по изменённым файлам.
+При сборке flake из Git новые файлы видны после добавления в индекс.
+Добавляй нужные исходники адресно, без секретов, кэшей и ссылок `result`.
+
+Для проверки flake выполни `nix flake check ./nix --all-systems --no-build --no-update-lock-file`.
+Эта команда проверяет вычисление конфигурации. Сборку и работу приложений
+проверяй отдельно на каждой целевой ОС.
+
+| Цель | Команда без активации | Применение на целевой машине |
+| --- | --- | --- |
+| NixOS | `./nix/nix-switch.sh build --no-link` | `./nix/nix-switch.sh switch` |
+| macOS | `./nix/darwin-switch.sh build` | `./nix/darwin-switch.sh switch` |
+| Dotter на Linux | `dotter -l .dotter/nixos.toml --dry-run` | `dotter -l .dotter/nixos.toml` |
+| Dotter на Mac | `dotter -l .dotter/macos.toml --dry-run` | `dotter -l .dotter/macos.toml` |
+
+Оба скрипта без аргументов выполняют `switch`. У NixOS `test` **активирует**
+поколение до перезагрузки, `boot` готовит следующую загрузку. Откат поколения
+не восстанавливает домашние файлы. См. [обновление и откат](nix/README.md#обновление-и-откат).
+
+- Для документации проверь ссылки и `git diff --check`. Для скриптов используй
+  `bash -n`, `sh -n` или `fish -n` в зависимости от интерпретатора.
+- [Dotter](.dotter/README.md) запускай от обычного пользователя. Перед первым
+  развёртыванием сохрани существующие настройки. При конфликте сравни файлы,
+  проверь частично созданные ссылки. `undeploy` снимает все ссылки из
+  текущего кэша. Кэш и `.dotter/local.toml` оставляй вне Git.
+- Симлинки ведут в рабочее дерево. Изменение связанного файла может сразу
+  повлиять на сеанс. Обычно достаточно перечитать конфиг в приложении.
+  Не запускай установку пакетов или системный `switch` ради правки README.
+
+## Общая среда
+
+- [Ghostty](ghostty/README.md) и [Starship](starship/README.md) общие.
+  Тема Catppuccin Mocha, шрифт RobotoMono Nerd Font. На Mac проверь
+  переопределения в `~/Library/Application Support/com.mitchellh.ghostty/`.
+- На NixOS Fish и Starship настраиваются через Nix. На Mac [Fish](fish/README.md)
+  получает Starship через `conf.d/dotfiles-macos.fish`. Оставляй личный
+  `config.fish` на месте. Инициализация `plugin-git` через `__git.init` уже
+  есть в Nix на обеих ОС. Оболочка входа на Mac выбирается отдельно через `chsh`.
+- [VS Code](vscode/README.md) ставится через Nix. Dotter связывает общие
+  `settings.json` и `snippets/`, на Linux — `keybindings.json`, на Mac —
+  `keybindings.macos.json`. Workspace Trust отключён осознанно.
+  Учётные данные, историю, кэш, личные пути к SDK и Git-авторство держи локально.
+- [Хук Dotter](.dotter/post_deploy.sh) проверяет все три ссылки VS Code.
+  [Установщик](vscode/install-extensions.sh) через CLI `code` добавляет
+  недостающие расширения из [списка](vscode/extensions.txt). Удаление строки
+  из списка оставляет установленное расширение на месте.
+
+## Рабочая станция
+
+- Загрузка через [systemd-boot](nix/modules/boot.nix), тайм-аут 30 секунд,
+  лимит 20 поколений. Windows на отдельном SSD работает через
+  [windows-esp.nix](nix/modules/windows-esp.nix) с `HD1b`. Сохраняй эту
+  привязку и не возвращай удалённую инструкцию по настройке dual boot.
+  [hardware-configuration.nix](nix/modules/hardware-configuration.nix)
+  сгенерирован под конкретные диски. Драйвер и контейнерный инструментарий
+  NVIDIA заданы в [nvidia.nix](nix/modules/nvidia.nix).
+- Для AmneziaVPN на Linux в `programs.nix` есть исправление ключей шлюза
+  для nixpkgs#474746. Перед его удалением проверь подключение с новой сборкой.
+- SDDM предлагает KDE Plasma и [Hyprland через UWSM](hypr/README.md).
+  Hyprland использует Lua. Путь к порталу приходит из [environment.nix](nix/modules/environment.nix).
+  Waybar, SwayNC, Hyprpaper и Hypridle привязаны к сеансу Hyprland.
+  [Waybar](waybar/README.md) открывает [Wlogout](wlogout/README.md), выход
+  из сеанса через `uwsm stop`. Для запуска приложений используется
+  [Rofi](rofi/README.md). [Тема Wofi](wofi/README.md) в Dotter не включена.
+- Для проверки синтаксиса используй `Hyprland --verify-config -c "$HOME/.config/hypr/hyprland.lua"`
+  после проверки ссылки Dotter. В сеансе проверь `hyprctl configerrors`,
+  `hyprctl monitors all` и `systemctl --user status waybar swaync hyprpaper hypridle`.
+  Режим MSI 3840×2160 при 120 Гц с масштабом 5/3, сон и DDC/CI проверяй
+  на физическом ПК. В Hyprland через 30 минут простоя возможен сон во время вычислений.
+
+### Клавиатура
+
+[keyd](nix/modules/keyboard.nix) меняет физические клавиши до обработки
+в KDE и Hyprland. В [bindings.lua](hypr/.config/hypr/modules/bindings.lua)
+используются уже логические модификаторы. Раскладки символов остаются US/RU.
+
+- Физический Alt соответствует Command, Win — Option, Ctrl остаётся Ctrl.
+  По умолчанию keyd отправляет для Alt сочетания с Ctrl, для Win — с Alt.
+  Удержание Caps Lock даёт Super, короткое нажатие до 250 мс меняет регистр.
+- Alt+Space и Win+Shift переключают язык. В KDE это логическое Alt+Shift.
+  Для Hyprland важен порядок отпускания Shift перед Alt в макросе keyd.
+  Проверь также Alt+Tab и Alt+Shift+Tab без смены языка.
+- Win+Space открывает поиск. В Hyprland Caps Lock+Space открывает Rofi,
+  Caps Lock+T — Ghostty. Alt+C/V отправляют Ctrl+Insert и Shift+Insert.
+  [linux.ghostty](ghostty/linux.ghostty) и сочетания VS Code на Linux
+  обеспечивают работу с системным буфером. Ctrl+C в терминале прерывает команду.
+
+## JupyterHub, SSH и GPU
+
+- [JupyterHub](nix/README.md#jupyterhub) запускается через systemd и слушает
+  только `127.0.0.1:28473`. С Mac используй SSH-туннель без `sudo`.
+  Проверь актуальный LAN-адрес станции. На обоих Mac ключ называется
+  `~/.ssh/nixos-home-pc`, у каждого своя пара. Локальные псевдонимы SSH
+  не управляются Dotter.
+- SSH принимает только ключи. Приватный ключ создаётся и остаётся на клиенте.
+  В Nix попадает только публичная часть `.pub`. Не сохраняй пароли, токены
+  и приватные ключи в репозитории, Nix Store, аргументах команд или отчётах.
+  При замене ключа проверь новый вход во втором сеансе до удаления старого.
+- Владелец описан в `users.nix`. Список `workstation.jupyterGuests` в
+  `configuration.nix` задаёт гостей конкретного ПК. [Модуль Hub](nix/modules/jupyterhub.nix)
+  создаёт отдельные учётки Linux с домашними каталогами `0700`, настраивает
+  SSH и список входа в Hub. Гость `esparshina` входит в группу `jupyter-guests`.
+  Для этой группы по SSH из `192.168.1.0/24` разрешён только туннель к Hub
+  без shell и SFTP. У владельца остаётся обычный SSH-доступ.
+- В браузере Hub отдельно проверяет системный пароль через PAM. SystemdSpawner
+  запускает JupyterLab с UID вошедшего пользователя. Терминал и ноутбуки
+  выполняют код от его имени. Пользователи делят ресурсы ПК, включая RTX 5070 Ti.
+  Сохраняй доступ к устройствам CUDA, `JUPYTER_PATH` и пути к библиотекам Nix.
+- У каждого пользователя свои ядра и окружения. Для CUDA используются
+  [Python 3.12, uv и ipykernel](nix/README.md#ядро-python-с-cuda).
+  У владельца было проверено ядро `gpu-check` в `~/notebooks/gpu-check`.
+  Доступность GPU проверяй вычислением в выбранном ядре.
+- Перед изменением службы проверь активные серверы и вычисления. Перезапуск
+  Hub может прервать работу. Для диагностики используй `systemctl status jupyterhub sshd`,
+  `systemctl list-units 'jupyter-*-singleuser.service'`, `ss -ltn 'sport = :28473'`
+  и `curl -fsS http://127.0.0.1:28473/hub/health`. Проверка HTTP подтверждает
+  доступность Hub. Вход, запуск ядра и соединение с Mac проверяются отдельно.
+
+## macOS
+
+- [Первый запуск и особенности приложений](nix/README.md#macos-на-apple-silicon).
+  Профиль предполагает Apple Silicon. При смене Xcode нужен импорт подходящей
+  версии. Для `sudo` настроен Touch ID. Каталог `/Applications/Nix Apps`
+  управляется nix-darwin. Сверяй владельца демона Nix и пользователя App Store.
+- Пакеты и пути инструментов задаются в `nix/darwin.nix`. Для части приложений
+  используются `brew-nix` и `brew-api`, для PDFgear — `mas`. Spotify закреплён
+  отдельным входом `spotify-dmg`. У Spotify и Zoom отключён fixup для сохранения
+  подписи. AmneziaVPN устанавливается отдельно из подписанного пакета
+  `./nix#amneziavpn-installer`. Установка прерывает VPN.
+- При изменении среды разработки сверяй LLVM, `CMAKE_PREFIX_PATH`,
+  `PKG_CONFIG_PATH`, Vulkan/MoltenVK и выбранный Xcode. Известные особенности
+  сборки, TeX и Podman описаны в [инструкции Nix](nix/README.md).
