@@ -30,12 +30,12 @@
           casks = brew-nix.packages.aarch64-darwin;
           inherit spotify-dmg;
         };
-        modules = [ ./darwin.nix ];
+        modules = [ ./darwin/configuration.nix ];
       };
     in
     {
       nixosConfigurations.nixos-lostimagination = nixpkgs.lib.nixosSystem {
-        modules = [ ./configuration.nix ];
+        modules = [ ./nixos/configuration.nix ];
       };
 
       darwinConfigurations.mac = mac;

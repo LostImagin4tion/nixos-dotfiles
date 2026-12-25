@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-flake_dir=$(dirname -- "$(realpath -- "$0")")
+script_dir=$(dirname -- "$(realpath -- "$0")")
+flake_dir=$(dirname -- "$script_dir")
 action=${1-switch}
 if (( $# )); then shift; fi
 

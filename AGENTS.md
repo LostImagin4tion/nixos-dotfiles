@@ -8,7 +8,8 @@
 ## Договорённости с владельцем
 
 - В корне из файлов оставляй только `README.md` и этот `AGENTS.md`.
-  Flake, lock-файл и скрипты сборки живут в `nix/`. У каждого каталога
+  Общие flake и lock-файл живут в `nix/`. Конфиги и скрипты сборки разделены
+  между `nix/darwin/` и `nix/nixos/`. У каждого каталога
   первого уровня, включая `.dotter/`, есть README с назначением и применением.
 - Nix управляет системой и пакетами, Dotter связывает пользовательские файлы.
   Владелец отказался от Home Manager. Миграции с GNU Stow, Zsh и Kitty
@@ -19,10 +20,10 @@
 - Сохраняй чужие изменения, включая правки из интерфейса VS Code. Проверяй
   `git diff` и `git diff --cached`, добавляй только свои файлы или фрагменты.
   Локальные коммиты оформляй как `[nix] add guest access` — область в скобках,
-  английское описание со строчной буквы. По умолчанию оставляй коммиты
-  локально и сохраняй существующую историю.
+  английское описание со строчной буквы. Для MacBook используй `[nix-darwin]`.
+  По умолчанию оставляй коммиты локально и сохраняй существующую историю.
 - Для аудита сначала дай рекомендации. Исправления выполняй по запросу.
-  В [nix/AUDIT.md](nix/AUDIT.md) оставляй только открытые вопросы.
+  В [nix/nixos/AUDIT.md](nix/nixos/AUDIT.md) оставляй только открытые вопросы.
   Владелец убрал тесты из репозитория. Проверяй изменения точечно,
   временные сценарии и результаты держи вне дерева проекта.
 - Различай правку, сборку, активацию и проверку на устройстве. В отчёте
@@ -33,9 +34,9 @@
 | Задача | Где править |
 | --- | --- |
 | Входы и выходы Nix | [nix/flake.nix](nix/flake.nix) и [nix/flake.lock](nix/flake.lock) общие для обеих ОС. Обновляй только нужный вход. Сохраняй `system.stateVersion` при обычном обновлении пакетов. |
-| NixOS 26.11, x86_64-linux | [nix/configuration.nix](nix/configuration.nix) подключает модули и задаёт параметры машины `nixos-lostimagination`. Новые модули регистрируй в `imports`. |
-| Пакеты Linux | [system-packages.nix](nix/modules/system-packages.nix) для всех, [users.nix](nix/modules/users.nix) для владельца `lostimagination`. В [programs.nix](nix/modules/programs.nix) включены программы и интеграции, в [services.nix](nix/modules/services.nix) — службы. |
-| macOS, Apple Silicon | [nix/darwin.nix](nix/darwin.nix), профиль `mac`, платформа `aarch64-darwin`. Учитывай различие логинов macOS `lostimagin4tion` и Linux `lostimagination`. |
+| NixOS 26.11, x86_64-linux | [nix/nixos/configuration.nix](nix/nixos/configuration.nix) подключает модули и задаёт параметры машины `nixos-lostimagination`. Новые модули регистрируй в `imports`. |
+| Пакеты Linux | [system-packages.nix](nix/nixos/modules/system-packages.nix) для всех, [users.nix](nix/nixos/modules/users.nix) для владельца `lostimagination`. В [programs.nix](nix/nixos/modules/programs.nix) включены программы и интеграции, в [services.nix](nix/nixos/modules/services.nix) — службы. |
+| macOS, Apple Silicon | [nix/darwin/configuration.nix](nix/darwin/configuration.nix), профиль `mac`, платформа `aarch64-darwin`. Учитывай различие логинов macOS `lostimagin4tion` и Linux `lostimagination`. |
 | Домашние конфиги | [Пути Dotter](.dotter/global.toml) и списки пакетов для [NixOS](.dotter/nixos.toml) и [macOS](.dotter/macos.toml). При добавлении конфига проверь и путь, и включение пакета в нужный профиль. |
 
 ## Проверка и применение
@@ -50,8 +51,8 @@
 
 | Цель | Команда без активации | Применение на целевой машине |
 | --- | --- | --- |
-| NixOS | `./nix/nix-switch.sh build --no-link` | `./nix/nix-switch.sh switch` |
-| macOS | `./nix/darwin-switch.sh build` | `./nix/darwin-switch.sh switch` |
+| NixOS | `./nix/nixos/switch.sh build --no-link` | `./nix/nixos/switch.sh switch` |
+| macOS | `./nix/darwin/switch.sh build` | `./nix/darwin/switch.sh switch` |
 | Dotter на Linux | `dotter -l .dotter/nixos.toml --dry-run` | `dotter -l .dotter/nixos.toml` |
 | Dotter на Mac | `dotter -l .dotter/macos.toml --dry-run` | `dotter -l .dotter/macos.toml` |
 
@@ -94,17 +95,17 @@
 
 ## Рабочая станция
 
-- Загрузка через [systemd-boot](nix/modules/boot.nix), тайм-аут 30 секунд,
+- Загрузка через [systemd-boot](nix/nixos/modules/boot.nix), тайм-аут 30 секунд,
   лимит 20 поколений. Windows на отдельном SSD работает через
-  [windows-esp.nix](nix/modules/windows-esp.nix) с `HD1b`. Сохраняй эту
+  [windows-esp.nix](nix/nixos/modules/windows-esp.nix) с `HD1b`. Сохраняй эту
   привязку и не возвращай удалённую инструкцию по настройке dual boot.
-  [hardware-configuration.nix](nix/modules/hardware-configuration.nix)
+  [hardware-configuration.nix](nix/nixos/modules/hardware-configuration.nix)
   сгенерирован под конкретные диски. Драйвер и контейнерный инструментарий
-  NVIDIA заданы в [nvidia.nix](nix/modules/nvidia.nix).
+  NVIDIA заданы в [nvidia.nix](nix/nixos/modules/nvidia.nix).
 - Для AmneziaVPN на Linux в `programs.nix` есть исправление ключей шлюза
   для nixpkgs#474746. Перед его удалением проверь подключение с новой сборкой.
 - SDDM предлагает KDE Plasma и [Hyprland через UWSM](hypr/README.md).
-  Hyprland использует Lua. Путь к порталу приходит из [environment.nix](nix/modules/environment.nix).
+  Hyprland использует Lua. Путь к порталу приходит из [environment.nix](nix/nixos/modules/environment.nix).
   Waybar, SwayNC, Hyprpaper и Hypridle привязаны к сеансу Hyprland.
   [Waybar](waybar/README.md) открывает [Wlogout](wlogout/README.md), выход
   из сеанса через `uwsm stop`. Для запуска приложений используется
@@ -117,7 +118,7 @@
 
 ### Клавиатура
 
-[keyd](nix/modules/keyboard.nix) меняет физические клавиши до обработки
+[keyd](nix/nixos/modules/keyboard.nix) меняет физические клавиши до обработки
 в KDE и Hyprland. В [bindings.lua](hypr/.config/hypr/modules/bindings.lua)
 используются уже логические модификаторы. Раскладки символов остаются US/RU.
 
@@ -134,7 +135,7 @@
 
 ## JupyterHub, SSH и GPU
 
-- [JupyterHub](nix/README.md#jupyterhub) запускается через systemd и слушает
+- [JupyterHub](nix/nixos/README.md#jupyterhub) запускается через systemd и слушает
   только `127.0.0.1:28473`. С Mac используй SSH-туннель без `sudo`.
   Проверь актуальный LAN-адрес станции. На обоих Mac ключ называется
   `~/.ssh/nixos-home-pc`, у каждого своя пара. Локальные псевдонимы SSH
@@ -144,7 +145,8 @@
   и приватные ключи в репозитории, Nix Store, аргументах команд или отчётах.
   При замене ключа проверь новый вход во втором сеансе до удаления старого.
 - Владелец описан в `users.nix`. Список `workstation.jupyterGuests` в
-  `configuration.nix` задаёт гостей конкретного ПК. [Модуль Hub](nix/modules/jupyterhub.nix)
+  [configuration.nix](nix/nixos/configuration.nix) задаёт гостей конкретного ПК.
+  [Модуль Hub](nix/nixos/modules/jupyterhub.nix)
   создаёт отдельные учётки Linux с домашними каталогами `0700`, настраивает
   SSH и список входа в Hub. Гость `esparshina` входит в группу `jupyter-guests`.
   Для этой группы по SSH из `192.168.1.0/24` разрешён только туннель к Hub
@@ -154,7 +156,7 @@
   выполняют код от его имени. Пользователи делят ресурсы ПК, включая RTX 5070 Ti.
   Сохраняй доступ к устройствам CUDA, `JUPYTER_PATH` и пути к библиотекам Nix.
 - У каждого пользователя свои ядра и окружения. Для CUDA используются
-  [Python 3.12, uv и ipykernel](nix/README.md#ядро-python-с-cuda).
+  [Python 3.12, uv и ipykernel](nix/nixos/README.md#ядро-python-с-cuda).
   У владельца было проверено ядро `gpu-check` в `~/notebooks/gpu-check`.
   Доступность GPU проверяй вычислением в выбранном ядре.
 - Перед изменением службы проверь активные серверы и вычисления. Перезапуск
@@ -165,13 +167,13 @@
 
 ## macOS
 
-- При [первом запуске](nix/README.md#macos-на-apple-silicon) проверь, кто управляет
+- При [первом запуске](nix/darwin/README.md) проверь, кто управляет
   демоном Nix и какой пользователь вошёл в App Store. При смене версии Xcode
   повтори импорт и проверь `xcode-select -p` и `xcrun --sdk macosx --show-sdk-path`.
 - Для интерактивного `sudo` используй Ghostty с Touch ID. Разрешение macOS
   «Управление приложениями» выдаётся отдельно каждому терминалу.
 - Чтобы проверить, применена ли конфигурация, сравни вывод
-  `./nix/darwin-switch.sh build --print-out-paths` с `readlink /run/current-system`.
+  `./nix/darwin/switch.sh build --print-out-paths` с `readlink /run/current-system`.
   После `switch` проверяй команды в новом сеансе Fish через `type -a`.
   Уже открытый терминал или VS Code может сохранить старые пути.
 
@@ -182,7 +184,7 @@
   и попробуй собрать для `aarch64-darwin`. В профиль добавляй нужные программы
   и инструменты. Транзитивные зависимости подтянет Nix.
 - Для исключений есть `brew-nix` и `brew-api`. Homebrew для них не нужен.
-  `linkFarm` в [darwin.nix](nix/darwin.nix) размещает Xcode и выбирает только
+  `linkFarm` в [configuration.nix](nix/darwin/configuration.nix) размещает Xcode и выбирает только
   нужные `.app` без обёрток CLI и Microsoft AutoUpdate. У Steam внутри ZIP
   лежит tar-архив. PDFgear устанавливает `mas` через App Store.
 - Spotify берётся с сайта издателя. Несмотря на метку `latest`, версию
@@ -193,7 +195,7 @@
   Telegram Desktop используют разные профили. Сохрани данные, запусти копию
   из `/Applications/NixApps` по полному пути и проверь старый профиль до
   удаления дубликата. Личные данные храни вне управляемого каталога приложений.
-- [AmneziaVPN](nix/README.md#amneziavpn) устанавливается отдельно из подписанного
+- [AmneziaVPN](nix/darwin/README.md#amneziavpn) устанавливается отдельно из подписанного
   пакета `./nix#amneziavpn-installer`. Служба привязана к `/Applications/AmneziaVPN.app`
   и нужна в том числе для VLESS. Сохраняй автозапуск. Перед переустановкой
   или перезапуском службы согласуй разрыв VPN с владельцем.
@@ -201,7 +203,7 @@
 ### Инструменты разработки
 
 - Владелец пока предпочитает общую среду без `devShell`. Для проверки
-  [LLVM, OpenMP, X11 и Vulkan](nix/README.md#разработка) собирай небольшой
+  [LLVM, OpenMP, X11 и Vulkan](nix/darwin/README.md#разработка) собирай небольшой
   пример в новом временном каталоге. Сверяй пути в `CMakeCache.txt` с Nix Store.
   Не меняй соседние проекты и их пресеты ради проверки профиля.
 - При сокращении `PKG_CONFIG_PATH` проверяй `pkg-config --cflags --libs libpq`.

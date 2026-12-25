@@ -5,7 +5,7 @@
 
 ## Клавиатура
 
-В таблице указаны физические клавиши. [keyd](../nix/modules/keyboard.nix)
+В таблице указаны физические клавиши. [keyd](../nix/nixos/modules/keyboard.nix)
 меняет их во всех сеансах Linux. Alt у пробела работает как Ctrl, Win — как Alt,
 удержание Caps Lock — как Super. Короткое нажатие Caps Lock меняет регистр.
 
