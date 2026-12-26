@@ -3,6 +3,14 @@
 let
   llvm = pkgs.llvmPackages_23;
 
+  # nixpkgs keeps the sanitizer headers of compiler-rt out of the clang wrapper.
+  clang = llvm.clang.override {
+    nixSupport.libc-cflags = [
+      "-idirafter"
+      "${llvm.compiler-rt.dev}/include"
+    ];
+  };
+
   # Valve ships a tarball inside a ZIP. Ignore AppleDouble metadata.
   steamMac = casks.steam.overrideAttrs {
     unpackPhase = ''
@@ -98,8 +106,8 @@ in
       clinfo
       cmakeCurses
       cmakeCurses.man
-      llvm.clang
-      llvm.clang-tools
+      clang
+      (llvm.clang-tools.override { inherit clang; })
       (lib.lowPrio llvm.clang-unwrapped)
       llvm.libclang.dev
       llvm.lld
