@@ -36,6 +36,12 @@ in
     assert lib.all (path: lib.hasInfix path script) paths;
     builtins.replaceStrings paths [ applications applications ] script;
 
+  programs.mas = {
+    enable = config.system.primaryUser != null;
+    update = false;
+    packages.PDFgear = 6469021132;
+  };
+
   environment.systemPackages = with pkgs; [
     android-studio.unwrapped
     casks.betterdisplay

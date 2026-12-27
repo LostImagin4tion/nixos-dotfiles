@@ -15,6 +15,12 @@
   "explorer.autoReveal": false,
   "extensions.ignoreRecommendations": true,
   "git.useEditorAsCommitInput": false,
+  "workbench.editorAssociations": {
+    "**/.arc/sequencer/todo": "arcanum.interactiveRebaseEditor",
+    "**/.arc/sequencer/arc-rebase-todo": "arcanum.interactiveRebaseEditor"
+  },
+  "vscode-yandex-arc.arcStatusUpdateMode": "delayed",
+  "vscode-yandex-arc.setArcEditorCustomCommand": "nvim",
   "editor.fontFamily": "'RobotoMono Nerd Font', monospace",
   "terminal.integrated.defaultProfile.osx": "fish",
   "terminal.integrated.env.osx": {

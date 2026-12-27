@@ -34,6 +34,7 @@ nefrob.vscode-just-syntax
 nvidia.nsight-vscode-edition
 openai.chatgpt
 openai.codex-audio
+perseus.vscode-yandex-arc
 redhat.java
 redhat.vscode-yaml
 rust-lang.rust-analyzer

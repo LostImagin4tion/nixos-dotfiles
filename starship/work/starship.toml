@@ -7,6 +7,7 @@ $username\
 $directory\
 [](fg:peach bg:green)\
 $git_branch\
+${custom.arc_branch}\
 [](fg:green bg:teal)\
 $docker_context\
 [](fg:teal)\
@@ -41,6 +42,19 @@ truncation_symbol = "…/"
 symbol = ""
 style = "bg:teal"
 format = '[[ $symbol $branch ](fg:base bg:green)]($style)'
+
+[custom.arc_branch]
+when = true
+shell = ["/bin/sh"]
+command = '''
+/bin/df -PT macfuse_arc . 2>/dev/null | {
+  read -r _  # header
+  read -r _ _ _ _ _ mount || exit 0
+  IFS='"' read -r kind branch _ < "$mount/.arc/HEAD"
+  [ "$kind" = "Symbolic: " ] && printf '%s\n' "$branch"
+} 2>/dev/null
+'''
+format = '([  $output ](fg:base bg:green))'
 
 [docker_context]
 symbol = ""

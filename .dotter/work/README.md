@@ -1,9 +1,7 @@
 # Домашние настройки рабочего Mac
 
 После [активации системы](../../nix/darwin/work/README.md) открой новый Fish.
-Если подключён приватный профиль, запусти
-его скрипт развёртывания. Для базового профиля запускай [Dotter](deploy.sh)
-из корня репозитория от обычного пользователя.
+Запускай [Dotter](deploy.sh) из корня репозитория от обычного пользователя.
 
 ```sh
 ./.dotter/work/deploy.sh --dry-run
@@ -27,7 +25,7 @@ grep -Fx /run/current-system/sw/bin/fish /etc/shells && chsh -s /run/current-sys
 
 Dotter связывает только [клавиши](../../vscode/work/keybindings.json).
 После успешного запуска без аргументов [скрипт](deploy.sh) устанавливает
-недостающие [расширения](../../vscode/work/extensions.txt). Если в
+недостающие [расширения](../../vscode/work/extensions.txt), включая Arc. Если в
 `~/Library/Application Support/Code/User/` ещё нет `settings.json`, скрипт
 копирует [стартовые настройки](../../vscode/work/settings.json).
 

@@ -33,6 +33,8 @@ sudo nix --extra-experimental-features 'nix-command flakes' run ./nix#darwin-reb
   Команды `betterdisplay`, `bruno`, `code`, `dbeaver-community`, `ghostty`,
   `google-chrome`, `obs`, `podman-desktop` и `studio` запускают те же копии, что и Dock.
   Каталог синхронизируется при активации. Храни данные и плагины вне него.
+- Если задан `system.primaryUser`, при активации `mas` устанавливает PDFgear
+  через App Store. Сначала войди в App Store под этим пользователем.
 - [Инструменты разработки](development.nix) используют JDK 21. Для IDE укажи
   `/run/current-system/sw/Library/Java/JavaVirtualMachines/zulu-21.jdk/Contents/Home`.
   Xcode, Android SDK, NDK и версии Ruby устанавливаются отдельно.
