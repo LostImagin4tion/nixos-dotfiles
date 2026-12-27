@@ -1,8 +1,16 @@
 # Fish
 
-На Mac [Dotter](../.dotter/macos.toml) подключает [dotfiles-macos.fish](.config/fish/conf.d/dotfiles-macos.fish)
-через `conf.d`. Личный `~/.config/fish/config.fish` остаётся на месте.
-Проверь, что `starship init fish` и `plugin-git` не подключены дважды.
+На обоих Mac [Dotter](../.dotter/README.md) подключает файлы через `conf.d`.
+
+| Файл | Где используется |
+| --- | --- |
+| [common.fish](common.fish) | Оба Mac. Переменные, редактор, Starship |
+| [mac.fish](mac.fish) | Личный Mac. Пути Go и Cargo |
+| [mac-work.fish](mac-work.fish) | Рабочий Mac. Пути Android и JetBrains, rbenv, локаль |
+
+`common.fish` загружается первым, потому что `conf.d` читается по алфавиту.
+Личный `~/.config/fish/config.fish` остаётся на месте. Проверь, что
+`starship init fish` и `plugin-git` не подключены дважды.
 
 После активации nix-darwin проверь Fish и смени оболочку входа.
 

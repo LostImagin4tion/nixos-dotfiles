@@ -1,36 +1,41 @@
 # Dotter
 
-[global.toml](global.toml) задаёт пути ссылок. Выбери профиль своей ОС
-и выполни команды из корня репозитория без `sudo`.
+Dotter связывает файлы репозитория с домашним каталогом. [global.toml](global.toml)
+описывает пакеты и пути ссылок, файл профиля выбирает нужные пакеты.
+
+| Машина | Профиль |
+| --- | --- |
+| Личный Mac | [mac.toml](mac.toml) |
+| Рабочий Mac | [mac-work.toml](mac-work.toml) |
+| NixOS | [nixos.toml](nixos.toml) |
+
+Пакет без суффикса общий, например `ghostty`. Отличия машины лежат в пакете
+с именем профиля, например `ghostty-nixos` или `fish-mac-work`.
+
+## Применение
+
+Запускай из корня репозитория без `sudo`. Подставь свой профиль вместо `mac`.
+
+```sh
+dotter -l .dotter/mac.toml --dry-run
+dotter -l .dotter/mac.toml
+```
 
 Перед первым запуском [сохрани локальные настройки VS Code](../vscode/README.md)
 и проверь `code --version`. Если `--dry-run` показывает конфликт, сравни файлы
 до применения. Dotter может пропустить занятый путь и создать остальные ссылки.
 
-## [macOS](macos.toml)
-
-```sh
-dotter -l .dotter/macos.toml --dry-run
-dotter -l .dotter/macos.toml
-```
-
-## [NixOS](nixos.toml)
-
-```sh
-dotter -l .dotter/nixos.toml --dry-run
-dotter -l .dotter/nixos.toml
-```
-
 После применения [скрипт](post_deploy.sh) проверяет ссылки VS Code и устанавливает
-недостающие расширения. Для правок уже связанных файлов достаточно перечитать
-конфигурацию в приложении.
+недостающие расширения. На рабочем Mac он ещё копирует стартовые настройки, если их нет.
+Для правок уже связанных файлов достаточно перечитать конфигурацию в приложении.
+После добавления файла в `hypr`, `waybar`, `rofi` или `wlogout` запусти Dotter снова.
 
 ## Откат
 
-Перед переносом репозитория сними ссылки. `undeploy` затрагивает весь текущий
-кэш Dotter. Для NixOS замени `macos.toml` на `nixos.toml`.
+Перед переносом репозитория сними ссылки. `undeploy` затрагивает весь текущий кэш
+Dotter. Локальные настройки и установленные расширения сохраняются.
 
 ```sh
-dotter -l .dotter/macos.toml --dry-run undeploy
-dotter -l .dotter/macos.toml undeploy
+dotter -l .dotter/mac.toml --dry-run undeploy
+dotter -l .dotter/mac.toml undeploy
 ```

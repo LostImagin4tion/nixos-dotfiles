@@ -4,3 +4,4 @@ font-size = 14
 window-padding-x = 12
 window-padding-y = 10
 window-padding-balance = true
+config-file = ?nixos.ghostty

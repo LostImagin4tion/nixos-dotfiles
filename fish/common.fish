@@ -1,15 +1,9 @@
-test (uname -s) = Darwin; or return
-
-fish_add_path --path --append "$HOME/go/bin" "$HOME/.cargo/bin"
-
+# Shared by both Macs. On NixOS, Fish is configured in nix/modules/common.nix.
 set -gx ANDROID_HOME "$HOME/Library/Android/sdk"
 set -gx ANDROID_SDK_ROOT "$ANDROID_HOME"
 
-if test -n "$SSH_CONNECTION"
-    set -gx EDITOR vim
-else
-    set -gx EDITOR nvim
-end
+set -gx EDITOR nvim
+test -n "$SSH_CONNECTION"; and set -gx EDITOR vim
 
 set -gx DISABLE_TELEMETRY 1
 set -gx DO_NOT_TRACK 1

@@ -1,6 +1,0 @@
-packages = [
-    "ghostty",
-    "fish",
-    "starship",
-    "vscode-macos",
-]

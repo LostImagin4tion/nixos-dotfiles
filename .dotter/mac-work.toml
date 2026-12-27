@@ -1,0 +1,7 @@
+packages = [
+    "fish",
+    "fish-mac-work",
+    "ghostty",
+    "starship",
+    "vscode-mac-work",
+]

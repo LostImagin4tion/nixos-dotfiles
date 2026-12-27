@@ -1,10 +1,10 @@
 packages = [
     "ghostty",
-    "ghostty-linux",
+    "ghostty-nixos",
     "starship",
-    "vscode-linux",
-    "hyprland",
+    "hypr",
     "waybar",
     "rofi",
     "wlogout",
+    "vscode-nixos",
 ]

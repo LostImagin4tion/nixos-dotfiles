@@ -1,7 +1,7 @@
 # Hyprland
 
-В SDDM выбери **Hyprland (uwsm-managed)**. [Основной конфиг](.config/hypr/hyprland.lua)
-подключает [оформление](.config/hypr/modules/appearance.lua) и [горячие клавиши](.config/hypr/modules/bindings.lua).
+В SDDM выбери **Hyprland (uwsm-managed)**. [Основной конфиг](hyprland.lua)
+подключает [оформление](modules/appearance.lua) и [горячие клавиши](modules/bindings.lua).
 
 ## Клавиатура
 
@@ -37,4 +37,4 @@ hyprctl monitors all
 systemctl --user status waybar swaync hyprpaper hypridle
 ```
 
-[Таймеры простоя](.config/hypr/hypridle.conf) · [Экран блокировки](.config/hypr/hyprlock.conf) · [Обои](.config/hypr/hyprpaper.conf)
+[Таймеры простоя](hypridle.conf) · [Экран блокировки](hyprlock.conf) · [Обои](hyprpaper.conf)

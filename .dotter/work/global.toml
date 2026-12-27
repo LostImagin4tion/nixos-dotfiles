@@ -1,8 +1,0 @@
-[settings]
-default_target_type = "symbolic"
-
-[work.files]
-"fish/work/dotfiles-work.fish" = "~/.config/fish/conf.d/dotfiles-work.fish"
-"ghostty/work/config.ghostty" = "~/.config/ghostty/config.ghostty"
-"starship/work/starship.toml" = "~/.config/starship.toml"
-"vscode/work/keybindings.json" = "~/Library/Application Support/Code/User/keybindings.json"
