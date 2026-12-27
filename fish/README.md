@@ -19,4 +19,4 @@ grep -Fx /run/current-system/sw/bin/fish /etc/shells && chsh -s /run/current-sys
 ```
 
 Открой новый сеанс. Перед удалением Fish верни системную оболочку командой
-`chsh -s /bin/zsh`. На NixOS Fish настраивается в [programs.nix](../nix/nixos/modules/programs.nix).
+`chsh -s /bin/zsh`. На NixOS Fish настраивается в [common.nix](../nix/modules/common.nix).

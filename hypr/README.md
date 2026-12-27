@@ -2,10 +2,11 @@
 
 В SDDM выбери **Hyprland (uwsm-managed)**. [Основной конфиг](hyprland.lua)
 подключает [оформление](modules/appearance.lua) и [горячие клавиши](modules/bindings.lua).
+Пакеты и службы сеанса описаны в [hyprland.nix](../nix/modules/nixos/hyprland.nix).
 
 ## Клавиатура
 
-В таблице указаны физические клавиши. [keyd](../nix/nixos/modules/keyboard.nix)
+В таблице указаны физические клавиши. [keyd](../nix/modules/nixos/keyboard.nix)
 меняет их во всех сеансах Linux. Alt у пробела работает как Ctrl, Win — как Alt,
 удержание Caps Lock — как Super. Короткое нажатие Caps Lock меняет регистр.
 

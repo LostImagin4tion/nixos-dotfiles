@@ -25,24 +25,33 @@
 
   outputs = { nixpkgs, nix-darwin, brew-nix, spotify-dmg, ... }:
     let
-      mkMac = module: nix-darwin.lib.darwinSystem {
+      mkMac = host: nix-darwin.lib.darwinSystem {
         specialArgs = {
           casks = brew-nix.packages.aarch64-darwin;
           inherit spotify-dmg;
         };
-        modules = [ module ];
+        modules = [
+          ./modules/common.nix
+          ./modules/darwin
+          host
+        ];
       };
-      mac = mkMac ./darwin/configuration.nix;
+      mac = mkMac ./hosts/mac;
     in
     {
-      nixosConfigurations.nixos-lostimagination = nixpkgs.lib.nixosSystem {
-        modules = [ ./nixos/configuration.nix ];
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        modules = [
+          ./modules/common.nix
+          ./modules/nixos
+          ./hosts/nixos
+        ];
       };
 
       darwinConfigurations = {
         inherit mac;
-        mac-work = mkMac ./darwin/work/configuration.nix;
+        mac-work = mkMac ./hosts/mac-work;
       };
+
       packages.aarch64-darwin = {
         inherit (mac.pkgs) vscode;
         inherit (nix-darwin.packages.aarch64-darwin) darwin-rebuild;

@@ -1,12 +1,13 @@
-# macOS на Apple Silicon
+# Личный Mac на Apple Silicon
 
-Команды выполняй из корня репозитория. [Сборка и применение](../../README.md#сборка-и-применение) · [Обновление и откат](../README.md#обновление-и-откат)
+Команды выполняй из корня репозитория. [Сборка и применение](../../../README.md#сборка-и-применение) · [Обновление и откат](../../README.md#обновление-и-откат)
 
 ## Первый запуск
 
 1. Установи [Nix](https://nixos.org/download/#nix-install-macos) и открой новый терминал.
-   Если демоном управляет Determinate Nix, выставь `nix.enable = false` в [configuration.nix](configuration.nix).
-2. В `programs.mas.user` укажи пользователя macOS, вошедшего в App Store.
+   Если демоном управляет Determinate Nix, добавь `nix.enable = false` в [default.nix](default.nix).
+2. Укажи пользователя macOS, вошедшего в App Store, в `programs.mas.user`
+   в файле [applications.nix](applications.nix).
    Профиль устанавливает PDFgear через `mas` без Homebrew.
 3. Распакуй [Xcode 27.2](https://developer.apple.com/download/all/?q=Xcode%2027.2)
    в `/Applications` или используй уже установленную копию этой версии.
@@ -30,11 +31,13 @@ xcrun --sdk macosx --show-sdk-path
 
 Если macOS запрещает обновлять приложения, разреши Ghostty доступ в
 «Конфиденциальность и безопасность» → «Управление приложениями».
-В новом терминале подключи [Dotter](../../.dotter/README.md#macos) и выбери [Fish](../../fish/README.md).
+В новом терминале подключи [Dotter](../../../.dotter/README.md) и выбери [Fish](../../../fish/README.md).
 
 ## Приложения
 
-Добавляй пакеты в `environment.systemPackages` в [configuration.nix](configuration.nix).
+Программы личного Mac лежат в [applications.nix](applications.nix), инструменты —
+в [development.nix](development.nix), общие для обоих Mac — в [modules/darwin](../../modules/darwin/).
+Приложения без обёрток CLI добавляй в `workstation.macApps`.
 Каталог `/Applications/NixApps` управляется nix-darwin. Храни личные файлы вне него.
 Имя без пробела нужно сборкам, которые разбивают путь к SDK Xcode по пробелам.
 
@@ -61,7 +64,7 @@ pkgutil --check-signature "$pkg"
 ```
 
 Для установки или обновления выполни `open "$pkg"`. Установщик прерывает
-VPN-соединение. Обычный `./nix/darwin/switch.sh` его не запускает.
+VPN-соединение. Обычный `./nix/switch.sh mac` его не запускает.
 
 ## Разработка
 

@@ -5,21 +5,30 @@
 
 ## Сборка и применение
 
-| Профиль | Проверить без активации | Применить |
-| --- | --- | --- |
-| [Личный Mac](nix/darwin/README.md) · `mac` | `./nix/darwin/switch.sh build` | `./nix/darwin/switch.sh` |
-| [Рабочий Mac](nix/darwin/work/README.md) · `mac-work` | `./nix/darwin/work/switch.sh build` | Приватный flake, если подключён. Иначе `./nix/darwin/work/switch.sh switch` |
-| [NixOS](nix/nixos/README.md) · `nixos-lostimagination` | `./nix/nixos/switch.sh build --no-link` | `./nix/nixos/switch.sh` |
+| Профиль | Проверить без активации | Применить систему | Применить настройки |
+| --- | --- | --- | --- |
+| [Личный Mac](nix/hosts/mac/README.md) | `./nix/switch.sh mac build` | `./nix/switch.sh mac` | `dotter -l .dotter/mac.toml` |
+| [Рабочий Mac](nix/hosts/mac-work/README.md) | `./nix/switch.sh mac-work build` | `./nix/switch.sh mac-work` | `dotter -l .dotter/mac-work.toml` |
+| [NixOS](nix/hosts/nixos/README.md) | `./nix/switch.sh nixos build --no-link` | `./nix/switch.sh nixos` | `dotter -l .dotter/nixos.toml` |
 
-Для первой активации выбери инструкцию нужной машины в таблице.
-После активации подключи Dotter для [личных машин](.dotter/README.md) или [рабочего Mac](.dotter/work/README.md).
+Если на рабочем Mac подключён приватный flake, применяй его вместо `mac-work`.
+Для первой активации открой инструкцию своей машины.
 Для обновления пакетов и отката см. [инструкцию Nix](nix/README.md#обновление-и-откат).
 
-## Настройки личных машин
+## Где что лежит
+
+Имена профилей `mac`, `mac-work` и `nixos` одинаковы в Nix, Dotter и названиях файлов.
+Общее хранится один раз, рядом лежат только отличия машины.
+
+| Что изменить | Общее | Отличия машины |
+| --- | --- | --- |
+| Система и пакеты | [nix/modules](nix/modules/) | [nix/hosts](nix/hosts/), по каталогу на машину |
+| Настройки приложения | `<приложение>/<файл>` | Файл с именем профиля, например [fish/mac.fish](fish/mac.fish) |
+| Какие настройки подключить | [global.toml](.dotter/global.toml) | `.dotter/<профиль>.toml` |
 
 - [VS Code](vscode/README.md) · [Ghostty](ghostty/README.md) · [Fish](fish/README.md) · [Starship](starship/README.md)
 - [Hyprland и клавиатура](hypr/README.md) · [Waybar](waybar/README.md) · [Rofi](rofi/README.md) · [Wlogout](wlogout/README.md) · [Wofi](wofi/README.md)
-- [JupyterHub и CUDA](nix/nixos/README.md#jupyterhub) · [Проверки на рабочей станции](nix/nixos/AUDIT.md)
+- [JupyterHub и CUDA](nix/hosts/nixos/README.md#jupyterhub) · [Проверки на рабочей станции](nix/hosts/nixos/AUDIT.md)
 
 ## Правки
 

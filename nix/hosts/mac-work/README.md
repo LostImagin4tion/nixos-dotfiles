@@ -1,9 +1,9 @@
 # Рабочий Mac на Apple Silicon
 
-[Профиль mac-work](configuration.nix) использует общий [flake](../../flake.nix)
-и [lock-файл](../../flake.lock). При наличии приватного flake собирай и применяй
-его. Он расширяет `darwinConfigurations.mac-work`, задаёт пользователя
-для служб и добавляет внутренние инструменты.
+[Профиль mac-work](default.nix) содержит только отличия этой машины. Общая часть
+двух Mac лежит в [modules/darwin](../../modules/darwin/). При наличии приватного
+flake собирай и применяй его. Он расширяет выход `darwinConfigurations.mac-work`,
+задаёт пользователя для служб и добавляет внутренние инструменты.
 
 ## Сборка и применение
 
@@ -11,7 +11,7 @@
 с активным поколением. Для расширенного профиля сравнивай результат его сборки.
 
 ```sh
-./nix/darwin/work/switch.sh build --print-out-paths
+./nix/switch.sh mac-work build --print-out-paths
 readlink /run/current-system
 ```
 
@@ -23,13 +23,14 @@ readlink /run/current-system
 sudo nix --extra-experimental-features 'nix-command flakes' run ./nix#darwin-rebuild -- switch --flake ./nix#mac-work
 ```
 
-Для последующих активаций базового профиля используй `./nix/darwin/work/switch.sh switch`.
-[Домашние настройки](../../../.dotter/work/README.md) применяются отдельно.
+Для последующих активаций базового профиля используй `./nix/switch.sh mac-work`.
+[Домашние настройки](../../../.dotter/README.md) применяются отдельно.
 См. [обновление и откат](../../README.md#обновление-и-откат).
 
 ## Приложения и разработка
 
-- [Приложения](applications.nix) устанавливаются в `/Applications/NixApps`.
+- [Общие](../../modules/darwin/applications.nix) и [рабочие](applications.nix) приложения
+  устанавливаются в `/Applications/NixApps`.
   Команды `betterdisplay`, `bruno`, `code`, `dbeaver-community`, `ghostty`,
   `google-chrome`, `obs`, `podman-desktop` и `studio` запускают те же копии, что и Dock.
   Каталог синхронизируется при активации. Храни данные и плагины вне него.

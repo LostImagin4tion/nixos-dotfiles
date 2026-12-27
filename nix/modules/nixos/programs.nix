@@ -1,32 +1,10 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   programs = {
-    # === Hyprland ===
-    hyprland = {
-      enable = true;
-      withUWSM = true;
-      xwayland.enable = true;
-      portalPackage = pkgs.xdg-desktop-portal-hyprland;
-    };
-
-    nm-applet.enable = true;
-    hyprlock.enable = true;
-    starship = {
-      enable = true;
-    };
-
-    # === Other ===
+    starship.enable = true;
 
     gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
-
-    fish = {
-      enable = true;
-      # plugin-git's startup hook only looks for Fisher's user-local files.
-      interactiveShellInit = ''
-        __git.init
-      '';
-    };
 
     git = {
       enable = true;
@@ -47,5 +25,4 @@
 
     zoom-us.enable = true;
   };
-  environment.systemPackages = [ pkgs.fishPlugins.plugin-git ];
 }

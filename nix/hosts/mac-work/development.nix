@@ -58,8 +58,6 @@ in
       ];
       # autoreconf needs pkg.m4 for PKG_CHECK_MODULES.
       ACLOCAL_PATH = "${pkgconf}/share/aclocal";
-      # Keep the Nix library path in pkgconf's linker flags.
-      PKG_CONFIG_SYSTEM_LIBRARY_PATH = "/usr/lib";
       PKG_CONFIG_PATH = [
         (lib.makeSearchPathOutput "dev" "lib/pkgconfig" [
           ffmpeg
@@ -84,18 +82,14 @@ in
       autoconf
       automake
       clickhouse
-      cmakeCurses
       ffmpeg
       (writeShellScriptBin "gradle-profiler" ''
         export JAVA_HOME="${jdk}"
         exec ${gradleProfiler}/bin/gradle-profiler "$@"
       '')
       jdk
-      ninja
       # Use the OpenSSL 4 CLI without changing the libraries used by pkg-config.
       openssl_4_1.bin
-      pkg-config
-      pkgconf
       (python314.withPackages (ps: [ ps.pip ps.wheel ]))
       rbenv
       rubyBuild
