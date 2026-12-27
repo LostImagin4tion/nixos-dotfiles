@@ -199,8 +199,8 @@
 - Для исключений есть `brew-nix` и `brew-api`. Homebrew для них не нужен.
   Опция `workstation.macApps` в [общем модуле](nix/modules/darwin/applications.nix)
   размещает только нужные `.app` без обёрток CLI и Microsoft AutoUpdate. Через неё
-  же [личный профиль](nix/hosts/mac/applications.nix) добавляет Xcode и Steam. У Steam внутри ZIP
-  лежит tar-архив. PDFgear устанавливает `mas` через App Store.
+  же [личный профиль](nix/hosts/mac/applications.nix) добавляет Xcode и Steam.
+  У Steam внутри ZIP лежит tar-архив. PDFgear устанавливает `mas` через App Store.
 - Spotify берётся с сайта издателя. Несмотря на метку `latest`, версию
   определяет [вход `spotify-dmg` в lock-файле](nix/README.md#обновление-и-откат).
   У Spotify и Zoom отключён `fixup` для сохранения подписи издателя.
