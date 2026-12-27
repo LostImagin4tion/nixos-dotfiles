@@ -1,0 +1,105 @@
+{
+  "security.workspace.trust.untrustedFiles": "open",
+  "lldb.launch.expressions": "native",
+  "editor.minimap.enabled": false,
+  "files.autoSave": "afterDelay",
+  "editor.fontSize": 13,
+  "window.zoomLevel": 0.15,
+  "workbench.commandPalette.history": 100,
+  "workbench.tree.indent": 20,
+  "cmake.allowUnsupportedPresetsVersions": true,
+  "cmake.automaticReconfigure": false,
+  "cmake.configureArgs": [
+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+  ],
+  "explorer.autoReveal": false,
+  "extensions.ignoreRecommendations": true,
+  "git.useEditorAsCommitInput": false,
+  "editor.fontFamily": "'RobotoMono Nerd Font', monospace",
+  "terminal.integrated.defaultProfile.osx": "fish",
+  "terminal.integrated.env.osx": {
+    "__NIX_DARWIN_SET_ENVIRONMENT_DONE": null
+  },
+  "[dockercompose]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "terminal.integrated.fontFamily": "'RobotoMono Nerd Font', monospace",
+  "terminal.integrated.defaultProfile.linux": "fish",
+  "cmake.options.statusBarVisibility": "visible",
+  "cmake.useCMakePresets": "always",
+  "java.jdt.ls.androidSupport.enabled": "on",
+  "java.project.importOnFirstTimeStartup": "interactive",
+  "java.import.gradle.enabled": false,
+  "makefile.configureOnOpen": false,
+  "redhat.telemetry.enabled": false,
+  "extensions.supportNodeGlobalNavigator": true,
+  "latex-workshop.latex.tools": [
+    {
+      "name": "xelatexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-xelatex",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ]
+    },
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-output-directory=%OUTDIR%",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "xelatex",
+      "tools": [
+        "xelatexmk"
+      ]
+    },
+    {
+      "name": "pdflatex",
+      "tools": [
+        "pdflatex"
+      ]
+    }
+  ],
+  "latex-workshop.latex.outDir": "%DIR%/latex-build/",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "python.analysis.typeCheckingMode": "strict",
+  "workbench.editor.enablePreview": false,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "cmake.showConfigureWithDebuggerNotification": false,
+  "workbench.colorTheme": "Dark Modern",
+  "claudeCode.useCtrlEnterToSend": true,
+  "yaml.disableSchemaDetection": [
+    "**/.github/workflows/*.yml",
+    "**/.github/workflows/*.yaml",
+    "**/.gitea/workflows/*.yml",
+    "**/.gitea/workflows/*.yaml",
+    "**/.forgejo/workflows/*.yml",
+    "**/.forgejo/workflows/*.yaml"
+  ],
+  "rust-analyzer.check.command": "clippy",
+  "security.workspace.trust.enabled": false,
+  "dev.containers.dockerPath": "podman",
+  "rust-analyzer.inlayHints.chainingHints.enable": false,
+  "rust-analyzer.inlayHints.typeHints.enable": false,
+  "chatgpt.localeOverride": "en-US",
+  "markdown-preview-enhanced.codeBlockTheme": "vscode.css",
+  "markdown-preview-enhanced.revealjsTheme": "vscode.css",
+  "markdown-preview-enhanced.previewTheme": "vscode.css",
+  "markdown-preview-enhanced.mermaidTheme": "dark",
+  "claudeCode.newLook": true
+}

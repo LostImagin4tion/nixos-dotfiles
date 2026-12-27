@@ -7,14 +7,15 @@
 
 | Профиль | Проверить без активации | Применить |
 | --- | --- | --- |
-| [macOS на Apple Silicon](nix/darwin/README.md) · `mac` | `./nix/darwin/switch.sh build` | `./nix/darwin/switch.sh` |
+| [Личный Mac](nix/darwin/README.md) · `mac` | `./nix/darwin/switch.sh build` | `./nix/darwin/switch.sh` |
+| [Рабочий Mac](nix/darwin/work/README.md) · `mac-work` | `./nix/darwin/work/switch.sh build` | Приватный flake, если подключён. Иначе `./nix/darwin/work/switch.sh switch` |
 | [NixOS](nix/nixos/README.md) · `nixos-lostimagination` | `./nix/nixos/switch.sh build --no-link` | `./nix/nixos/switch.sh` |
 
-На новом Mac сначала [импортируй Xcode и установи nix-darwin](nix/darwin/README.md).
-После первой активации [подключи профиль Dotter](.dotter/README.md).
+Для первой активации выбери инструкцию нужной машины в таблице.
+После активации подключи Dotter для [личных машин](.dotter/README.md) или [рабочего Mac](.dotter/work/README.md).
 Для обновления пакетов и отката см. [инструкцию Nix](nix/README.md#обновление-и-откат).
 
-## Настройки
+## Настройки личных машин
 
 - [VS Code](vscode/README.md) · [Ghostty](ghostty/README.md) · [Fish](fish/README.md) · [Starship](starship/README.md)
 - [Hyprland и клавиатура](hypr/README.md) · [Waybar](waybar/README.md) · [Rofi](rofi/README.md) · [Wlogout](wlogout/README.md) · [Wofi](wofi/README.md)

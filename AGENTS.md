@@ -1,6 +1,6 @@
 # Работа с nixos-dotfiles
 
-Это рабочие конфиги двух реальных машин. Отвечай по-русски, коротко и по делу.
+Это рабочие конфиги трёх реальных машин. Отвечай по-русски, коротко и по делу.
 Начни с `git status -sb`, [README](README.md) и README нужного каталога.
 Перед правкой проверь актуальные файлы и целевую ОС. На диске, в Git и в
 активном поколении Nix могут быть разные версии.
@@ -36,8 +36,8 @@
 | Входы и выходы Nix | [nix/flake.nix](nix/flake.nix) и [nix/flake.lock](nix/flake.lock) общие для обеих ОС. Обновляй только нужный вход. Сохраняй `system.stateVersion` при обычном обновлении пакетов. |
 | NixOS 26.11, x86_64-linux | [nix/nixos/configuration.nix](nix/nixos/configuration.nix) подключает модули и задаёт параметры машины `nixos-lostimagination`. Новые модули регистрируй в `imports`. |
 | Пакеты Linux | [system-packages.nix](nix/nixos/modules/system-packages.nix) для всех, [users.nix](nix/nixos/modules/users.nix) для владельца `lostimagination`. В [programs.nix](nix/nixos/modules/programs.nix) включены программы и интеграции, в [services.nix](nix/nixos/modules/services.nix) — службы. |
-| macOS, Apple Silicon | [nix/darwin/configuration.nix](nix/darwin/configuration.nix), профиль `mac`, платформа `aarch64-darwin`. Учитывай различие логинов macOS `lostimagin4tion` и Linux `lostimagination`. |
-| Домашние конфиги | [Пути Dotter](.dotter/global.toml) и списки пакетов для [NixOS](.dotter/nixos.toml) и [macOS](.dotter/macos.toml). При добавлении конфига проверь и путь, и включение пакета в нужный профиль. |
+| macOS, Apple Silicon | [Личный mac](nix/darwin/configuration.nix) и [рабочий mac-work](nix/darwin/work/README.md) используют отдельные модули и скрипты. Учитывай различие логинов личного Mac `lostimagin4tion` и Linux `lostimagination`. |
+| Домашние конфиги | [Пути Dotter](.dotter/global.toml) для [NixOS](.dotter/nixos.toml) и [личного Mac](.dotter/macos.toml). Для [рабочего Mac](.dotter/work/README.md) свои файлы, [пути](.dotter/work/global.toml) и кэш в `.dotter/work/`. При добавлении конфига проверь и путь, и включение пакета в нужный профиль. |
 
 ## Проверка и применение
 
@@ -52,11 +52,13 @@
 | Цель | Команда без активации | Применение на целевой машине |
 | --- | --- | --- |
 | NixOS | `./nix/nixos/switch.sh build --no-link` | `./nix/nixos/switch.sh switch` |
-| macOS | `./nix/darwin/switch.sh build` | `./nix/darwin/switch.sh switch` |
+| Личный Mac | `./nix/darwin/switch.sh build` | `./nix/darwin/switch.sh switch` |
+| Рабочий Mac | `./nix/darwin/work/switch.sh build` | Используй расширенный flake машины, если он подключён. |
+| Dotter на рабочем Mac | `./.dotter/work/deploy.sh --dry-run` | `./.dotter/work/deploy.sh` |
 | Dotter на Linux | `dotter -l .dotter/nixos.toml --dry-run` | `dotter -l .dotter/nixos.toml` |
-| Dotter на Mac | `dotter -l .dotter/macos.toml --dry-run` | `dotter -l .dotter/macos.toml` |
+| Dotter на личном Mac | `dotter -l .dotter/macos.toml --dry-run` | `dotter -l .dotter/macos.toml` |
 
-Оба скрипта без аргументов выполняют `switch`. У NixOS `test` **активирует**
+Скрипты сборки без аргументов выполняют `switch`. У NixOS `test` **активирует**
 поколение до перезагрузки, `boot` готовит следующую загрузку. Откат поколения
 не восстанавливает домашние файлы. См. [обновление и откат](nix/README.md#обновление-и-откат).
 
@@ -72,25 +74,30 @@
 
 ## Общая среда
 
-- [Ghostty](ghostty/README.md) и [Starship](starship/README.md) общие.
+- [Ghostty](ghostty/README.md) и [Starship](starship/README.md) общие для личных машин.
   Тема Catppuccin Mocha, шрифт RobotoMono Nerd Font. На Mac проверь
   переопределения в `~/Library/Application Support/com.mitchellh.ghostty/`.
-- На NixOS Fish и Starship настраиваются через Nix. На Mac [Fish](fish/README.md)
+- На NixOS Fish и Starship настраиваются через Nix. На личном Mac [Fish](fish/README.md)
   получает Starship через `conf.d/dotfiles-macos.fish`. Оставляй личный
   `config.fish` на месте. Инициализация `plugin-git` через `__git.init` уже
   есть в Nix на обеих ОС. Оболочка входа на Mac выбирается отдельно через `chsh`.
 - [VS Code](vscode/README.md) ставится через Nix. Dotter связывает общие
-  `settings.json` и `snippets/`, на Linux — `keybindings.json`, на Mac —
+  `settings.json` и `snippets/` на личных машинах, на Linux — `keybindings.json`, на личном Mac —
   `keybindings.macos.json`. Workspace Trust отключён осознанно.
   Учётные данные, историю, кэш, личные пути к SDK и Git-авторство держи локально.
-- [Хук Dotter](.dotter/post_deploy.sh) проверяет все три ссылки VS Code.
+- [Хук Dotter](.dotter/post_deploy.sh) проверяет все три ссылки VS Code на личных машинах.
   [Установщик](vscode/install-extensions.sh) через CLI `code` добавляет
   недостающие расширения из [списка](vscode/extensions.txt). Удаление строки
   из списка оставляет установленное расширение на месте.
+- Для рабочего Mac используй только [рабочий Dotter](.dotter/work/README.md).
+  Для [Fish](fish/work/dotfiles-work.fish), [Ghostty](ghostty/work/config.ghostty),
+  [Starship](starship/work/starship.toml) и [VS Code](vscode/work/settings.json) используй
+  подкаталоги `work/` в существующих каталогах. Не смешивай файлы двух Mac.
+  Внутренние инструменты и настройки храни в отдельном репозитории.
 - Для пробного развёртывания каждого профиля Dotter задай отдельные временные
   `HOME`, `XDG_CONFIG_HOME`, `--cache-file` и `--cache-directory`. Подставь в
   `PATH` тестовую команду `code`, которая на `--list-extensions` выводит
-  `vscode/extensions.txt`. Так можно проверить ссылки и `undeploy` без установки
+  список расширений из `vscode/extensions.txt` или `vscode/work/extensions.txt`. Так можно проверить ссылки и `undeploy` без установки
   расширений в работающий редактор.
 
 ## Рабочая станция
@@ -167,13 +174,13 @@
 
 ## macOS
 
-- При [первом запуске](nix/darwin/README.md) проверь, кто управляет
+- При первом запуске [личного](nix/darwin/README.md) или [рабочего Mac](nix/darwin/work/README.md) проверь, кто управляет
   демоном Nix и какой пользователь вошёл в App Store. При смене версии Xcode
-  повтори импорт и проверь `xcode-select -p` и `xcrun --sdk macosx --show-sdk-path`.
+  на личном Mac повтори импорт и проверь `xcode-select -p` и `xcrun --sdk macosx --show-sdk-path`.
 - Для интерактивного `sudo` используй Ghostty с Touch ID. Разрешение macOS
   «Управление приложениями» выдаётся отдельно каждому терминалу.
 - Чтобы проверить, применена ли конфигурация, сравни вывод
-  `./nix/darwin/switch.sh build --print-out-paths` с `readlink /run/current-system`.
+  команды сборки своего профиля с флагом `--print-out-paths` с `readlink /run/current-system`.
   После `switch` проверяй команды в новом сеансе Fish через `type -a`.
   Уже открытый терминал или VS Code может сохранить старые пути.
 
@@ -184,7 +191,7 @@
   и попробуй собрать для `aarch64-darwin`. В профиль добавляй нужные программы
   и инструменты. Транзитивные зависимости подтянет Nix.
 - Для исключений есть `brew-nix` и `brew-api`. Homebrew для них не нужен.
-  `linkFarm` в [configuration.nix](nix/darwin/configuration.nix) размещает Xcode и выбирает только
+  `linkFarm` в [личном профиле](nix/darwin/configuration.nix) размещает Xcode, а [рабочий модуль](nix/darwin/work/applications.nix) выбирает только
   нужные `.app` без обёрток CLI и Microsoft AutoUpdate. У Steam внутри ZIP
   лежит tar-архив. PDFgear устанавливает `mas` через App Store.
 - Spotify берётся с сайта издателя. Несмотря на метку `latest`, версию

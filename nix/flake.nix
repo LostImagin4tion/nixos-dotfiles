@@ -1,5 +1,5 @@
 {
-  description = "NixOS workstation and Apple Silicon Mac";
+  description = "NixOS workstation and Apple Silicon Macs";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
@@ -25,20 +25,24 @@
 
   outputs = { nixpkgs, nix-darwin, brew-nix, spotify-dmg, ... }:
     let
-      mac = nix-darwin.lib.darwinSystem {
+      mkMac = module: nix-darwin.lib.darwinSystem {
         specialArgs = {
           casks = brew-nix.packages.aarch64-darwin;
           inherit spotify-dmg;
         };
-        modules = [ ./darwin/configuration.nix ];
+        modules = [ module ];
       };
+      mac = mkMac ./darwin/configuration.nix;
     in
     {
       nixosConfigurations.nixos-lostimagination = nixpkgs.lib.nixosSystem {
         modules = [ ./nixos/configuration.nix ];
       };
 
-      darwinConfigurations.mac = mac;
+      darwinConfigurations = {
+        inherit mac;
+        mac-work = mkMac ./darwin/work/configuration.nix;
+      };
       packages.aarch64-darwin = {
         inherit (mac.pkgs) vscode;
         inherit (nix-darwin.packages.aarch64-darwin) darwin-rebuild;

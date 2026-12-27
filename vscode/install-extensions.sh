@@ -6,7 +6,7 @@ if ! command -v code >/dev/null; then
     exit 1
 fi
 
-list="$(dirname "$0")/extensions.txt"
+list=${1:-"$(dirname "$0")/extensions.txt"}
 installed=$(code --list-extensions)
 pending=()
 while IFS= read -r id || [[ -n "$id" ]]; do
