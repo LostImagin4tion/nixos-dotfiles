@@ -1,0 +1,14 @@
+/* Denser tabs and folders in the sidebar. */
+#navigator-toolbox {
+  --zen-tabs-macos-font-size: 1.15rem !important;
+}
+
+#tabbrowser-tabs {
+  --tab-min-height: 30px !important;
+  --tab-margin-block: 2px !important;
+}
+
+/* Smaller folder icons, 1 is the original size. */
+#navigator-toolbox .tab-group-folder-icon {
+  scale: 0.8;
+}

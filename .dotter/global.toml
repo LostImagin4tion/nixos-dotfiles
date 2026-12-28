@@ -51,3 +51,7 @@ recurse = false
 target = "~/.config/Code/User/snippets"
 type = "symbolic"
 recurse = false
+
+# Zen names profile directories randomly, so each machine needs its own path.
+[zen-mac.files]
+"zen/userChrome.css" = "~/Library/Application Support/zen/Profiles/fysx74fz.Default (release)-1/chrome/userChrome.css"

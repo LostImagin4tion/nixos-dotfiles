@@ -26,7 +26,7 @@ Shared configuration is stored once, with only the machine differences next to i
 | Application settings | `<app>/<file>` | A file with the profile name, such as [fish/mac.fish](fish/mac.fish) |
 | Which settings to link | [global.toml](.dotter/global.toml) | `.dotter/<profile>.toml` |
 
-- [VS Code](vscode/README.md) · [Ghostty](ghostty/README.md) · [Fish](fish/README.md) · [Starship](starship/README.md)
+- [VS Code](vscode/README.md) · [Ghostty](ghostty/README.md) · [Fish](fish/README.md) · [Starship](starship/README.md) · [Zen](zen/README.md)
 - [Hyprland and keyboard](hypr/README.md) · [Waybar](waybar/README.md) · [Rofi](rofi/README.md) · [Wlogout](wlogout/README.md) · [Wofi](wofi/README.md)
 - [JupyterHub and CUDA](nix/hosts/nixos/README.md#jupyterhub) · [Workstation checks](nix/hosts/nixos/AUDIT.md)
 
