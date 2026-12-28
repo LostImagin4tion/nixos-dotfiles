@@ -29,9 +29,11 @@ in
 
     # Skip the casks' CLI wrappers and Microsoft AutoUpdate.
     workstation.macApps = lib.mapAttrs (app: cask: "${cask}/Applications/${app}.app") {
+      Bruno = casks.bruno;
       "Microsoft Excel" = casks.microsoft-excel;
       "Microsoft PowerPoint" = casks.microsoft-powerpoint;
       "Microsoft Word" = casks.microsoft-word;
+      "Podman Desktop" = casks.podman-desktop;
       Telegram = casks.telegram;
       Zen = casks.zen;
     };
@@ -44,6 +46,7 @@ in
 
     environment.systemPackages = with pkgs; [
       android-studio.unwrapped
+      betterdisplay
       ghostty-bin
       podman
       podman-compose

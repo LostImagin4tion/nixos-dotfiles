@@ -4,6 +4,7 @@
   imports = [
     ./applications.nix
     ./development.nix
+    ./podman.nix
   ];
 
   environment.systemPackages = with pkgs; [

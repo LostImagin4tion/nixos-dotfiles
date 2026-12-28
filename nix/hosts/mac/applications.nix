@@ -20,13 +20,10 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    betterdisplay
-    bruno
     chatgpt
     claude-code
     codex
     google-chrome
-    podman-desktop
     vulkan-caps-viewer
   ];
 }

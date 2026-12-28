@@ -19,11 +19,8 @@ let
 in
 {
   environment.systemPackages = with pkgs; [
-    casks.betterdisplay
-    casks.bruno
     casks.dbeaver-community
     casks.obs
-    casks.podman-desktop
     chrome
 
     (desktopCommand "betterdisplay" "BetterDisplay")
