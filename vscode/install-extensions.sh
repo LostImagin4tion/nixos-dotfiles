@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: install-extensions.sh [personal|mac-work]
+# Usage: install-extensions.sh [mac-work]
 set -euo pipefail
 
 if ! command -v code >/dev/null; then

@@ -5,14 +5,11 @@ set -eu
 user_dir="$HOME/Library/Application Support/Code/User"
 if [ '{{dotter.packages.vscode-mac}}' = true ]; then
     profile=mac
-    extensions=personal
 elif [ '{{dotter.packages.vscode-nixos}}' = true ]; then
     profile=nixos
-    extensions=personal
     user_dir="$HOME/.config/Code/User"
 elif [ '{{dotter.packages.vscode-mac-work}}' = true ]; then
     profile=mac-work
-    extensions=mac-work
 else
     exit 0
 fi
@@ -31,9 +28,9 @@ if [ "$profile" = mac-work ]; then
     if ! [ -e "$settings" ] && ! [ -L "$settings" ]; then
         (umask 077 && cp vscode/settings.mac-work.json "$settings")
     fi
-else
-    linked settings.json settings.json
-    linked snippets snippets
+    exec ./vscode/install-extensions.sh mac-work
 fi
 
-exec ./vscode/install-extensions.sh "$extensions"
+linked settings.json settings.json
+linked snippets snippets
+exec ./vscode/install-extensions.sh
