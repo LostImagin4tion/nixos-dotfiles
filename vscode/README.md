@@ -1,34 +1,41 @@
 # VS Code
 
-**В настройках всех профилей отключён Workspace Trust.** Открывай только
-доверенные проекты. Чтобы вернуть проверку, убери обе настройки `security.workspace.trust.*`.
+**Workspace Trust is disabled in the settings of every profile.** Open only
+projects you trust. To restore the check, remove both `security.workspace.trust.*` settings.
 
-| Машина | Настройки | Клавиши | Расширения сверх общих |
-| --- | --- | --- | --- |
-| Личный Mac | [settings.json](settings.json) | [keybindings.mac.json](keybindings.mac.json) | [personal](extensions.personal.txt) |
-| NixOS | [settings.json](settings.json) | [keybindings.nixos.json](keybindings.nixos.json) | [personal](extensions.personal.txt) |
-| Рабочий Mac | [settings.mac-work.json](settings.mac-work.json), копируются один раз | [keybindings.mac-work.json](keybindings.mac-work.json) | [mac-work](extensions.mac-work.txt) |
+| Machine | Settings | Key bindings |
+| --- | --- | --- |
+| Personal Mac | [settings.json](settings.json) | [keybindings.mac.json](keybindings.mac.json) |
+| NixOS | [settings.json](settings.json) | [keybindings.nixos.json](keybindings.nixos.json) |
+| Work Mac | [settings.mac-work.json](settings.mac-work.json), copied once | [keybindings.mac-work.json](keybindings.mac-work.json) |
 
-Каталог настроек на macOS — `~/Library/Application Support/Code/User/`,
-на NixOS — `~/.config/Code/User/`. Перед первым [применением Dotter](../.dotter/README.md)
-закрой редактор и перенеси существующие `settings.json`, `keybindings.json` и каталог
-`snippets` в резервную папку. Даже пустой каталог мешает создать ссылку.
+The settings directory is `~/Library/Application Support/Code/User/` on macOS
+and `~/.config/Code/User/` on NixOS. Before you first [apply Dotter](../.dotter/README.md),
+close the editor and move the existing `settings.json`, `keybindings.json` and
+`snippets` directory to a backup folder. Even an empty directory prevents the link from being created.
 
-На личных машинах настройки и [сниппеты](snippets/) общие. Правки через интерфейс
-редактора видны в `git diff`. Не сохраняй в них секреты и локальные пути к SDK.
-Settings Sync тоже может перезаписать эти файлы.
+The personal machines share settings and [snippets](snippets/). Changes made in the editor
+interface show up in `git diff`. Do not store secrets or local SDK paths in these files.
+Settings Sync can overwrite them too.
 
-На рабочем Mac настройки и сниппеты остаются локальными. Изменения стартового
-файла на существующий профиль не влияют.
+On the work Mac, settings and snippets stay local. Changes to the starter
+file do not affect an existing profile.
 
-## Расширения
+## Extensions
 
-Dotter устанавливает недостающие расширения из общего [списка](extensions.txt)
-и из списка своей группы. Удаление строки оставляет установленное расширение на месте.
-Из корня репозитория можно повторить установку и вывести расширения, которых нет
-в списках. На рабочем Mac замени `personal` на `mac-work`.
+Dotter installs missing extensions from the shared [list](extensions.txt). The work Mac
+also uses [its own list](extensions.mac-work.txt). Removing a line leaves the installed
+extension in place. From the repository root, you can repeat the installation
+and print extensions that are not in the list.
 
 ```sh
-./vscode/install-extensions.sh personal
-code --list-extensions | grep -vixF -f vscode/extensions.txt -f vscode/extensions.personal.txt
+./vscode/install-extensions.sh
+code --list-extensions | grep -vixF -f vscode/extensions.txt
+```
+
+On the work Mac, pass the profile name and add its list.
+
+```sh
+./vscode/install-extensions.sh mac-work
+code --list-extensions | grep -vixF -f vscode/extensions.txt -f vscode/extensions.mac-work.txt
 ```

@@ -1,4 +1,4 @@
 # Wofi
 
-[Тема Wofi](style.css) хранится отдельно и не входит в профили
-Dotter. В Hyprland по умолчанию используется [Rofi](../rofi/README.md).
+The [Wofi theme](style.css) is kept separately and is not part of any Dotter
+profile. Hyprland uses [Rofi](../rofi/README.md) by default.

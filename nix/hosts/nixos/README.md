@@ -1,36 +1,36 @@
 # NixOS
 
-Команды выполняй из корня репозитория. [Сборка и применение](../../../README.md#сборка-и-применение) · [Обновление и откат](../../README.md#обновление-и-откат)
+Run all commands from the repository root. [Build and apply](../../../README.md#build-and-apply) · [Update and roll back](../../README.md#update-and-roll-back)
 
-[default.nix](default.nix) задаёт железо, загрузку и гостей рабочей станции.
-Остальное лежит в [modules/nixos](../../modules/nixos/).
-[Аудит](AUDIT.md) содержит открытые вопросы.
-Команда `./nix/switch.sh nixos test` применяет изменения до перезагрузки,
-`./nix/switch.sh nixos boot` готовит их к следующей загрузке.
-После входа подключи [Dotter](../../../.dotter/README.md) и проверь [Hyprland](../../../hypr/README.md).
+[default.nix](default.nix) defines the workstation's hardware, boot and guests.
+Everything else is in [modules/nixos](../../modules/nixos/).
+The [audit](AUDIT.md) lists open questions.
+`./nix/switch.sh nixos test` applies changes until the next reboot, and
+`./nix/switch.sh nixos boot` prepares them for the next boot.
+After logging in, set up [Dotter](../../../.dotter/README.md) and check [Hyprland](../../../hypr/README.md).
 
 ## JupyterHub
 
-[Hub](http://127.0.0.1:28473) слушает только локальный адрес.
-Для доступа с Mac оставь SSH-туннель открытым и войди в Hub с логином и паролем NixOS.
+The [Hub](http://127.0.0.1:28473) listens only on the local address.
+To reach it from a Mac, keep an SSH tunnel open and sign in to the Hub with your NixOS login and password.
 
 ```sh
 ssh -N -i ~/.ssh/nixos-home-pc -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
   -L 127.0.0.1:28473:127.0.0.1:28473 lostimagination@192.168.1.34
 ```
 
-Ключи владельца заданы в [users.nix](../../modules/nixos/users.nix). Для гостя подставь его
-логин и путь к ключу. [Гостевой доступ](../../modules/nixos/jupyterhub.nix) по SSH ограничен
-туннелем из `192.168.1.0/24` к Hub. В JupyterLab гость может выполнять код на рабочей станции.
+The owner's keys are set in [users.nix](../../modules/nixos/users.nix). For a guest, use their
+login and key path. [Guest access](../../modules/nixos/jupyterhub.nix) over SSH is limited
+to a tunnel from `192.168.1.0/24` to the Hub. In JupyterLab, a guest can run code on the workstation.
 
-- Для выдачи доступа добавь имя пользователя и список публичных ключей в
-  [`workstation.jupyterGuests`](default.nix), примени профиль и задай пароль через `sudo passwd имя`.
-- Для отзыва останови сервер и сеансы гостя, заблокируй пароль, удали запись
-  и примени профиль. Проверь оставшиеся учётные записи и ключи SSH.
+- To grant access, add the user name and a list of public keys to
+  [`workstation.jupyterGuests`](default.nix), apply the profile and set a password with `sudo passwd <name>`.
+- To revoke access, stop the guest's server and sessions, lock the password, remove the entry
+  and apply the profile. Check for remaining accounts and SSH keys.
 
-## Ядро Python с CUDA
+## Python kernel with CUDA
 
-В терминале JupyterLab создай окружение и зарегистрируй ядро.
+In the JupyterLab terminal, create an environment and register the kernel.
 
 ```sh
 uv init --bare --vcs none --python 3.12 ~/notebooks/example
@@ -40,6 +40,6 @@ uv add numpy torch
 uv run python -m ipykernel install --user --name example --display-name "Python 3.12 (example)"
 ```
 
-В выбранном ядре проверь `torch.cuda.is_available()` после `import torch`.
-Для восстановления окружения используй `uv sync --locked`.
-После переноса проекта повтори регистрацию ядра.
+In the selected kernel, run `import torch` and check `torch.cuda.is_available()`.
+To restore the environment, use `uv sync --locked`.
+After moving the project, register the kernel again.

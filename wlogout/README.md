@@ -1,7 +1,7 @@
 # Wlogout
 
-Кнопка питания на [Waybar](../waybar/README.md) открывает `wlogout -b 6`.
-Клавиши и команды меняй в [layout](layout).
-Выход из сеанса вызывает `uwsm stop`.
+The power button on [Waybar](../waybar/README.md) opens `wlogout -b 6`.
+Change keys and commands in [layout](layout).
+Logging out runs `uwsm stop`.
 
-[Стили](style.css) · [Иконки](icons/)
+[Styles](style.css) · [Icons](icons/)

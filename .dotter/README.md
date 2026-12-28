@@ -1,39 +1,39 @@
 # Dotter
 
-Dotter связывает файлы репозитория с домашним каталогом. [global.toml](global.toml)
-описывает пакеты и пути ссылок, файл профиля выбирает нужные пакеты.
+Dotter links files in this repository to the home directory. [global.toml](global.toml)
+describes packages and link paths, and the profile file selects the packages it needs.
 
-| Машина | Профиль |
+| Machine | Profile |
 | --- | --- |
-| Личный Mac | [mac.toml](mac.toml) |
-| Рабочий Mac | [mac-work.toml](mac-work.toml) |
+| Personal Mac | [mac.toml](mac.toml) |
+| Work Mac | [mac-work.toml](mac-work.toml) |
 | NixOS | [nixos.toml](nixos.toml) |
 
-Пакет без суффикса общий, например `ghostty`. Отличия машины лежат в пакете
-с именем профиля, например `ghostty-nixos` или `fish-mac-work`.
+A package without a suffix is shared, for example `ghostty`. Machine differences live in
+a package with the profile name, for example `ghostty-nixos` or `fish-mac-work`.
 
-## Применение
+## Apply
 
-Запускай из корня репозитория без `sudo`. Подставь свой профиль вместо `mac`.
+Run from the repository root without `sudo`. Replace `mac` with your profile.
 
 ```sh
 dotter -l .dotter/mac.toml --dry-run
 dotter -l .dotter/mac.toml
 ```
 
-Перед первым запуском [сохрани локальные настройки VS Code](../vscode/README.md)
-и проверь `code --version`. Если `--dry-run` показывает конфликт, сравни файлы
-до применения. Dotter может пропустить занятый путь и создать остальные ссылки.
+Before the first run, [back up your local VS Code settings](../vscode/README.md)
+and check `code --version`. If `--dry-run` reports a conflict, compare the files
+before applying. Dotter may skip an occupied path and still create the other links.
 
-После применения [скрипт](post_deploy.sh) проверяет ссылки VS Code и устанавливает
-недостающие расширения. На рабочем Mac он ещё копирует стартовые настройки, если их нет.
-Для правок уже связанных файлов достаточно перечитать конфигурацию в приложении.
-После добавления файла в `hypr`, `waybar`, `rofi` или `wlogout` запусти Dotter снова.
+After deployment, the [hook](post_deploy.sh) checks the VS Code links and installs
+missing extensions. On the work Mac it also copies the starter settings if there are none.
+After editing a file that is already linked, just reload the configuration in the app.
+After adding a file to `hypr`, `waybar`, `rofi` or `wlogout`, run Dotter again.
 
-## Откат
+## Roll back
 
-Перед переносом репозитория сними ссылки. `undeploy` затрагивает весь текущий кэш
-Dotter. Локальные настройки и установленные расширения сохраняются.
+Remove the links before moving the repository. `undeploy` affects the entire current
+Dotter cache. Local settings and installed extensions are kept.
 
 ```sh
 dotter -l .dotter/mac.toml --dry-run undeploy

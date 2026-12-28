@@ -1,24 +1,24 @@
-# NixOS и nix-darwin
+# NixOS and nix-darwin
 
-[flake.nix](flake.nix) собирает каждую машину из общих модулей и её собственного каталога.
-Команды выполняй из корня репозитория. Для повседневной работы см. [сборку и применение](../README.md#сборка-и-применение).
+[flake.nix](flake.nix) builds each machine from the shared modules and its own directory.
+Run all commands from the repository root. For everyday use, see [build and apply](../README.md#build-and-apply).
 
-| Каталог | Что внутри |
+| Directory | Contents |
 | --- | --- |
-| [modules/common.nix](modules/common.nix) | Настройки всех трёх машин |
-| [modules/darwin](modules/darwin/) | Общая часть двух Mac |
-| [modules/nixos](modules/nixos/) | Рабочий стол, службы и пользователи NixOS |
-| [hosts/mac](hosts/mac/README.md) | Отличия личного Mac |
-| [hosts/mac-work](hosts/mac-work/README.md) | Отличия рабочего Mac |
-| [hosts/nixos](hosts/nixos/README.md) | Железо, загрузка и гости рабочей станции |
+| [modules/common.nix](modules/common.nix) | Settings for all three machines |
+| [modules/darwin](modules/darwin/) | Shared part of the two Macs |
+| [modules/nixos](modules/nixos/) | NixOS desktop, services and users |
+| [hosts/mac](hosts/mac/README.md) | Personal Mac differences |
+| [hosts/mac-work](hosts/mac-work/README.md) | Work Mac differences |
+| [hosts/nixos](hosts/nixos/README.md) | Workstation hardware, boot and guests |
 
-Если настройка нужна обоим Mac, правь `modules/darwin`. Если одному, правь его
-каталог в `hosts`. Файлы называются одинаково: `applications.nix` для приложений,
-`development.nix` для инструментов разработки.
+If both Macs need a setting, edit `modules/darwin`. If only one does, edit its
+directory in `hosts`. The files share the same names: `applications.nix` for apps
+and `development.nix` for development tools.
 
-## Обновление и откат
+## Update and roll back
 
-Обновляй нужный вход отдельно, затем проверь изменения и пересобери профиль.
+Update only the input you need, then review the changes and rebuild the profile.
 
 ```sh
 nix flake update --flake ./nix nixpkgs
@@ -26,13 +26,13 @@ git diff -- nix/flake.lock
 nix flake check ./nix --all-systems --no-build
 ```
 
-Для каталога приложений замени `nixpkgs` на `brew-api`, для установщика Spotify —
-на `spotify-dmg`. Метка `latest` у Spotify не обновляет файл в `flake.lock`.
+For the app catalog, replace `nixpkgs` with `brew-api`. For the Spotify installer, use
+`spotify-dmg`. The `latest` label on Spotify does not update the file in `flake.lock`.
 
-| Система | Вернуться к предыдущему поколению |
+| System | Return to the previous generation |
 | --- | --- |
 | macOS | `sudo darwin-rebuild --rollback` |
-| NixOS | `sudo nixos-rebuild switch --rollback` или выбор поколения в systemd-boot |
+| NixOS | `sudo nixos-rebuild switch --rollback`, or pick a generation in systemd-boot |
 
-Откат системы не меняет домашние файлы. Ссылки Dotter снимай
-по [отдельной инструкции](../.dotter/README.md#откат).
+A system rollback does not change home files. To remove Dotter links,
+follow the [separate guide](../.dotter/README.md#roll-back).

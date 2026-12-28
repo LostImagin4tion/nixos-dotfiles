@@ -1,8 +1,8 @@
 # Ghostty
 
-[config.ghostty](config.ghostty) общий для всех машин и подключён в `~/.config/ghostty/`.
-Если на Mac тема отличается, проверь переопределения в
+[config.ghostty](config.ghostty) is shared by all machines and linked into `~/.config/ghostty/`.
+If the theme looks different on a Mac, check for overrides in
 `~/Library/Application Support/com.mitchellh.ghostty/`.
 
-В NixOS [nixos.ghostty](nixos.ghostty) направляет Shift + Insert в системный
-буфер обмена. С [keyd](../hypr/README.md#клавиатура) это физическое Alt + V.
+On NixOS, [nixos.ghostty](nixos.ghostty) maps Shift + Insert to the system
+clipboard. With [keyd](../hypr/README.md#keyboard), this is the physical Alt + V.

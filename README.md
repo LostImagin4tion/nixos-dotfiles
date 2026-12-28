@@ -1,37 +1,37 @@
-# NixOS и macOS
+# NixOS and macOS
 
-[Nix](nix/README.md) устанавливает систему и пакеты. [Dotter](.dotter/README.md) связывает
-настройки в домашнем каталоге с файлами этого репозитория. Команды выполняй из корня.
+[Nix](nix/README.md) installs the system and packages. [Dotter](.dotter/README.md) links
+settings in the home directory to files in this repository. Run all commands from the root.
 
-## Сборка и применение
+## Build and apply
 
-| Профиль | Проверить без активации | Применить систему | Применить настройки |
+| Profile | Check without activating | Apply the system | Apply the settings |
 | --- | --- | --- | --- |
-| [Личный Mac](nix/hosts/mac/README.md) | `./nix/switch.sh mac build` | `./nix/switch.sh mac` | `dotter -l .dotter/mac.toml` |
-| [Рабочий Mac](nix/hosts/mac-work/README.md) | `./nix/switch.sh mac-work build` | `./nix/switch.sh mac-work` | `dotter -l .dotter/mac-work.toml` |
+| [Personal Mac](nix/hosts/mac/README.md) | `./nix/switch.sh mac build` | `./nix/switch.sh mac` | `dotter -l .dotter/mac.toml` |
+| [Work Mac](nix/hosts/mac-work/README.md) | `./nix/switch.sh mac-work build` | `./nix/switch.sh mac-work` | `dotter -l .dotter/mac-work.toml` |
 | [NixOS](nix/hosts/nixos/README.md) | `./nix/switch.sh nixos build --no-link` | `./nix/switch.sh nixos` | `dotter -l .dotter/nixos.toml` |
 
-Если на рабочем Mac подключён приватный flake, применяй его вместо `mac-work`.
-Для первой активации открой инструкцию своей машины.
-Для обновления пакетов и отката см. [инструкцию Nix](nix/README.md#обновление-и-откат).
+If the work Mac has a private flake, apply it instead of `mac-work`.
+For the first activation, open the guide for your machine.
+To update packages or roll back, see the [Nix guide](nix/README.md#update-and-roll-back).
 
-## Где что лежит
+## Where things live
 
-Имена профилей `mac`, `mac-work` и `nixos` одинаковы в Nix, Dotter и названиях файлов.
-Общее хранится один раз, рядом лежат только отличия машины.
+The profile names `mac`, `mac-work` and `nixos` are the same in Nix, Dotter and file names.
+Shared configuration is stored once, with only the machine differences next to it.
 
-| Что изменить | Общее | Отличия машины |
+| What to change | Shared | Machine differences |
 | --- | --- | --- |
-| Система и пакеты | [nix/modules](nix/modules/) | [nix/hosts](nix/hosts/), по каталогу на машину |
-| Настройки приложения | `<приложение>/<файл>` | Файл с именем профиля, например [fish/mac.fish](fish/mac.fish) |
-| Какие настройки подключить | [global.toml](.dotter/global.toml) | `.dotter/<профиль>.toml` |
+| System and packages | [nix/modules](nix/modules/) | [nix/hosts](nix/hosts/), one directory per machine |
+| Application settings | `<app>/<file>` | A file with the profile name, such as [fish/mac.fish](fish/mac.fish) |
+| Which settings to link | [global.toml](.dotter/global.toml) | `.dotter/<profile>.toml` |
 
 - [VS Code](vscode/README.md) · [Ghostty](ghostty/README.md) · [Fish](fish/README.md) · [Starship](starship/README.md)
-- [Hyprland и клавиатура](hypr/README.md) · [Waybar](waybar/README.md) · [Rofi](rofi/README.md) · [Wlogout](wlogout/README.md) · [Wofi](wofi/README.md)
-- [JupyterHub и CUDA](nix/hosts/nixos/README.md#jupyterhub) · [Проверки на рабочей станции](nix/hosts/nixos/AUDIT.md)
+- [Hyprland and keyboard](hypr/README.md) · [Waybar](waybar/README.md) · [Rofi](rofi/README.md) · [Wlogout](wlogout/README.md) · [Wofi](wofi/README.md)
+- [JupyterHub and CUDA](nix/hosts/nixos/README.md#jupyterhub) · [Workstation checks](nix/hosts/nixos/AUDIT.md)
 
-## Правки
+## Making changes
 
-Добавляй новые модули в Git перед сборкой flake. В списках длиннее трёх
-элементов пиши каждый с новой строки. Длинные лямбды и объекты разбивай
-на строки, в TOML используй отдельные таблицы.
+Add new modules to Git before building the flake. In lists longer than three
+elements, put each element on its own line. Split long lambdas and objects
+across lines, and use separate tables in TOML.

@@ -1,6 +1,6 @@
 # Rofi
 
-`rofi -show drun` открывает меню приложений. В [Hyprland](../hypr/README.md)
-с keyd нажми Win + Space или Caps Lock + Space.
+`rofi -show drun` opens the application menu. In [Hyprland](../hypr/README.md)
+with keyd, press Win + Space or Caps Lock + Space.
 
-[Режимы и разметка](config.rasi) · [Цвета](themes/Catppuccin-Mocha.rasi)
+[Modes and layout](config.rasi) · [Colors](themes/Catppuccin-Mocha.rasi)

@@ -1,35 +1,35 @@
 # Hyprland
 
-В SDDM выбери **Hyprland (uwsm-managed)**. [Основной конфиг](hyprland.lua)
-подключает [оформление](modules/appearance.lua) и [горячие клавиши](modules/bindings.lua).
-Пакеты и службы сеанса описаны в [hyprland.nix](../nix/modules/nixos/hyprland.nix).
+In SDDM, choose **Hyprland (uwsm-managed)**. The [main config](hyprland.lua)
+loads the [appearance](modules/appearance.lua) and [key bindings](modules/bindings.lua).
+Session packages and services are described in [hyprland.nix](../nix/modules/nixos/hyprland.nix).
 
-## Клавиатура
+## Keyboard
 
-В таблице указаны физические клавиши. [keyd](../nix/modules/nixos/keyboard.nix)
-меняет их во всех сеансах Linux. Alt у пробела работает как Ctrl, Win — как Alt,
-удержание Caps Lock — как Super. Короткое нажатие Caps Lock меняет регистр.
+The table lists physical keys. [keyd](../nix/modules/nixos/keyboard.nix)
+remaps them in every Linux session. The Alt key next to the space bar acts as Ctrl, Win acts
+as Alt, and holding Caps Lock acts as Super. A short press of Caps Lock toggles caps lock.
 
-| Клавиши | Действие |
+| Keys | Action |
 | --- | --- |
-| Alt + C / V | Копировать / вставить. Ctrl + C в терминале прерывает команду |
-| Alt + ← / → или ↑ / ↓ | Начало / конец строки или документа |
-| Win + ← / → или Backspace / Delete | Переместиться на слово или удалить его |
-| Alt + Space или Win + Shift | Сменить US/RU |
-| Alt + Tab, с Shift в обратную сторону | Переключить окно |
-| Win + Space или Caps Lock + Space | Открыть Rofi |
-| Caps Lock + T / E | Открыть Ghostty / Dolphin |
-| Caps Lock + стрелки | Переместить фокус |
-| Caps Lock + 1…0 / S | Выбрать стол 1…10 / переключить дополнительный. С Shift перенести туда окно |
-| Caps Lock + V / P / J | Плавающее окно / псевдотайлинг / смена направления деления |
-| Ctrl + F9 / F10 / F11 | Снимок экрана / окна / области |
-| Ctrl + Shift + Q | Заблокировать экран |
-| Caps Lock + C / M | Закрыть окно / завершить сеанс |
+| Alt + C / V | Copy / paste. Ctrl + C interrupts a command in the terminal |
+| Alt + ← / → or ↑ / ↓ | Start / end of the line or document |
+| Win + ← / → or Backspace / Delete | Move by a word or delete it |
+| Alt + Space or Win + Shift | Switch between US and RU |
+| Alt + Tab, add Shift to go backwards | Switch windows |
+| Win + Space or Caps Lock + Space | Open Rofi |
+| Caps Lock + T / E | Open Ghostty / Dolphin |
+| Caps Lock + arrows | Move focus |
+| Caps Lock + 1…0 / S | Go to workspace 1…10 / toggle the special workspace. Add Shift to move the window there |
+| Caps Lock + V / P / J | Floating window / pseudotiling / toggle split direction |
+| Ctrl + F9 / F10 / F11 | Screenshot of the screen / window / region |
+| Ctrl + Shift + Q | Lock the screen |
+| Caps Lock + C / M | Close the window / end the session |
 
-В KDE назначь смену раскладки на Alt + Shift. Для временного отключения
-переназначений выполни `sudo systemctl stop keyd`, для возврата — `sudo systemctl start keyd`.
+In KDE, assign layout switching to Alt + Shift. To disable the remapping temporarily,
+run `sudo systemctl stop keyd`. To restore it, run `sudo systemctl start keyd`.
 
-## Проверка сеанса
+## Check the session
 
 ```sh
 Hyprland --verify-config -c "$HOME/.config/hypr/hyprland.lua"
@@ -38,4 +38,4 @@ hyprctl monitors all
 systemctl --user status waybar swaync hyprpaper hypridle
 ```
 
-[Таймеры простоя](hypridle.conf) · [Экран блокировки](hyprlock.conf) · [Обои](hyprpaper.conf)
+[Idle timers](hypridle.conf) · [Lock screen](hyprlock.conf) · [Wallpaper](hyprpaper.conf)
