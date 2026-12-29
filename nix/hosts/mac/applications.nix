@@ -24,6 +24,7 @@ in
     claude-code
     codex
     google-chrome
+    stats
     vulkan-caps-viewer
   ];
 }
