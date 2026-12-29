@@ -10,5 +10,21 @@
 
 /* Smaller folder icons, 1 is the original size. */
 #navigator-toolbox .tab-group-folder-icon {
-  scale: 0.8;
+  scale: 0.9;
+}
+
+/* A folder with its own icon shows only that icon, without the folder around it. */
+#navigator-toolbox .tab-group-folder-icon svg:has(.icon image:not([href=""])) {
+  :is(.back, .front, .dots) {
+    display: none;
+  }
+
+  .icon {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .icon image {
+    transform: translate(5.5px, 5.5px) scale(1.55) !important;
+  }
 }

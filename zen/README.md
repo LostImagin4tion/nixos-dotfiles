@@ -1,7 +1,8 @@
 # Zen
 
 [userChrome.css](userChrome.css) sets the size of tabs and folder icons in the sidebar.
-The font size in it works only on macOS. [user.js](user.js) holds the browser settings,
+The font size in it works only on macOS. A folder with its own icon shows that icon
+instead of the folder shape. [user.js](user.js) holds the browser settings,
 because Mozilla Sync carries only some of them between machines.
 
 | Machine | Package | Linked files |
