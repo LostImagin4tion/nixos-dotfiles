@@ -7,7 +7,8 @@ Everything else is in [modules/nixos](../../modules/nixos/).
 The [audit](AUDIT.md) lists open questions.
 `./nix/switch.sh nixos test` applies changes until the next reboot, and
 `./nix/switch.sh nixos boot` prepares them for the next boot.
-After logging in, set up [Dotter](../../../.dotter/README.md) and check [Hyprland](../../../hypr/README.md).
+After logging in, create the [Zen profile](../../../zen/README.md#first-launch-on-nixos),
+set up [Dotter](../../../.dotter/README.md) and check [Hyprland](../../../hypr/README.md).
 
 ## JupyterHub
 

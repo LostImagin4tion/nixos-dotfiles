@@ -7,4 +7,5 @@ packages = [
     "rofi",
     "wlogout",
     "vscode-nixos",
+    "zen-nixos",
 ]

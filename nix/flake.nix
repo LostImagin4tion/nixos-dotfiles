@@ -21,9 +21,22 @@
       url = "git+https://github.com/nix-darwin/nix-darwin.git?ref=nix-darwin-26.11&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Imported as plain Nix code, so its Home Manager input stays out of the lock file.
+    zen-browser = {
+      url = "git+https://github.com/0xc000022070/zen-browser-flake.git?shallow=1";
+      flake = false;
+    };
   };
 
-  outputs = { nixpkgs, nix-darwin, brew-nix, spotify-dmg, ... }:
+  outputs =
+    {
+      nixpkgs,
+      nix-darwin,
+      brew-nix,
+      spotify-dmg,
+      zen-browser,
+      ...
+    }:
     let
       mkMac = host: nix-darwin.lib.darwinSystem {
         specialArgs = {
@@ -40,6 +53,7 @@
     in
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit zen-browser; };
         modules = [
           ./modules/common.nix
           ./modules/nixos

@@ -28,6 +28,7 @@ nix flake check ./nix --all-systems --no-build
 
 For the app catalog, replace `nixpkgs` with `brew-api`. For the Spotify installer, use
 `spotify-dmg`. The `latest` label on Spotify does not update the file in `flake.lock`.
+For Zen on NixOS, use `zen-browser`. On the Macs, Zen comes from the app catalog.
 
 | System | Return to the previous generation |
 | --- | --- |

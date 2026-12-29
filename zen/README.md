@@ -1,21 +1,51 @@
 # Zen
 
 [userChrome.css](userChrome.css) sets the size of tabs and folder icons in the sidebar.
-Dotter links it into the Zen profile on the personal Mac.
+The font size in it works only on macOS. [user.js](user.js) holds the browser settings,
+because Mozilla Sync carries only some of them between machines.
 
-After the first [deployment](../.dotter/README.md), set
-`toolkit.legacyUserProfileCustomizations.stylesheets` to `true` in `about:config`.
-Quit and reopen Zen after every change to the file. If a Zen update breaks the sidebar,
-set the option back to `false`.
+| Machine | Package | Linked files |
+| --- | --- | --- |
+| Personal Mac | `zen-mac` | `userChrome.css`, the settings are set by hand |
+| NixOS | `zen-nixos` | `userChrome.css` and `user.js` |
+
+Quit and reopen Zen after every change. `user.js` overrides the settings window at every start.
+If a Zen update breaks the sidebar, set
+`toolkit.legacyUserProfileCustomizations.stylesheets` to `false`.
+
+## First launch on NixOS
+
+[zen.nix](../nix/modules/nixos/zen.nix) installs the browser as `zen-beta` and makes it the default.
+Create the profile at a fixed path before opening Zen, then [run Dotter](../.dotter/README.md).
+
+```sh
+zen-beta -CreateProfile "nixos $HOME/.config/zen/nixos"
+dotter -l .dotter/nixos.toml
+```
+
+Open Zen, sign in to the Mozilla account and then to the Bitwarden extension.
+If Zen was opened earlier, choose the `nixos` profile as the default in `about:profiles`.
+If links still open in another browser, make Zen the default in its settings.
+
+## Sync spaces and folders
+
+Sync for spaces is off by default. In the Zen settings on the machine that already has the folders,
+open **Sync Settings…** and turn on **Spaces**. The other machines pick up this choice at the next sync.
+
+- Spaces, folders and pinned tabs are synced. **Include unpinned tabs** adds the regular tabs.
+- A tab or folder deleted on one machine is deleted on all of them.
+- For a tab in a folder, Zen syncs its pinned address, not the page that is open in it now.
 
 ## Add another machine
 
-Zen gives each profile directory a random name, so the link path differs between machines.
+By default, Zen gives each profile directory a random name, so the link path differs between machines.
 
 1. Open `about:support` in Zen and copy the profile directory path.
 2. In [global.toml](../.dotter/global.toml), add a `zen-<profile>` package that links
    `zen/userChrome.css` to `chrome/userChrome.css` in that directory.
+   To share the settings too, link `zen/user.js` to `user.js`.
+   Without it, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` in `about:config`.
 3. Add the package to `.dotter/<profile>.toml`.
-4. If `chrome/userChrome.css` already exists there, move it away before running Dotter.
+4. If these files already exist there, move them away before running Dotter.
 
 Do the same if you create a new Zen profile.

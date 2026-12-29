@@ -12,6 +12,7 @@
     ./services.nix
     ./system-packages.nix
     ./users.nix
+    ./zen.nix
   ];
 
   xdg.portal = {

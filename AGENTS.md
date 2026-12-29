@@ -93,10 +93,12 @@ a generation does not restore home files. See [update and roll back](nix/README.
   On the work Mac, settings and snippets are local, and `settings.mac-work.json` is copied
   only on the first run. Workspace Trust is disabled on purpose.
   Keep credentials, history, caches, personal SDK paths and Git authorship local.
-- [Zen](zen/README.md) takes only `userChrome.css` from the repository. Zen names profile directories
-  randomly, so each machine has its own `zen-<profile>` package with the full path. For now only
-  the personal Mac has one. Mozilla Sync handles bookmarks, history and the extension list,
-  and Bitwarden handles passwords.
+- [Zen](zen/README.md) takes `userChrome.css` from the repository, and on NixOS also `user.js`.
+  Zen names profile directories randomly, so each machine has its own `zen-<profile>` package
+  with the full path. On NixOS the profile is created by hand at `~/.config/zen/nixos`.
+  Linux gets Zen from the community `zen-browser` input. It is imported with `flake = false`,
+  so do not add its Home Manager module. Before updating it, review the changes in its code.
+  Mozilla Sync handles bookmarks, history and the extension list, and Bitwarden handles passwords.
 - The [Dotter hook](.dotter/post_deploy.sh) checks all three VS Code links
   on the personal machines and the key bindings on the work Mac.
   The [installer](vscode/install-extensions.sh) uses the `code` CLI to add

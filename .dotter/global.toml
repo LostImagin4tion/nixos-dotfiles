@@ -53,5 +53,10 @@ type = "symbolic"
 recurse = false
 
 # Zen names profile directories randomly, so each machine needs its own path.
+# On NixOS the profile is created at a fixed path, see zen/README.md.
 [zen-mac.files]
 "zen/userChrome.css" = "~/Library/Application Support/zen/Profiles/fysx74fz.Default (release)-1/chrome/userChrome.css"
+
+[zen-nixos.files]
+"zen/userChrome.css" = "~/.config/zen/nixos/chrome/userChrome.css"
+"zen/user.js" = "~/.config/zen/nixos/user.js"
