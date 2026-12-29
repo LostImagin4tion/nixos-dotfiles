@@ -19,6 +19,13 @@
   "cmake.configureArgs": [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
   ],
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.path": "/run/current-system/sw/bin/clangd",
+  "clangd.arguments": [
+    "--compile-commands-dir=build",
+    "--background-index",
+    "--query-driver=/run/current-system/sw/bin/*,/nix/store/*/bin/*"
+  ],
   "explorer.autoReveal": false,
   "extensions.ignoreRecommendations": true,
   "workbench.editorAssociations": {

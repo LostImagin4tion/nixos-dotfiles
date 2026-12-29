@@ -18,6 +18,13 @@ The personal machines share settings and [snippets](snippets/). Changes made in 
 interface show up in `git diff`. Do not store secrets or local SDK paths in these files.
 Settings Sync can overwrite them too.
 
+On the personal machines, `clangd` from Nix handles C++ code. It looks for `compile_commands.json`
+in the `build` directory of the project. `--query-driver` makes it take the header paths from the project's
+compiler. Without it, the Nix wrapper mixes in its own libc++ and valid code shows errors.
+
+The Microsoft C++ extension is not used, but the Nsight extension pack can install it again.
+`C_Cpp.intelliSenseEngine` keeps it from competing with `clangd`.
+
 On the work Mac, settings and snippets stay local. Changes to the starter
 file do not affect an existing profile.
 
