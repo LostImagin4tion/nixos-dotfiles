@@ -18,9 +18,9 @@ user_pref("zen.folders.owned-tabs-in-folder", true);
 user_pref("zen.pinned-tab-manager.close-shortcut-behavior", "unload-switch");
 user_pref("zen.tabs.select-recently-used-on-close", false);
 
-// Open links from other apps next to the current tab and switch to new tabs at once.
+// Open links from other apps next to the current tab. Links opened in a new tab stay in the background.
 user_pref("browser.link.open_newwindow.override.external", 7);
-user_pref("browser.tabs.loadInBackground", false);
+user_pref("browser.tabs.loadInBackground", true);
 
 // Restore the previous session.
 user_pref("zen.workspaces.continue-where-left-off", true);
