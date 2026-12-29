@@ -11,6 +11,9 @@ user_pref("signon.rememberSignons", false);
 user_pref("zen.tabs.open-pinned-in-new-tab", false);
 user_pref("zen.glance.open-essential-external-links", false);
 
+// Duplicates and links opened from a tab in a folder stay in that folder.
+user_pref("zen.folders.owned-tabs-in-folder", true);
+
 // The close shortcut unloads a pinned tab and keeps it in its folder.
 user_pref("zen.pinned-tab-manager.close-shortcut-behavior", "unload-switch");
 user_pref("zen.tabs.select-recently-used-on-close", false);
