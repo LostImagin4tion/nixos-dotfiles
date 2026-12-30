@@ -20,7 +20,6 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    chatgpt
     claude-code
     codex
     google-chrome

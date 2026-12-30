@@ -47,6 +47,7 @@ in
     environment.systemPackages = with pkgs; [
       android-studio.unwrapped
       betterdisplay
+      chatgpt
       ghostty-bin
       podman
       podman-compose
