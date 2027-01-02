@@ -7,12 +7,12 @@ because Mozilla Sync carries only some of them between machines.
 
 | Machine | Package | Linked files |
 | --- | --- | --- |
-| Personal Mac | `zen-mac` | `userChrome.css`, the settings are set by hand |
+| Personal Mac | `zen-mac` | `userChrome.css` and `user.js` |
 | NixOS | `zen-nixos` | `userChrome.css` and `user.js` |
 
 Quit and reopen Zen after every change. `user.js` overrides the settings window at every start.
 If a Zen update breaks the sidebar, set
-`toolkit.legacyUserProfileCustomizations.stylesheets` to `false`.
+`toolkit.legacyUserProfileCustomizations.stylesheets` to `false` in `user.js`.
 
 On the Macs, a policy in [applications.nix](../nix/modules/darwin/applications.nix) turns off Zen's own updater,
 so the settings say that an organization manages the browser. To get a new version,

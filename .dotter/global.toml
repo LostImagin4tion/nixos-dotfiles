@@ -56,6 +56,7 @@ recurse = false
 # On NixOS the profile is created at a fixed path, see zen/README.md.
 [zen-mac.files]
 "zen/userChrome.css" = "~/Library/Application Support/zen/Profiles/fysx74fz.Default (release)-1/chrome/userChrome.css"
+"zen/user.js" = "~/Library/Application Support/zen/Profiles/fysx74fz.Default (release)-1/user.js"
 
 [zen-nixos.files]
 "zen/userChrome.css" = "~/.config/zen/nixos/chrome/userChrome.css"

@@ -9,13 +9,12 @@ user_pref("signon.rememberSignons", false);
 
 // Pinned tabs and tabs in folders follow links and new addresses in place.
 user_pref("zen.tabs.open-pinned-in-new-tab", false);
-user_pref("zen.glance.open-essential-external-links", false);
 
 // Duplicates and links opened from a tab in a folder stay in that folder.
 user_pref("zen.folders.owned-tabs-in-folder", true);
 
-// The close shortcut unloads a pinned tab and keeps it in its folder.
-user_pref("zen.pinned-tab-manager.close-shortcut-behavior", "unload-switch");
+// The close shortcut closes pinned tabs and tabs in folders for good.
+user_pref("zen.pinned-tab-manager.close-shortcut-behavior", "close");
 user_pref("zen.tabs.select-recently-used-on-close", false);
 
 // Open links from other apps next to the current tab. Links opened in a new tab stay in the background.
@@ -24,6 +23,24 @@ user_pref("browser.tabs.loadInBackground", true);
 
 // Restore the previous session.
 user_pref("zen.workspaces.continue-where-left-off", true);
+
+// Do not open links and searches in Glance.
+user_pref("zen.glance.activation-modifiers", "none");
+user_pref("zen.glance.enable-contextmenu-search", false);
+user_pref("zen.glance.open-essential-external-links", false);
+
+// Clicking the search bar opens it in full size, as for a new tab.
+user_pref("zen.urlbar.behavior", "float");
+user_pref("browser.search.suggest.enabled.private", true);
+
+// Turn off Zen shortcuts that work in other apps.
+user_pref("zen.keyboard.global-shortcuts.enabled", false);
+
+// Do not offer to translate pages in Russian.
+user_pref("browser.translations.neverTranslateLanguages", "ru");
+
+// Hide the bookmarks bar.
+user_pref("browser.toolbars.bookmarks.visibility", "never");
 
 // Sidebar.
 user_pref("zen.tabs.show-newtab-vertical", false);
