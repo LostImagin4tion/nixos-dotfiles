@@ -38,6 +38,12 @@ in
       Zen = casks.zen;
     };
 
+    # Nix updates Zen, so turn off its own updater and the prompts at every start.
+    system.defaults.CustomSystemPreferences."/Library/Preferences/app.zen-browser.zen" = {
+      EnterprisePoliciesEnabled = true;
+      DisableAppUpdate = true;
+    };
+
     programs.mas = {
       enable = lib.mkDefault (config.system.primaryUser != null);
       update = false;

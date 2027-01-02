@@ -14,6 +14,10 @@ Quit and reopen Zen after every change. `user.js` overrides the settings window 
 If a Zen update breaks the sidebar, set
 `toolkit.legacyUserProfileCustomizations.stylesheets` to `false`.
 
+On the Macs, a policy in [applications.nix](../nix/modules/darwin/applications.nix) turns off Zen's own updater,
+so the settings say that an organization manages the browser. To get a new version,
+[update the app catalog](../nix/README.md#update-and-roll-back).
+
 ## First launch on NixOS
 
 [zen.nix](../nix/modules/nixos/zen.nix) installs the browser as `zen-beta` and makes it the default.
