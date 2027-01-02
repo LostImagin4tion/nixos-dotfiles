@@ -18,5 +18,6 @@
   environment.systemPackages = with pkgs; [
     fishPlugins.plugin-git
     neovim
+    yt-dlp
   ];
 }
